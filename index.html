@@ -9,9 +9,11 @@ body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#f7f7f8;color:#111}
 main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
 h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .sub{margin:4px 0 14px;color:#555;font-size:14px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-.search{width:100%;max-width:360px;font:inherit;padding:9px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#111}
-.res{font-size:13px;color:#555}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
+.search,.sel{font:inherit;padding:9px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#111}
+.search{flex:1 1 240px;min-width:200px}
+.sel{cursor:pointer}
+.res{font-size:13px;color:#555;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
 .empty{color:#555;font-size:14px;margin:8px 0}
 .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
@@ -20,7 +22,10 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .shot button{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:99px;padding:4px 10px;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .prev{left:6px}.next{right:6px}
 .cnt{position:absolute;right:8px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:1px 7px;border-radius:99px}
+.code-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .code{font-size:12px;font-weight:700;color:#555}
+.share{border:1px solid #e4e4e7;background:#fafafa;color:#444;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;cursor:pointer}
+.share:hover{background:#f4f4f5}
 h2{margin:4px 0 6px;font-size:17px}
 .specs{font-size:13px;font-weight:600;color:#111;background:#f4f4f5;padding:6px 8px;border-radius:6px;margin-bottom:6px;line-height:1.45}
 .meta{font-size:13px;color:#444;margin-top:4px;line-height:1.45}
@@ -57,6 +62,14 @@ h2{margin:4px 0 6px;font-size:17px}
   <p id="s" class="sub"></p>
   <div class="bar">
     <input id="q" class="search" type="search" placeholder="Cerca codice, marca, CPU, RAM o schermo...">
+    <select id="fgFilter" class="sel" aria-label="Filtra per grado">
+      <option value="">Tutti i gradi</option>
+    </select>
+    <select id="sort" class="sel" aria-label="Ordina per prezzo">
+      <option value="">Ordine predefinito</option>
+      <option value="asc">Prezzo: più basso</option>
+      <option value="desc">Prezzo: più alto</option>
+    </select>
     <span id="res" class="res"></span>
   </div>
   <section id="grid" class="grid"></section>
@@ -67,7 +80,6 @@ h2{margin:4px 0 6px;font-size:17px}
   <img id="li" alt="">
   <button id="ln" type="button">›</button>
 </div>
-
 
 
 
@@ -107,15 +119,15 @@ h2{margin:4px 0 6px;font-size:17px}
 
 
 
-
-
-
-
-
-
 <script>
 const db = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
+
+function getPriceNum(k) {
+  const m = String(k || '').match(/prezzo:\s*([\d.,]+)/i);
+  if (!m) return Infinity;
+  return parseFloat(m[1].replace(/\./g, '').replace(',', '.')) || Infinity;
+}
 
 function startCatalog() {
   $('lock').hidden = true;
@@ -124,6 +136,17 @@ function startCatalog() {
   $('s').textContent = db.s || '';
   const items = Array.isArray(db.p) ? db.p : [];
   let lbImgs = [], lbIdx = 0;
+
+  const grades = [...new Set(items.map(p => String(p.g || '').trim()).filter(Boolean))].sort();
+  grades.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g;
+    opt.textContent = 'Grado ' + g;
+    $('fgFilter').append(opt);
+  });
+
+  const urlCode = new URLSearchParams(location.search).get('pc');
+  if (urlCode) $('q').value = urlCode;
 
   function openLb(imgs, idx) {
     lbImgs = imgs; lbIdx = idx;
@@ -144,7 +167,21 @@ function startCatalog() {
 
   function render() {
     const q = $('q').value.trim().toLowerCase();
-    const list = items.filter(p => !q || [p.c, p.n, p.k, p.g, p.d].join(' ').toLowerCase().includes(q));
+    const gSel = $('fgFilter').value;
+    const sortMode = $('sort').value;
+
+    let list = items.filter(p => {
+      const matchQ = !q || [p.c, p.n, p.k, p.g, p.d].join(' ').toLowerCase().includes(q);
+      const matchG = !gSel || String(p.g || '').trim() === gSel;
+      return matchQ && matchG;
+    });
+
+    if (sortMode === 'asc') {
+      list = [...list].sort((a, b) => getPriceNum(a.k) - getPriceNum(b.k));
+    } else if (sortMode === 'desc') {
+      list = [...list].sort((a, b) => getPriceNum(b.k) - getPriceNum(a.k));
+    }
+
     $('res').textContent = list.length + ' notebook';
     if (!list.length) {
       $('grid').innerHTML = '<p class="empty">Nessun notebook trovato.</p>';
@@ -157,7 +194,8 @@ function startCatalog() {
       if (imgs.length) {
         let idx = 0;
         const shot = document.createElement('div'); shot.className = 'shot';
-        const img = document.createElement('img'); img.src = imgs[0]; img.alt = p.n || '';
+        const img = document.createElement('img');
+        img.src = imgs[0]; img.alt = p.n || ''; img.loading = 'lazy';
         img.onclick = () => openLb(imgs, idx);
         shot.append(img);
         if (imgs.length > 1) {
@@ -170,9 +208,21 @@ function startCatalog() {
         top.append(shot);
       }
 
+      const codeRow = document.createElement('div'); codeRow.className = 'code-row';
       const code = document.createElement('div'); code.className = 'code'; code.textContent = p.c || '';
+      const share = document.createElement('button'); share.className = 'share'; share.type = 'button';
+      share.textContent = 'Copia link';
+      share.onclick = () => {
+        const u = new URL(location.href);
+        u.searchParams.set('pc', p.c || '');
+        navigator.clipboard?.writeText(u.toString());
+        share.textContent = 'Copiato!';
+        setTimeout(() => { share.textContent = 'Copia link'; }, 1500);
+      };
+      codeRow.append(code, share);
+
       const title = document.createElement('h2'); title.textContent = p.n || '';
-      top.append(code, title);
+      top.append(codeRow, title);
 
       const parts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
       const tech = [], notes = [];
@@ -221,7 +271,7 @@ function startCatalog() {
       const wa = document.createElement('a'); wa.className = 'wa'; wa.target = '_blank'; wa.rel = 'noopener';
       wa.textContent = 'Chiedi su WhatsApp';
       const msg = encodeURIComponent('Ciao! Mi interessa il notebook ' + (p.c || '') + ' - ' + (p.n || ''));
-      wa.href = 'https://wa.me/' + String(db.w || '').replace(/\D/g, '') + '?text=' + msg;
+      wa.href = 'https://wa.me' + String(db.w || '').replace(/\D/g, '') + '?text=' + msg;
       bottom.append(wa);
 
       card.append(top, bottom);
@@ -230,6 +280,8 @@ function startCatalog() {
     $('grid').replaceChildren(...cards);
   }
   $('q').oninput = render;
+  $('fgFilter').onchange = render;
+  $('sort').onchange = render;
   render();
 }
 
@@ -253,6 +305,5 @@ if (!reqPin || sessionStorage.getItem(key) === '1') {
   };
 }
 </script>
-
 
 </body></html>

@@ -27,7 +27,7 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .share{border:1px solid #e4e4e7;background:#fafafa;color:#444;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;cursor:pointer}
 .share:hover{background:#f4f4f5}
 h2{margin:4px 0 6px;font-size:17px}
-.specs{font-size:13px;font-weight:600;color:#111;background:#f4f4f5;padding:6px 8px;border-radius:6px;margin-bottom:6px;line-height:1.45}
+.specs{font-size:13px;font-weight:600;color:#111;background:#f4f4f5;padding:8px 10px;border-radius:6px;margin-bottom:6px;line-height:1.65}
 .meta{font-size:13px;color:#444;margin-top:4px;line-height:1.45}
 .badges{font-size:12px;font-weight:600;color:#555;margin-top:8px}
 .price{font-size:19px;font-weight:800;color:#111;margin:4px 0 8px}
@@ -80,11 +80,15 @@ h2{margin:4px 0 6px;font-size:17px}
   <img id="li" alt="">
   <button id="ln" type="button">›</button>
 </div>
-
-
-
-
-
+<div id="noteModal" class="modal" hidden="" style="padding:16px">
+  <div style="background:#fff;color:#111;max-width:460px;width:100%;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong id="nmTitle" style="font-size:16px"></strong>
+      <button id="nmClose" type="button" style="position:static;width:30px;height:30px;font-size:20px;background:#f4f4f5;color:#111">×</button>
+    </div>
+    <p id="nmBody" style="margin:0;font-size:14px;line-height:1.5;color:#333;white-space:pre-line"></p>
+  </div>
+</div>
 
 
 
@@ -114,16 +118,10 @@ h2{margin:4px 0 6px;font-size:17px}
 
 
 
-
-
-
-<!-- ==================== BLOCCO 2: ICONE, FILTRI E GALLERIA ==================== -->
+<!-- ==================== BLOCCO 2: ICONE COLORATE, FILTRI E GALLERIA ==================== -->
 <script>
 const db = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
-
-
-
 
 const ICONS = {
   cpu: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" style="vertical-align:-2px;margin-right:3px"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
@@ -135,19 +133,6 @@ const ICONS = {
   screen: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" style="vertical-align:-2px;margin-right:3px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
   power: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" style="vertical-align:-2px;margin-right:3px"><path d="M12 2v6M8 4v4M16 4v4"/><rect x="6" y="8" width="12" height="6" rx="2"/><path d="M12 14v8"/></svg>'
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -201,16 +186,14 @@ function startCatalog() {
   $('lp').onclick = () => { lbIdx = (lbIdx - 1 + lbImgs.length) % lbImgs.length; $('li').src = lbImgs.at(lbIdx); };
   $('ln').onclick = () => { lbIdx = (lbIdx + 1) % lbImgs.length; $('li').src = lbImgs.at(lbIdx); };
   $('lb').onclick = e => { if (e.target === $('lb')) $('lb').hidden = true; };
+  $('nmClose').onclick = () => { $('noteModal').hidden = true; };
+  $('noteModal').onclick = e => { if (e.target === $('noteModal')) $('noteModal').hidden = true; };
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { $('lb').hidden = true; $('noteModal').hidden = true; }
     if ($('lb').hidden) return;
-    if (e.key === 'Escape') $('lb').hidden = true;
     if (e.key === 'ArrowLeft' && lbImgs.length > 1) $('lp').click();
     if (e.key === 'ArrowRight' && lbImgs.length > 1) $('ln').click();
   });
-
-
-
-
 
 
 

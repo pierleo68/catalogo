@@ -197,10 +197,7 @@ function startCatalog() {
 
 
 
-
-
-
-  // ==================== BLOCCO 3: RENDERING SCHEDE E CONTROLLO PIN ====================
+  // ==================== BLOCCO 3: RENDERING SCHEDE, PULSANTE NOTE E PIN ====================
   function render() {
     const q = $('q').value.trim().toLowerCase();
     const gSel = $('fgFilter').value;
@@ -244,22 +241,6 @@ function startCatalog() {
         top.append(shot);
       }
 
-      const codeRow = document.createElement('div'); codeRow.className = 'code-row';
-      const code = document.createElement('div'); code.className = 'code'; code.textContent = p.c || '';
-      const share = document.createElement('button'); share.className = 'share'; share.type = 'button';
-      share.textContent = 'Copia link';
-      share.onclick = () => {
-        const u = new URL(location.href);
-        u.searchParams.set('pc', p.c || '');
-        navigator.clipboard?.writeText(u.toString());
-        share.textContent = 'Copiato!';
-        setTimeout(() => { share.textContent = 'Copia link'; }, 1500);
-      };
-      codeRow.append(code, share);
-
-      const title = document.createElement('h2'); title.textContent = p.n || '';
-      top.append(codeRow, title);
-
       const parts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
       const tech = new Array(), notes = new Array();
       let priceText = '';
@@ -274,6 +255,38 @@ function startCatalog() {
         }
       }
 
+      const codeRow = document.createElement('div'); codeRow.className = 'code-row';
+      const code = document.createElement('div'); code.className = 'code'; code.textContent = p.c || '';
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:6px';
+
+      if (notes.length) {
+        const noteBtn = document.createElement('button'); noteBtn.className = 'share'; noteBtn.type = 'button';
+        noteBtn.textContent = 'Note';
+        noteBtn.onclick = () => {
+          $('nmTitle').textContent = (p.c ? p.c + ' · ' : '') + (p.n || 'Dettagli');
+          $('nmBody').textContent = notes.join('\n\n');
+          $('noteModal').hidden = false;
+        };
+        actions.append(noteBtn);
+      }
+
+      const share = document.createElement('button'); share.className = 'share'; share.type = 'button';
+      share.textContent = 'Copia link';
+      share.onclick = () => {
+        const u = new URL(location.href);
+        u.searchParams.set('pc', p.c || '');
+        navigator.clipboard?.writeText(u.toString());
+        share.textContent = 'Copiato!';
+        setTimeout(() => { share.textContent = 'Copia link'; }, 1500);
+      };
+      actions.append(share);
+      codeRow.append(code, actions);
+
+      const title = document.createElement('h2'); title.textContent = p.n || '';
+      top.append(codeRow, title);
+
       if (p.g) tech.push('Grado: ' + p.g);
       if (p.d) tech.push('Schermo: ' + p.d + '"');
       if (p.a) tech.push('Alim: ' + p.a);
@@ -283,13 +296,6 @@ function startCatalog() {
         specBox.className = 'specs';
         specBox.innerHTML = tech.map(formatSpecWithIcon).join(' · ');
         top.append(specBox);
-      }
-
-      if (notes.length) {
-        const noteEl = document.createElement('div');
-        noteEl.className = 'meta';
-        noteEl.textContent = notes.join(' — ');
-        top.append(noteEl);
       }
 
       const bottom = document.createElement('div');

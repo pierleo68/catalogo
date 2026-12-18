@@ -270,20 +270,6 @@ function startCatalog() {
       const codeRow = document.createElement('div'); codeRow.className = 'code-row';
       const code = document.createElement('div'); code.className = 'code'; code.textContent = p.c || '';
 
-      const actions = document.createElement('div');
-      actions.style.cssText = 'display:flex;gap:6px';
-
-      if (notes.length) {
-        const noteBtn = document.createElement('button'); noteBtn.className = 'share'; noteBtn.type = 'button';
-        noteBtn.textContent = 'Note';
-        noteBtn.onclick = () => {
-          $('nmTitle').textContent = (p.c ? p.c + ' · ' : '') + (p.n || 'Dettagli');
-          $('nmBody').textContent = notes.join('\n\n');
-          $('noteModal').hidden = false;
-        };
-        actions.append(noteBtn);
-      }
-
       const share = document.createElement('button'); share.className = 'share'; share.type = 'button';
       share.textContent = 'Copia link';
       share.onclick = () => {
@@ -293,8 +279,7 @@ function startCatalog() {
         share.textContent = 'Copiato!';
         setTimeout(() => { share.textContent = 'Copia link'; }, 1500);
       };
-      actions.append(share);
-      codeRow.append(code, actions);
+      codeRow.append(code, share);
 
       const title = document.createElement('h2'); title.textContent = p.n || '';
       top.append(codeRow, title);
@@ -318,12 +303,29 @@ function startCatalog() {
         bottom.append(priceEl);
       }
 
+      const btnRow = document.createElement('div');
+      btnRow.className = 'btn-row';
+
+      if (notes.length) {
+        const noteBtn = document.createElement('button');
+        noteBtn.className = 'note-btn';
+        noteBtn.type = 'button';
+        noteBtn.textContent = 'Note';
+        noteBtn.onclick = () => {
+          $('nmTitle').textContent = (p.c ? p.c + ' · ' : '') + (p.n || 'Dettagli');
+          $('nmBody').textContent = notes.join('\n\n');
+          $('noteModal').hidden = false;
+        };
+        btnRow.append(noteBtn);
+      }
+
       const wa = document.createElement('a'); wa.className = 'wa'; wa.target = '_blank'; wa.rel = 'noopener';
-      wa.textContent = 'Chiedi su WhatsApp';
+      wa.textContent = 'WhatsApp';
       const msg = encodeURIComponent('Ciao! Mi interessa il notebook ' + (p.c || '') + ' - ' + (p.n || ''));
       wa.href = 'https:' + String.fromCharCode(47, 47) + 'wa.me/' + String(db.w || '').replace(/\D/g, '') + '?text=' + msg;
-      bottom.append(wa);
+      btnRow.append(wa);
 
+      bottom.append(btnRow);
       card.append(top, bottom);
       return card;
     });

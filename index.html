@@ -48,8 +48,43 @@ h2{margin:4px 0 6px;font-size:17px}
 .lock-box input{width:100%;font:inherit;padding:10px 12px;border:1px solid #d4d4d8;border-radius:8px;text-align:center;font-size:18px;letter-spacing:2px;margin-bottom:10px}
 .lock-box button{width:100%;font:inherit;background:#111;color:#fff;border:0;border-radius:8px;padding:10px;font-weight:600;cursor:pointer}
 .lock-err{color:#dc2626;font-size:13px;margin-top:8px;min-height:18px}
+.info-guide{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;margin-bottom:20px}
+.info-guide h3{margin:0 0 12px;font-size:16px;font-weight:700;color:#111}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.step-card{border:1px solid #e4e4e7;border-radius:10px;padding:12px 14px;background:#fafafa;position:relative;overflow:hidden}
+.step-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.step-card.s1::before,.step-card.s3::before{background:#16a34a}
+.step-card.s2::before{background:#2563eb}
+.step-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.step-badge{font-size:11px;font-weight:700;color:#fff;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
+.s1 .step-badge,.s3 .step-badge{background:#16a34a}
+.s2 .step-badge{background:#2563eb}
+.step-title{font-weight:700;font-size:14px;margin:0 0 4px;color:#111}
+.step-desc{font-size:13px;color:#555;margin:0;line-height:1.4}
+.grade-sec{border-top:1px solid #e4e4e7;padding-top:14px}
+.grade-scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grade-item{display:flex;flex-direction:column;align-items:center;text-align:center}
+.grade-bar{width:100%;height:8px;border-radius:99px;display:flex;align-items:center;justify-content:center;margin:10px 0 12px}
+.g-aplus .grade-bar{background:#16a34a}
+.g-a .grade-bar{background:#0d9488}
+.g-aminus .grade-bar{background:#2563eb}
+.g-b .grade-bar{background:#64748b}
+.grade-pill{color:#fff;font-size:12px;font-weight:800;padding:3px 12px;border-radius:99px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.g-aplus .grade-pill{background:#16a34a}
+.g-a .grade-pill{background:#0d9488}
+.g-aminus .grade-pill{background:#2563eb}
+.g-b .grade-pill{background:#64748b}
+.grade-lbl{font-size:12.5px;color:#333}
+.grade-lbl strong{color:#111}
+.grade-note{margin:12px 0 0;text-align:center;font-size:12.5px;color:#555}
 </style>
 </head>
+
+
+
+
+
+<!-- ==================== BLOCCO 1B: CORPO HTML, GUIDA E MODALI ==================== -->
 <body>
 <div id="lock" class="lock" hidden="">
   <form id="lockForm" class="lock-box">
@@ -63,6 +98,60 @@ h2{margin:4px 0 6px;font-size:17px}
 <main id="app">
   <h1 id="h"></h1>
   <p id="s" class="sub"></p>
+
+  <section class="info-guide" aria-label="Guida all'acquisto e gradi">
+    <h3>Come acquistare in 3 passi</h3>
+    <div class="steps-grid">
+      <div class="step-card s1">
+        <div class="step-top">
+          <span class="step-badge">Passo 1</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3M8 11h6M11 8v6"></path></svg>
+        </div>
+        <div class="step-title">1. Scegli e filtra</div>
+        <p class="step-desc">Trova il PC per modello, CPU o grado; sfoglia le foto reali.</p>
+      </div>
+      <div class="step-card s2">
+        <div class="step-top">
+          <span class="step-badge">Passo 2</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+        </div>
+        <div class="step-title">2. Controlla Note e Alim</div>
+        <p class="step-desc">Clicca su Note per dettagli estetici, accessori e alimentatore.</p>
+      </div>
+      <div class="step-card s3">
+        <div class="step-top">
+          <span class="step-badge">Passo 3</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </div>
+        <div class="step-title">3. Prenota su WhatsApp</div>
+        <p class="step-desc">Premi il tasto verde per disponibilità, ritiro o spedizione.</p>
+      </div>
+    </div>
+
+    <div class="grade-sec">
+      <h3>Scala delle Condizioni Estetiche</h3>
+      <div class="grade-scale">
+        <div class="grade-item g-aplus">
+          <div class="grade-bar"><span class="grade-pill">A+</span></div>
+          <div class="grade-lbl"><strong>Pari al nuovo</strong> · Nessuna usura</div>
+        </div>
+        <div class="grade-item g-a">
+          <div class="grade-bar"><span class="grade-pill">A</span></div>
+          <div class="grade-lbl"><strong>Ottimo</strong> · Lievi segni d'uso</div>
+        </div>
+        <div class="grade-item g-aminus">
+          <div class="grade-bar"><span class="grade-pill">A-</span></div>
+          <div class="grade-lbl"><strong>Molto buono</strong> · Piccoli segni</div>
+        </div>
+        <div class="grade-item g-b">
+          <div class="grade-bar"><span class="grade-pill">B</span></div>
+          <div class="grade-lbl"><strong>Funzionale</strong> · Segni evidenti</div>
+        </div>
+      </div>
+      <p class="grade-note">✓ Tutti i PC sono testati al 100% (schermo, batteria, porte) · Foto reali · Controlla sempre le Note e la voce Alim</p>
+    </div>
+  </section>
+
   <div class="bar">
     <input id="q" class="search" type="search" placeholder="Cerca codice, marca, CPU, RAM o schermo...">
     <select id="fgFilter" class="sel" aria-label="Filtra per grado">
@@ -92,11 +181,6 @@ h2{margin:4px 0 6px;font-size:17px}
     <p id="nmBody" style="margin:0;font-size:14px;line-height:1.5;color:#333;white-space:pre-line"></p>
   </div>
 </div>
-
-
-
-
-
 
 
 

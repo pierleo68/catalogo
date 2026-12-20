@@ -1,0 +1,1188 @@
+<!-- ==================== BLOCCO 1: INTESTAZIONE E STILI CSS ==================== -->
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestione Catalogo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#f7f7f8;color:#111}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;font-size:24px}
+.sub{margin:0 0 16px;color:#555;font-size:14px}
+.box{background:#fff;border:1px solid #d4d4d8;border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld span{font-size:12px;font-weight:600;color:#555}
+.fld input,.fld textarea{width:100%}
+.wide{grid-column:1/-1}
+input,textarea,select,button,.lbl,.lnk{font:inherit;border-radius:8px;border:1px solid #d4d4d8;padding:8px 11px;background:#fff;color:#111;text-decoration:none}
+textarea{width:100%;resize:vertical}
+button,select,.lbl,.lnk{cursor:pointer}
+button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.dark{background:#111;color:#fff;border-color:#111}
+.green{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:600}
+.blue{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600}
+.thumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.thumb{position:relative;width:88px;height:66px;border-radius:6px;overflow:hidden;border:2px solid #d4d4d8;background:#f4f4f5;cursor:grab}
+.thumb:first-child{border-color:#16a34a}
+.thumb.drag{opacity:.4}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb button{position:absolute;top:2px;right:2px;padding:0 5px;line-height:1.2;font-size:13px;border:0;border-radius:99px;background:rgba(0,0,0,.75);color:#fff}
+.thumb span{position:absolute;left:2px;bottom:2px;font-size:10px;font-weight:700;background:rgba(0,0,0,.7);color:#fff;padding:1px 4px;border-radius:4px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+.item:last-child{border-bottom:0}
+.lock{position:fixed;inset:0;background:#f7f7f8;display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.lock[hidden]{display:none}
+.lock-box{background:#fff;border:1px solid #d4d4d8;border-radius:14px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+.lock-box h2{margin:0 0 6px;font-size:20px}
+.lock-box p{margin:0 0 16px;color:#555;font-size:14px}
+.lock-box input{width:100%;text-align:center;font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.lock-box button{width:100%}
+.lock-err{color:#dc2626;font-size:13px;margin-top:8px;min-height:18px}
+@media (max-width:640px){
+  .item{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+
+
+
+
+
+
+
+
+
+
+<!-- ==================== BLOCCO 2: INTERFACCIA HTML E MODALE ANNUNCI ==================== -->
+<body>
+<div id="adminLock" class="lock" hidden>
+  <form id="adminLockForm" class="lock-box">
+    <h2>Area Gestione</h2>
+    <p>Inserisci il PIN amministratore per accedere.</p>
+    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required>
+    <button type="submit" class="dark">Accedi</button>
+    <div id="adminPinErr" class="lock-err"></div>
+  </form>
+</div>
+
+<main>
+  <h1>Gestione Catalogo</h1>
+  <p class="sub">1) Carica da GitHub o apri <strong>index.html</strong> · 2) Modifica PC · 3) Pubblica online.</p>
+
+  <section class="box grid">
+    <div class="row">
+      <button id="loadGh" class="dark" type="button">1. Carica da GitHub (Online)</button>
+      <label class="lbl" for="imp">Apri file locale</label>
+      <input id="imp" type="file" accept=".html,text/html" hidden>
+      <button id="pubGh" class="blue" type="button" disabled>Pubblica online (GitHub)</button>
+      <button id="exp" class="green" type="button" disabled>Salva copia locale</button>
+      <button id="migImg" type="button" disabled style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
+      <button id="optAll" type="button" disabled>Comprimi foto esistenti</button>
+      <label id="lblOld" class="lbl disabled" for="impOld">Recupera foto da vecchio index.html</label>
+      <input id="impOld" type="file" accept=".html,text/html" hidden disabled>
+      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">Apri catalogo online</a>
+      <a id="lnkUp" class="lnk" href="https://github.com" target="_blank" rel="noopener">Carica su GitHub</a>
+      <span id="msg" class="sub" style="margin:0">Nessun file aperto</span>
+    </div>
+    <input id="ct" placeholder="Nome vetrina" disabled>
+    <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
+    <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
+    <input id="cp" placeholder="PIN accesso catalogo (vuoto = libero)" disabled>
+    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
+    <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato solo su questo dispositivo per caricare e pubblicare con 1 clic)">
+  </section>
+
+  <section class="box grid">
+    <div class="row" style="justify-content:space-between">
+      <strong>Gestione Prezzi e Sconti in Blocco</strong>
+      <span class="sub" style="margin:0">Con sconto attivo, sul catalogo appare il prezzo vecchio barrato</span>
+    </div>
+    <select id="prTarget" disabled>
+      <option value="all">Applica a: Tutti i PC in catalogo</option>
+      <option value="filtered">Applica a: Solo PC filtrati nella ricerca sotto</option>
+      <option value="avail">Applica a: Solo PC disponibili (non riservati)</option>
+    </select>
+    <select id="prMode" disabled>
+      <option value="disc_eur">Sconto fisso in € (mostra barrato)</option>
+      <option value="disc_pct">Sconto in % (mostra barrato)</option>
+      <option value="inc_eur">Aumento fisso in € (aggiorna listino)</option>
+      <option value="inc_pct">Aumento in % (aggiorna listino)</option>
+    </select>
+    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)" disabled>
+    <div class="row">
+      <button id="prApply" class="blue" type="button" disabled>Applica variazione prezzi</button>
+      <button id="prReset" type="button" disabled>Ripristina prezzi originali (togli sconti)</button>
+      <span id="prMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
+    </div>
+  </section>
+
+  <section class="box grid">
+    <div class="row">
+      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web" disabled></textarea>
+    </div>
+    <div class="row">
+      <button id="bulkBtn" class="dark" type="button" disabled>Importa righe</button>
+      <span id="bulkMsg" class="sub" style="margin:0"></span>
+    </div>
+  </section>
+
+  <form id="fm" class="box grid">
+    <label class="fld"><span>Codice</span><input id="fc" required placeholder="es. B095" disabled></label>
+    <label class="fld"><span>Marca e Modello</span><input id="fn" required placeholder="es. Dell Vostro 3000" disabled></label>
+    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)" disabled></label>
+    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €" disabled></textarea></label>
+    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--" disabled></label>
+    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6" disabled></label>
+    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO" disabled></label>
+    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
+    <div class="row">
+      <input id="fi" type="file" accept="image/*" multiple disabled>
+      <span id="fnfo" class="sub" style="margin:0">0/5 foto (trascina per riordinare · la 1ª è la copertina)</span>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="row">
+      <button id="subBtn" class="dark" type="submit" disabled>Salva prodotto</button>
+      <button id="clr" type="button" disabled>Nuovo</button>
+    </div>
+  </form>
+
+  <section class="box">
+    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px">Carica da GitHub o apri index.html per vedere le statistiche</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px" disabled>
+      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox" disabled> <span>Solo senza foto</span></label>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<div id="adModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:16px;overflow-y:auto;align-items:center;justify-content:center">
+  <div style="background:#fff;max-width:740px;width:100%;margin:auto;border-radius:14px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.25)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong id="adTitle" style="font-size:17px">Generatore Annunci</strong>
+      <button id="adClose" type="button" style="padding:4px 10px;font-weight:700">×</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="tabFb" type="button" class="blue">Facebook Marketplace</button>
+      <button id="tabVi" type="button" style="background:#0d9488;color:#fff;border-color:#0d9488;font-weight:600">Vinted</button>
+      <button id="tabSu" type="button" style="background:#dc2626;color:#fff;border-color:#dc2626;font-weight:600">Subito.it</button>
+    </div>
+    <label class="fld" style="margin-bottom:10px">
+      <span>Titolo annuncio</span>
+      <div style="display:flex;gap:8px">
+        <input id="adHead" readonly style="background:#f4f4f5;font-weight:600">
+        <button id="copyHead" type="button" class="dark" style="white-space:nowrap">Copia titolo</button>
+      </div>
+    </label>
+    <label class="fld" style="margin-bottom:12px">
+      <span id="adPortalNote">Testo annuncio</span>
+      <textarea id="adBody" rows="12" style="background:#f9fafb;font-family:inherit;line-height:1.45"></textarea>
+    </label>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <span id="adCopied" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
+      <div style="display:flex;gap:8px">
+        <button id="copyAll" type="button" class="green">Copia titolo + testo</button>
+        <button id="copyBody" type="button" class="dark">Copia solo testo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ==================== BLOCCO 3: CONFIGURAZIONE E PROFILI MODELLO ==================== -->
+<script>
+  const $ = id => document.getElementById(id);
+  const GH_USER = 'pierleo68';
+  const GH_REPO = 'catalogo';
+  const ADMIN_PIN = '1234';
+  const SLASH = String.fromCharCode(47);
+  const BSLASH = String.fromCharCode(92);
+
+  if (ADMIN_PIN && sessionStorage.getItem('adm_unlocked_' + ADMIN_PIN) !== '1') {
+    $('adminLock').hidden = false;
+    $('adminLockForm').onsubmit = e => {
+      e.preventDefault();
+      if ($('adminPinIn').value.trim() === ADMIN_PIN) {
+        sessionStorage.setItem('adm_unlocked_' + ADMIN_PIN, '1');
+        $('adminLock').hidden = true;
+      } else {
+        $('adminPinErr').textContent = 'PIN non corretto.';
+        $('adminPinIn').value = '';
+        $('adminPinIn').focus();
+      }
+    };
+  }
+
+  $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
+  $('lnkUp').href = 'https:' + SLASH + SLASH + 'github.com' + SLASH + GH_USER + SLASH + GH_REPO;
+  $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
+  $('ghTok').oninput = e => localStorage.setItem('gh_pat_catalogo', e.target.value.trim());
+
+  const MAX_DIM = 1600;
+  const QUALITY = 0.88;
+  const MAX_KB = 380;
+
+  let templateDoc = null, db = null, curIdx = -1, draft = new Array(), dragIdx = -1;
+  let curAdData = null;
+
+  function getModelProfile(name) {
+    const n = String(name || '').toLowerCase();
+    if (/thinkpad/.test(n)) return {
+      series: 'Lenovo ThinkPad (linea professionale Business)',
+      desc: 'Notebook aziendale rinforzato progettato per durare nel tempo, celebre per l’affidabilità meccanica, l’ottima dissipazione e la tastiera ergonomica ad alta precisione.',
+      use: 'smart working, ufficio intensivo, università e gestione dati'
+    };
+    if (/yoga|2 in 1|x360|spin/.test(n)) return {
+      series: 'Convertibile 2-in-1 Touchscreen',
+      desc: 'Modello versatile con cerniera ribaltabile a 360° e schermo touch, utilizzabile sia come notebook tradizionale sia in modalità tablet per presentazioni, appunti e mobilità.',
+      use: 'lavoro in mobilità, studio, presentazioni e multimedialità'
+    };
+    if (/probook|elitebook/.test(n)) return {
+      series: 'HP Linea Business (ProBook / EliteBook)',
+      desc: 'Portatile professionale con scocca curata e resistente, pensato per offrire stabilità, silenziosità e sicurezza nell’uso quotidiano in ufficio o a casa.',
+      use: 'ufficio, smart working, didattica e produttività quotidiana'
+    };
+    if (/latitude|vostro|precision/.test(n)) return {
+      series: 'Dell Linea Professionale',
+      desc: 'Notebook solido e ben bilanciato, apprezzato per la qualità costruttiva, la buona connettività e l’affidabilità nelle sessioni di lavoro prolungate.',
+      use: 'lavoro d’ufficio, contabilità, studio e navigazione avanzata'
+    };
+    if (/macbook/.test(n)) return {
+      series: 'Apple MacBook',
+      desc: 'Portatile Apple con scocca unibody in alluminio, display ad alta definizione e integrazione fluida con l’ecosistema macOS.',
+      use: 'produttività, creatività, studio e utilizzo quotidiano'
+    };
+    if (/surface/.test(n)) return {
+      series: 'Microsoft Surface',
+      desc: 'Dispositivo ultraleggero dal design sottile e curato, ideale da portare sempre nello zaino senza rinunciare alla reattività di Windows.',
+      use: 'mobilità, studio universitario, viaggi di lavoro e ufficio'
+    };
+    if (/travelmate|extensa|aspire/.test(n)) return {
+      series: 'Acer Notebook',
+      desc: 'Portatile pratico, leggero e completo di tutte le porte principali per lavorare o studiare senza bisogno di adattatori esterni.',
+      use: 'casa, ufficio, didattica a distanza e navigazione web'
+    };
+    return {
+      series: 'Notebook Ricondizionato Professionale',
+      desc: 'Portatile affidabile, completamente testato e pronto all’uso, ideale per chi cerca prestazioni concrete a un prezzo conveniente.',
+      use: 'ufficio, studio, smart working e utilizzo quotidiano'
+    };
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // ==================== BLOCCO 4: GENERATORE ANNUNCI ====================
+  function parseProductForAds(p) {
+    const parts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
+    const tech = [], notes = [];
+    let price = '', cpu = '', ram = '', ssd = '';
+    for (const part of parts) {
+      if (/^prezzo:/i.test(part)) price = part.replace(/^prezzo:\s*/i, '');
+      else if (/^cpu:/i.test(part)) { cpu = part.replace(/^cpu:\s*/i, ''); tech.push(part); }
+      else if (/^ram:/i.test(part)) { ram = part.replace(/^ram:\s*/i, ''); tech.push(part); }
+      else if (/^(ssd|hd|hdd|nvme|disco):/i.test(part)) { ssd = part.replace(/^(ssd|hd|hdd|nvme|disco):\s*/i, ''); tech.push(part); }
+      else if (/^batt/i.test(part)) tech.push(part);
+      else if (/^(gpu|scheda video):/i.test(part)) tech.push(part);
+      else notes.push(part.replace(/^condizioni e dotazione:\s*/i, ''));
+    }
+    const cityRaw = String(db && db.s ? db.s : '').split('·')[0].trim();
+    const city = (cityRaw && !/\d{6,}/.test(cityRaw)) ? cityRaw : '';
+    const gradeMap = {
+      'A+': 'Grado A+ (Pari al nuovo, nessuna usura visibile)',
+      'A': 'Grado A (Ottimo stato, lievi segni da normale utilizzo)',
+      'A-': 'Grado A- (Molto buono, piccoli segni estetici)',
+      'B': 'Grado B (Funzionale, segni estetici evidenti sulla scocca)'
+    };
+    const gCode = String(p.g || '').trim().toUpperCase();
+    const gradeDesc = gradeMap[gCode] || (gCode ? 'Grado ' + gCode : 'Testato e funzionante');
+    const alimCode = String(p.a || '').trim().toUpperCase();
+    const alimText = alimCode === 'SI' ? 'Alimentatore incluso' : (alimCode === 'NO' ? 'Alimentatore NON incluso (solo notebook)' : 'Verificare dotazione alimentatore');
+    return {
+      code: p.c || '',
+      name: p.n || 'Notebook',
+      cpu, ram, ssd, tech, notes, price,
+      screen: p.d ? p.d + '"' : '',
+      gradeDesc, alimText, city,
+      profile: getModelProfile(p.n)
+    };
+  }
+
+  function buildAdContent(p, portal) {
+    const d = parseProductForAds(p);
+    const shortSpec = [d.cpu, d.ram, d.ssd].filter(Boolean).join(' / ');
+    const techLines = d.tech.slice();
+    if (d.screen) techLines.push('Schermo: ' + d.screen);
+    techLines.push('Condizioni estetiche: ' + d.gradeDesc);
+    techLines.push('Dotazione: ' + d.alimText);
+
+    if (portal === 'fb') {
+      const title = `${d.name}${shortSpec ? ' - ' + shortSpec : ''}${d.price ? ' (' + d.price + ')' : ''}`;
+      const body = [
+        `💻 ${d.name.toUpperCase()} — ${d.profile.series}`,
+        ``,
+        `${d.profile.desc}`,
+        `Ideale per: ${d.profile.use}.`,
+        ``,
+        `⚙️ CARATTERISTICHE TECNICHE:`,
+        ...techLines.map(t => `• ${t}`),
+        d.notes.length ? `\n📝 NOTE E DETTAGLI SPECIFICI:\n• ${d.notes.join('\n• ')}` : '',
+        `\n✅ TEST E GARANZIA DI FUNZIONAMENTO:`,
+        `• Notebook controllato al 100% (display, tastiera, porte USB, Wi-Fi e batteria)`,
+        `• Pronto all'uso, foto reali dell'articolo in vendita`,
+        d.price ? `\n💶 PREZZO: ${d.price}` : '',
+        `\n📍 CONSEGNA E CONTATTI:`,
+        d.city ? `• Ritiro a mano in zona ${d.city} oppure spedizione tracciata ben imballata` : `• Disponibile per ritiro a mano o spedizione tracciata ben imballata`,
+        `• Scrivimi pure in privato per foto aggiuntive o informazioni (Rif. ${d.code}).`
+      ].filter(Boolean).join('\n');
+      return { title, body, note: 'Facebook Marketplace: titolo d’impatto + elenco con emoji + invito al messaggio diretto.' };
+    }
+
+    if (portal === 'vinted') {
+      const title = `${d.name}${shortSpec ? ' ' + shortSpec : ''} Ricondizionato Testato`.slice(0, 100);
+      const body = [
+        `Vendo ${d.name} (${d.profile.series}), completamente testato e perfettamente funzionante.`,
+        `${d.profile.desc}`,
+        ``,
+        `Specifiche principali:`,
+        ...techLines.map(t => `- ${t}`),
+        d.notes.length ? `\nDettagli aggiuntivi:\n- ${d.notes.join('\n- ')}` : '',
+        `\nStato e spedizione:`,
+        `- Tutte le foto nell'annuncio sono reali e mostrano l'esatto computer che riceverai.`,
+        `- Testato su schermo, tastiera, audio, porte e autonomia batteria.`,
+        `- Spedizione rapida tramite Vinted con imballaggio protettivo antiurto (pluriball e scatola rinforzata).`,
+        `- Disponibile per qualsiasi domanda prima dell'acquisto in chat Vinted.`
+      ].filter(Boolean).join('\n');
+      return { title, body, note: 'Vinted: conforme alle regole (nessun telefono o link esterno, focus su foto reali e imballo).' };
+    }
+
+    const title = `${d.name}${shortSpec ? ' - ' + shortSpec : ''}`.slice(0, 70);
+    const body = [
+      `Disponibile notebook ${d.name} (${d.profile.series}), selezionato e testato in laboratorio.`,
+      ``,
+      `DESCRIZIONE DEL MODELLO:`,
+      `${d.profile.desc} Perfetto per ${d.profile.use}.`,
+      ``,
+      `SCHEDA TECNICA:`,
+      ...techLines.map(t => `- ${t}`),
+      d.notes.length ? `\nNOTE SPECIFICHE DEL PC:\n- ${d.notes.join('\n- ')}` : '',
+      `\nCONDIZIONI E CONSEGNA:`,
+      `- Macchina verificata in ogni componente (display, tastiera, connettività, SSD e batteria).`,
+      `- Foto reali del notebook proposto.`,
+      d.city ? `- Consegna a mano su ${d.city} con possibilità di prova oppure spedizione tracciata (anche TuttoSubito).` : `- Consegna a mano oppure spedizione tracciata in tutta Italia (anche TuttoSubito).`,
+      `- Codice riferimento interno: ${d.code}.`
+    ].filter(Boolean).join('\n');
+    return { title, body, note: 'Subito.it: titolo SEO entro 70 caratteri con marca/modello/CPU + compatibilità TuttoSubito.' };
+  }
+
+  function showAdTab(portal) {
+    if (!curAdData) return;
+    const res = buildAdContent(curAdData, portal);
+    $('adHead').value = res.title;
+    $('adBody').value = res.body;
+    $('adPortalNote').textContent = res.note;
+    $('adCopied').textContent = '';
+  }
+
+  function openAdModal(p) {
+    curAdData = p;
+    $('adTitle').textContent = 'Crea Annuncio · ' + (p.c ? p.c + ' - ' : '') + (p.n || '');
+    showAdTab('fb');
+    $('adModal').style.display = 'flex';
+  }
+
+  $('tabFb').onclick = () => showAdTab('fb');
+  $('tabVi').onclick = () => showAdTab('vinted');
+  $('tabSu').onclick = () => showAdTab('subito');
+  $('adClose').onclick = () => { $('adModal').style.display = 'none'; };
+  $('adModal').onclick = e => { if (e.target === $('adModal')) $('adModal').style.display = 'none'; };
+
+  function copyAdText(txt, label) {
+    navigator.clipboard?.writeText(txt);
+    $('adCopied').textContent = label + ' copiato negli appunti!';
+    setTimeout(() => { $('adCopied').textContent = ''; }, 2500);
+  }
+  $('copyHead').onclick = () => copyAdText($('adHead').value, 'Titolo');
+  $('copyBody').onclick = () => copyAdText($('adBody').value, 'Testo');
+  $('copyAll').onclick = () => copyAdText($('adHead').value + '\n\n' + $('adBody').value, 'Titolo + Testo');
+
+
+
+
+
+
+
+
+
+  // ==================== BLOCCO 5: ABILITAZIONE COMANDI E PREZZI IN BLOCCO ====================
+  function enableAll() {
+    Array.of('pubGh','exp','migImg','optAll','impOld','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
+      if ($(id)) $(id).disabled = false;
+    });
+    $('lblOld').classList.remove('disabled');
+  }
+
+  function extractPriceValue(str) {
+    const m = String(str || '').match(/prezzo:\s*([\d.,]+)/i);
+    if (!m) {
+      const m2 = String(str || '').match(/([\d.,]+)/);
+      if (!m2) return null;
+      const v2 = parseFloat(m2.at(1).replace(/\./g, '').replace(',', '.'));
+      return isNaN(v2) ? null : v2;
+    }
+    const v = parseFloat(m.at(1).replace(/\./g, '').replace(',', '.'));
+    return isNaN(v) ? null : v;
+  }
+
+  function setPriceInSpec(kStr, newPriceNum) {
+    const formatted = Math.round(newPriceNum) + ' €';
+    const raw = String(kStr || '').trim();
+    if (/prezzo:\s*[\d.,]+\s*€?/i.test(raw)) {
+      return raw.replace(/prezzo:\s*[\d.,]+\s*€?/i, 'Prezzo: ' + formatted);
+    }
+    return raw ? (raw + ' | Prezzo: ' + formatted) : ('Prezzo: ' + formatted);
+  }
+
+  $('prApply').onclick = () => {
+    if (!db) return;
+    const val = parseFloat($('prVal').value);
+    if (!val || val <= 0) { alert('Inserisci un valore numerico maggiore di 0.'); $('prVal').focus(); return; }
+    const target = $('prTarget').value;
+    const mode = $('prMode').value;
+    const q = ($('lSearch').value || '').trim().toLowerCase();
+    let count = 0;
+
+    for (const p of db.p) {
+      if (target === 'filtered' && q && !Array.of(p.c, p.n, p.k, p.g).join(' ').toLowerCase().includes(q)) continue;
+      if (target === 'avail' && p.r) continue;
+
+      const curPrice = extractPriceValue(p.k);
+      if (curPrice === null || curPrice <= 0) continue;
+
+      const basePrice = p.op ? (extractPriceValue(p.op) || curPrice) : curPrice;
+      let nextPrice = curPrice;
+
+      if (mode === 'disc_eur') {
+        nextPrice = Math.max(1, Math.round(basePrice - val));
+        if (nextPrice < basePrice) p.op = Math.round(basePrice) + ' €';
+      } else if (mode === 'disc_pct') {
+        nextPrice = Math.max(1, Math.round(basePrice * (1 - val / 100)));
+        if (nextPrice < basePrice) p.op = Math.round(basePrice) + ' €';
+      } else if (mode === 'inc_eur') {
+        nextPrice = Math.round(curPrice + val);
+        delete p.op;
+      } else if (mode === 'inc_pct') {
+        nextPrice = Math.round(curPrice * (1 + val / 100));
+        delete p.op;
+      }
+
+      p.k = setPriceInSpec(p.k, nextPrice);
+      count++;
+    }
+    draw();
+    updateStatus('Prezzi aggiornati');
+    $('prMsg').textContent = 'Aggiornati ' + count + ' PC!';
+    setTimeout(() => { $('prMsg').textContent = ''; }, 3500);
+  };
+
+  $('prReset').onclick = () => {
+    if (!db) return;
+    let restored = 0;
+    for (const p of db.p) {
+      if (p.op) {
+        const orig = extractPriceValue(p.op);
+        if (orig !== null && orig > 0) {
+          p.k = setPriceInSpec(p.k, orig);
+          restored++;
+        }
+        delete p.op;
+      }
+    }
+    if (!restored) { alert('Nessuno sconto attivo da ripristinare.'); return; }
+    draw();
+    updateStatus('Prezzi ripristinati');
+    $('prMsg').textContent = 'Ripristinati ' + restored + ' PC al prezzo originale!';
+    setTimeout(() => { $('prMsg').textContent = ''; }, 3500);
+  };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // ==================== BLOCCO 6: ANTEPRIMA FOTO E RENDERING LISTA PC ====================
+  function resolvePhotoUrl(src) {
+    const s = String(src || '').trim();
+    if (!s || s.startsWith('data:') || /^https?:/i.test(s)) return s;
+    return 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH + s.replace(/^\/+/, '');
+  }
+
+  function getSizeLabel() {
+    if (!db) return '';
+    const bytes = JSON.stringify(db).length;
+    return bytes > 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : Math.round(bytes / 1024) + ' KB';
+  }
+
+  function updateStatus(prefix) {
+    if (!db) return;
+    $('msg').textContent = (prefix || 'Catalogo') + ' · ' + db.p.length + ' PC · Peso ~' + getSizeLabel();
+  }
+
+  function resetDraft() {
+    curIdx = -1; draft = new Array();
+    Array.of('fc','fn','fop','fk','fg','fd','fa').forEach(id => { $(id).value = ''; });
+    $('fr').checked = false;
+    renderThumbs();
+  }
+
+  function renderThumbs() {
+    $('fnfo').textContent = draft.length + '/5 foto (trascina per riordinare · la 1ª è la copertina)';
+    const nodes = draft.map((src, i) => {
+      const wrap = Object.assign(document.createElement('div'), { className: 'thumb', draggable: true });
+      wrap.ondragstart = () => { dragIdx = i; wrap.classList.add('drag'); };
+      wrap.ondragend = () => { dragIdx = -1; wrap.classList.remove('drag'); };
+      wrap.ondragover = e => e.preventDefault();
+      wrap.ondrop = e => {
+        e.preventDefault();
+        if (dragIdx < 0 || dragIdx === i) return;
+        const moved = draft.splice(dragIdx, 1).at(0);
+        draft.splice(i, 0, moved);
+        renderThumbs();
+      };
+      const img = Object.assign(document.createElement('img'), { src: resolvePhotoUrl(src), alt: 'Foto ' + (i + 1) });
+      const badge = Object.assign(document.createElement('span'), { textContent: i === 0 ? '1ª Cover' : (i + 1) });
+      const del = Object.assign(document.createElement('button'), {
+        type: 'button', textContent: '×', title: 'Rimuovi foto',
+        onclick: () => { draft.splice(i, 1); renderThumbs(); }
+      });
+      wrap.append(img, badge, del);
+      return wrap;
+    });
+    $('thumbs').replaceChildren(...nodes);
+  }
+
+  function draw() {
+    $('ct').value = db.t || '';
+    $('cs').value = db.s || '';
+    $('cw').value = db.w || '';
+    $('cp').value = db.pin || '';
+    $('cb').value = db.b || '';
+
+    let availCnt = 0, resCnt = 0, noPhotoCnt = 0, totalVal = 0;
+    for (const item of db.p) {
+      if (item.r) resCnt++; else availCnt++;
+      if (!Array.isArray(item.i) || !item.i.filter(Boolean).length) noPhotoCnt++;
+      const v = extractPriceValue(item.k);
+      if (v && v > 0) totalVal += v;
+    }
+    $('statsBar').innerHTML = `<span>Totale: <strong>${db.p.length}</strong></span> · <span style="color:#16a34a">Disponibili: <strong>${availCnt}</strong></span> · <span style="color:#d97706">Riservati: <strong>${resCnt}</strong></span> · <span style="color:${noPhotoCnt ? '#dc2626' : '#555'}">Senza foto: <strong>${noPhotoCnt}</strong></span> · <span>Valore catalogo: <strong>${Math.round(totalVal).toLocaleString('it-IT')} €</strong></span>`;
+
+    const q = ($('lSearch').value || '').trim().toLowerCase();
+    const onlyNoPhoto = $('fNoPhoto').checked;
+
+    const rows = db.p.map((p, idx) => ({ p, idx }))
+      .filter(({ p }) => {
+        const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : new Array();
+        if (onlyNoPhoto && photos.length > 0) return false;
+        return !q || Array.of(p.c, p.n, p.k, p.g).join(' ').toLowerCase().includes(q);
+      })
+      .map(({ p, idx }) => {
+        const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : new Array();
+        const div = Object.assign(document.createElement('div'), {
+          className: 'item',
+          style: p.r ? 'background:#fffbeb;border-radius:8px;padding:8px 10px' : ''
+        });
+
+        const left = Object.assign(document.createElement('div'), { style: 'display:flex;align-items:center;gap:12px;min-width:0' });
+        if (photos.length) {
+          const pic = Object.assign(document.createElement('img'), {
+            src: resolvePhotoUrl(photos.at(0)), alt: p.n || '',
+            style: 'width:68px;height:51px;object-fit:cover;border-radius:6px;border:1px solid #d4d4d8;flex-shrink:0'
+          });
+          left.append(pic);
+        } else {
+          const emptyPic = Object.assign(document.createElement('div'), {
+            textContent: 'No foto',
+            style: 'width:68px;height:51px;border-radius:6px;border:1px dashed #d4d4d8;background:#f4f4f5;color:#888;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0'
+          });
+          left.append(emptyPic);
+        }
+
+        const priceMatch = String(p.k || '').match(/prezzo:\s*([^|]+)/i);
+        const priceLabel = priceMatch ? ' · ' + (p.op ? '<s>' + p.op + '</s> ' : '') + '<strong>' + priceMatch.at(1).trim() + '</strong>' : '';
+        const resBadge = p.r ? ' <span style="background:#f59e0b;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">RISERVATO</span>' : '';
+        const info = Object.assign(document.createElement('div'), {
+          innerHTML: `${p.c} · ${p.n} (${photos.length}/5 foto)${priceLabel}${resBadge}`
+        });
+        left.append(info);
+
+        const act = Object.assign(document.createElement('div'), { style: 'display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0' });
+
+        if (idx > 0) {
+          act.append(Object.assign(document.createElement('button'), {
+            type: 'button', textContent: '↑ In cima', title: 'Sposta al primo posto',
+            onclick: () => {
+              const moved = db.p.splice(idx, 1).at(0);
+              db.p.unshift(moved);
+              if (curIdx === idx) curIdx = 0; else if (curIdx >= 0 && curIdx < idx) curIdx += 1;
+              draw(); updateStatus('Spostato in cima');
+            }
+          }));
+        }
+
+        act.append(
+          Object.assign(document.createElement('button'), {
+            type: 'button',
+            textContent: p.r ? '✓ Riservato' : 'Riservato',
+            style: p.r ? 'background:#f59e0b;color:#fff;border-color:#d97706;font-weight:600' : '',
+            title: 'Segna o rimuovi stato Riservato',
+            onclick: () => {
+              p.r = p.r ? 0 : 1;
+              draw(); updateStatus(p.r ? 'Segnato come Riservato' : 'Tornato disponibile');
+            }
+          }),
+          Object.assign(document.createElement('button'), {
+            type: 'button', textContent: 'Annunci', className: 'blue', title: 'Crea annunci per Facebook, Vinted e Subito.it',
+            onclick: () => openAdModal(p)
+          }),
+          Object.assign(document.createElement('button'), {
+            type: 'button', textContent: 'Duplica', title: 'Copia specifiche per inserire un PC gemello',
+            onclick: () => {
+              curIdx = -1; draft = new Array();
+              $('fc').value = ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
+              $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
+              $('fa').value = p.a || ''; $('fr').checked = false;
+              renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+              $('fc').focus();
+              updateStatus('Duplicato da ' + (p.c || '') + ': inserisci il nuovo codice');
+            }
+          }),
+          Object.assign(document.createElement('button'), {
+            type: 'button', textContent: 'Modifica',
+            onclick: () => {
+              curIdx = idx; draft = photos.slice(0, 5);
+              $('fc').value = p.c || ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
+              $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
+              $('fa').value = p.a || ''; $('fr').checked = !!p.r;
+              renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }),
+          Object.assign(document.createElement('button'), {
+            type: 'button', textContent: 'Elimina',
+            onclick: () => {
+              if (!confirm('Vuoi davvero eliminare ' + p.c + ' · ' + p.n + '?')) return;
+              db.p.splice(idx, 1);
+              if (curIdx === idx) resetDraft(); else if (curIdx > idx) curIdx -= 1;
+              draw(); updateStatus('Eliminato');
+            }
+          })
+        );
+        div.append(left, act);
+        return div;
+      });
+    $('list').replaceChildren(...rows);
+  }
+  $('lSearch').oninput = () => { if (db) draw(); };
+  $('fNoPhoto').onchange = () => { if (db) draw(); };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // ==================== BLOCCO 7: GESTIONE FOTO E APERTURA FILE ====================
+  const compressSrc = (src, forceNewUpload = false) => new Promise((ok, fail) => {
+    const currentKB = Math.round((src.length * 3) / 4 / 1024);
+    const im = new Image(); im.onerror = fail;
+    im.onload = () => {
+      const maxSide = Math.max(im.width, im.height);
+      if (!forceNewUpload && maxSide <= MAX_DIM && currentKB <= MAX_KB) { ok(src); return; }
+      const s = Math.min(1, MAX_DIM / maxSide);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * s);
+      cv.height = Math.round(im.height * s);
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(im, 0, 0, cv.width, cv.height);
+      const webp = cv.toDataURL('image/webp', QUALITY);
+      const out = webp.startsWith('data:image/webp') ? webp : cv.toDataURL('image/jpeg', QUALITY);
+      ok((out.length >= src.length && maxSide <= MAX_DIM) ? src : out);
+    };
+    im.src = src;
+  });
+
+  const zipImg = file => new Promise((ok, fail) => {
+    const r = new FileReader(); r.onerror = fail;
+    r.onload = () => compressSrc(r.result, true).then(ok, fail);
+    r.readAsDataURL(file);
+  });
+
+  $('fi').onchange = async e => {
+    $('fnfo').textContent = 'Compressione...';
+    for (const f of Array.from(e.target.files).slice(0, 5 - draft.length)) {
+      try { draft.push(await zipImg(f)); } catch (_) {}
+    }
+    renderThumbs(); e.target.value = '';
+  };
+
+  $('optAll').onclick = async () => {
+    if (!db) return;
+    $('optAll').disabled = true; $('msg').textContent = 'Controllo foto esistenti...';
+    let optimized = 0, skipped = 0;
+    for (const p of db.p) {
+      if (!Array.isArray(p.i)) continue;
+      for (let j = 0; j < p.i.length; j++) {
+        if (p.i.at(j) && p.i.at(j).startsWith('data:image/')) {
+          try {
+            const before = p.i.at(j), after = await compressSrc(before, false);
+            if (after !== before) { p.i.splice(j, 1, after); optimized++; } else { skipped++; }
+          } catch (_) {}
+        }
+      }
+    }
+    renderThumbs(); draw(); $('optAll').disabled = false;
+    updateStatus(`Ottimizzate ${optimized} foto (${skipped} già OK)`);
+  };
+
+  function loadHtmlCatalog(text, label) {
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    const node = doc.getElementById('data');
+    if (!node) throw new Error('Dati catalogo non trovati');
+    const parsed = JSON.parse(node.textContent);
+    if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido');
+    templateDoc = doc; db = parsed;
+    if (!Array.isArray(db.p)) db.p = new Array();
+    resetDraft(); enableAll(); draw(); updateStatus(label);
+  }
+
+  $('loadGh').onclick = async () => {
+    $('loadGh').disabled = true;
+    $('msg').textContent = 'Scaricamento catalogo da GitHub...';
+    try {
+      const token = $('ghTok').value.trim();
+      let htmlText = '';
+      if (token) {
+        const baseApi = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO;
+        const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+        const headers = { Authorization: auth, Accept: 'application/vnd.github+json' };
+        const res = await fetch(baseApi + SLASH + 'contents' + SLASH + 'index.html?t=' + Date.now(), { headers });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const info = await res.json();
+        let b64 = String(info.content || '').replace(/\s+/g, '');
+        if (!b64 && info.sha) {
+          const blobRes = await fetch(baseApi + SLASH + 'git' + SLASH + 'blobs' + SLASH + info.sha, { headers });
+          if (!blobRes.ok) throw new Error('Blob HTTP ' + blobRes.status);
+          const blobInfo = await blobRes.json();
+          b64 = String(blobInfo.content || '').replace(/\s+/g, '');
+        }
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        htmlText = new TextDecoder().decode(bytes);
+      } else {
+        const pubUrl = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH + 'index.html?t=' + Date.now();
+        const res = await fetch(pubUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        htmlText = await res.text();
+      }
+      loadHtmlCatalog(htmlText, 'Caricato da GitHub');
+    } catch (err) {
+      $('msg').textContent = 'Errore caricamento online: ' + err.message;
+    }
+    $('loadGh').disabled = false;
+  };
+
+  $('imp').onchange = async e => {
+    const file = e.target.files.item(0); if (!file) return;
+    try {
+      loadHtmlCatalog(await file.text(), 'Aperto da file');
+    } catch (_) { $('msg').textContent = 'File non valido'; }
+    e.target.value = '';
+  };
+
+  $('impOld').onchange = async e => {
+    const file = e.target.files.item(0); if (!file || !db) return;
+    try {
+      const text = await file.text();
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      const node = doc.getElementById('data');
+      if (!node) throw new Error('missing data');
+      const oldDb = JSON.parse(node.textContent);
+      if (!oldDb || !Array.isArray(oldDb.p)) throw new Error('invalid json');
+      const oldMap = new Map();
+      for (const op of oldDb.p) {
+        if (op.c && Array.isArray(op.i) && op.i.filter(Boolean).length > 0) {
+          oldMap.set(String(op.c).trim().toLowerCase(), op.i.filter(Boolean).slice(0, 5));
+        }
+      }
+      let restoredPC = 0;
+      for (const p of db.p) {
+        const code = String(p.c || '').trim().toLowerCase();
+        if (oldMap.has(code)) { p.i = oldMap.get(code); restoredPC++; }
+      }
+      resetDraft(); draw(); updateStatus(`Recuperate foto per ${restoredPC} PC dal vecchio file`);
+    } catch (_) { $('msg').textContent = 'Vecchio file non valido'; }
+    e.target.value = '';
+  };
+
+
+
+
+
+
+
+
+
+
+
+  // ==================== BLOCCO 8: IMPORTAZIONE EXCEL E PUBBLICAZIONE GITHUB ====================
+  $('ct').oninput = e => { if (db) db.t = e.target.value; };
+  $('cs').oninput = e => { if (db) db.s = e.target.value; };
+  $('cw').oninput = e => { if (db) db.w = e.target.value; };
+  $('cp').oninput = e => { if (db) db.pin = e.target.value.trim(); };
+  $('cb').oninput = e => { if (db) db.b = e.target.value.trim(); };
+
+  $('bulkBtn').onclick = () => {
+    if (!db) return;
+    const cleanZero = v => { const s = String(v || '').trim(); return s === '0' ? '' : s; };
+    const cleanText = v => String(v || '').replace(/\r?\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    const raw = $('bulk').value.trim();
+    if (!raw) return;
+
+    const sep = raw.includes('\t') ? '\t' : ';';
+    const rows = new Array();
+    let row = new Array(), cell = '', inQuotes = false, atCellStart = true;
+
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw.charAt(i), next = raw.charAt(i + 1);
+      if (ch === '"' && atCellStart && !inQuotes) { inQuotes = true; atCellStart = false; }
+      else if (ch === '"' && inQuotes) { if (next === '"') { cell += '"'; i++; } else { inQuotes = false; } }
+      else if (ch === sep && !inQuotes) { row.push(cleanText(cell)); cell = ''; atCellStart = true; }
+      else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+        if (ch === '\r') i++;
+        row.push(cleanText(cell));
+        if (row.some(Boolean)) rows.push(row);
+        row = new Array(); cell = ''; atCellStart = true;
+      } else { cell += ch; atCellStart = false; }
+    }
+    if (cell || row.length) { row.push(cleanText(cell)); if (row.some(Boolean)) rows.push(row); }
+
+    let added = 0, updated = 0;
+    for (const cols of rows) {
+      if (cols.length < 2) continue;
+      const first = cols.at(0).toLowerCase(), second = (cols.at(1) || '').toLowerCase();
+      if (first === 'stato' || first === 'codice' || second === 'codice') continue;
+
+      let c = '', brand = '', model = '', k = '', g = '', d = '', a = '', note = '', price = '';
+      if (cols.length >= 10) { c = cols.at(1); brand = cols.at(2); model = cols.at(3); k = cols.at(4); g = cols.at(5); d = cols.at(6); a = cols.at(7); note = cols.at(8); price = cols.at(9); }
+      else if (cols.length === 9) { c = cols.at(0); brand = cols.at(1); model = cols.at(2); k = cols.at(3); g = cols.at(4); d = cols.at(5); a = cols.at(6); note = cols.at(7); price = cols.at(8); }
+      else if (cols.length >= 7) { c = cols.at(0); brand = cols.at(1); model = cols.at(2); k = cols.at(3); g = cols.at(4); d = cols.at(5); a = cols.at(6); note = cols.at(7) || ''; }
+      else { c = cols.at(0); model = cols.at(1); k = cols.at(2) || ''; g = cols.at(3) || ''; d = cols.at(4) || ''; a = cols.at(5) || ''; }
+
+      brand = cleanZero(brand); model = cleanZero(model);
+      const n = (brand && !model.toLowerCase().startsWith(brand.toLowerCase())) ? (brand + ' ' + model).trim() : (model || brand);
+      if (!c || !n) continue;
+      g = cleanZero(g); a = cleanZero(a);
+      note = cleanZero(note).replace(new RegExp('^' + BSLASH + '|+' + BSLASH + 's*'), '');
+      price = cleanZero(price);
+      const priceLabel = price ? (price.includes('€') ? 'Prezzo: ' + price : 'Prezzo: ' + price + ' €') : '';
+      const spec = Array.of(k || '', note, priceLabel).filter(Boolean).join(' | ');
+      const idx = db.p.findIndex(p => String(p.c || '').toLowerCase() === c.toLowerCase());
+      if (idx >= 0) {
+        const old = db.p.at(idx);
+        const rec = { c, n, k: spec, g, d: d || '', a, i: Array.isArray(old.i) ? old.i : new Array() };
+        if (old.op) rec.op = old.op;
+        if (old.r) rec.r = old.r;
+        db.p.splice(idx, 1, rec);
+        updated += 1;
+      } else {
+        db.p.push({ c, n, k: spec, g, d: d || '', a, i: new Array() });
+        added += 1;
+      }
+    }
+    $('bulk').value = ''; draw(); updateStatus('Importati');
+    $('bulkMsg').textContent = 'Aggiunti: ' + added + ' · Aggiornati: ' + updated;
+  };
+
+  function commitDraft() {
+    const c = $('fc').value.trim(), n = $('fn').value.trim();
+    if (!c || !n) return false;
+    const rec = { c, n, k: $('fk').value.trim(), g: $('fg').value.trim(), d: $('fd').value.trim(), a: $('fa').value.trim(), i: draft.slice(0, 5) };
+    const op = $('fop').value.trim();
+    if (op) rec.op = op;
+    if ($('fr').checked) rec.r = 1;
+    if (curIdx >= 0) db.p.splice(curIdx, 1, rec); else db.p.push(rec);
+    resetDraft(); return true;
+  }
+
+  async function uploadSinglePhotoToGh(dataUrl, filePath, auth) {
+    const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + filePath;
+    let sha = '';
+    const getRes = await fetch(api + '?t=' + Date.now(), {
+      headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
+    });
+    if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
+
+    const b64 = dataUrl.split(',').at(1);
+    const payload = { message: 'Foto ' + filePath, content: b64 };
+    if (sha) payload.sha = sha;
+
+    const putRes = await fetch(api, {
+      method: 'PUT',
+      headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
+      body: JSON.stringify(payload)
+    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || ('Foto HTTP ' + putRes.status));
+    }
+  }
+
+  async function syncEmbeddedPhotosToGh(token) {
+    const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+    let uploaded = 0;
+    const stamp = Date.now().toString(36).slice(-4);
+    for (const p of db.p) {
+      if (!Array.isArray(p.i)) continue;
+      const safeCode = String(p.c || 'pc').replace(/[^a-zA-Z0-9_-]/g, '_');
+      for (let j = 0; j < p.i.length; j++) {
+        const src = p.i.at(j);
+        if (src && src.startsWith('data:image/')) {
+          const ext = src.startsWith('data:image/webp') ? 'webp' : 'jpg';
+          const filePath = 'img/' + safeCode + '_' + (j + 1) + '_' + stamp + '.' + ext;
+          $('msg').textContent = 'Caricamento foto ' + filePath + '...';
+          await uploadSinglePhotoToGh(src, filePath, auth);
+          p.i.splice(j, 1, filePath);
+          uploaded++;
+        }
+      }
+    }
+    return uploaded;
+  }
+
+  $('migImg').onclick = async () => {
+    if (!db) return;
+    const token = $('ghTok').value.trim();
+    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sotto.'); $('ghTok').focus(); return; }
+    $('migImg').disabled = true; $('pubGh').disabled = true;
+    try {
+      commitDraft();
+      const moved = await syncEmbeddedPhotosToGh(token);
+      draw();
+      if (moved > 0) {
+        updateStatus('Spostate ' + moved + ' foto in img/! Ora premi "Pubblica online" per salvare index.html leggero');
+      } else {
+        updateStatus('Tutte le foto sono già nella cartella img/!');
+      }
+    } catch (err) {
+      $('msg').textContent = 'Errore spostamento foto: ' + err.message;
+    }
+    $('migImg').disabled = false; $('pubGh').disabled = false;
+  };
+
+  function buildHtmlOutput() {
+    commitDraft(); draw();
+    const safeJson = JSON.stringify(db).replace(/</g, BSLASH + 'u003c');
+    templateDoc.getElementById('data').textContent = safeJson;
+    return '<' + '!doctype html>\n' + templateDoc.documentElement.outerHTML;
+  }
+
+  $('clr').onclick = resetDraft;
+  $('fm').onsubmit = e => { e.preventDefault(); if (db && commitDraft()) { draw(); updateStatus('Salvato in lista'); } };
+
+  $('pubGh').onclick = async () => {
+    if (!templateDoc || !db) return;
+    const token = $('ghTok').value.trim();
+    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sotto.'); $('ghTok').focus(); return; }
+    $('pubGh').disabled = true; $('migImg').disabled = true;
+    $('msg').textContent = 'Controllo foto e pubblicazione su GitHub...';
+    try {
+      commitDraft();
+      await syncEmbeddedPhotosToGh(token);
+      const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'index.html';
+      const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+      let sha = '';
+      const getRes = await fetch(api + '?t=' + Date.now(), {
+        headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
+      });
+      if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
+      else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
+
+      $('msg').textContent = 'Pubblicazione index.html leggero su GitHub...';
+      const html = buildHtmlOutput();
+      const bytes = new TextEncoder().encode(html);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
+      const payload = { message: 'Aggiornamento catalogo', content: btoa(bin) };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(api, {
+        method: 'PUT',
+        headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify(payload)
+      });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || ('HTTP ' + putRes.status));
+      }
+      updateStatus('Pubblicato online su GitHub!');
+    } catch (err) {
+      $('msg').textContent = 'Errore GitHub: ' + err.message;
+    }
+    $('pubGh').disabled = false; $('migImg').disabled = false;
+  };
+
+  $('exp').onclick = async () => {
+    if (!templateDoc || !db) return;
+    const out = buildHtmlOutput();
+    const blob = new Blob(Array.of(out), { type: 'text/html;charset=utf-8' });
+    if (window.showSaveFilePicker) {
+      try {
+ const handle = await window.showSaveFilePicker({
+          suggestedName: 'index.html',
+          types: Array.of({ description: 'Pagina HTML', accept: { 'text/html': Array.of('.html') } })
+        });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        updateStatus('Salvato (' + handle.name + ')');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') { $('msg').textContent = 'Salvataggio annullato'; return; }
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    updateStatus('Scaricato');
+  };
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

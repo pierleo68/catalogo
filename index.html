@@ -258,9 +258,6 @@ h2{margin:4px 0 6px;font-size:17px}
 
 
 
-
-
-
 <!-- ==================== BLOCCO 2: ICONE COLORATE, FILTRI E GALLERIA ==================== -->
 <script>
 const db = JSON.parse(document.getElementById('data').textContent);
@@ -323,7 +320,7 @@ function startCatalog() {
 
   let brandSel = '';
   const getBrand = n => {
-    const w = String(n || '').trim().split(/\s+/)[0] || '';
+    const w = String(n || '').trim().split(/\s+/).at(0) || '';
     if (!w) return '';
     return /^(hp|msi|ibm|lg)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
   };
@@ -334,7 +331,7 @@ function startCatalog() {
       const b = getBrand(p.n);
       if (b) counts.set(b, (counts.get(b) || 0) + 1);
     });
-    const listB = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    const listB = Array.from(counts.entries()).sort((a, b) => b.at(1) - a.at(1));
     if (listB.length < 2) { $('brandBar').hidden = true; return; }
 
     const makeCard = (label, sub, val, isAll) => {
@@ -374,16 +371,6 @@ function startCatalog() {
     if (e.key === 'ArrowLeft' && lbImgs.length > 1) $('lp').click();
     if (e.key === 'ArrowRight' && lbImgs.length > 1) $('ln').click();
   });
-
-
-
-
-
-
-
-
-
-
 
 
 

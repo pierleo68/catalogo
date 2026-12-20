@@ -57,6 +57,21 @@ h2{margin:4px 0 6px;font-size:17px}
 .lock-box input{width:100%;font:inherit;padding:10px 12px;border:1px solid #d4d4d8;border-radius:8px;text-align:center;font-size:18px;letter-spacing:2px;margin-bottom:10px}
 .lock-box button{width:100%;font:inherit;background:#111;color:#fff;border:0;border-radius:8px;padding:10px;font-weight:600;cursor:pointer}
 .lock-err{color:#dc2626;font-size:13px;margin-top:8px;min-height:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ==================== BLOCCO 1B: STILI GUIDA, MARCHE E CHIUSURA HEAD ==================== -->
 .info-guide{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;margin-bottom:20px}
 .info-guide h3{margin:0 0 12px;font-size:16px;font-weight:700;color:#111}
 .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
@@ -94,7 +109,9 @@ h2{margin:4px 0 6px;font-size:17px}
 .brand-card.active{border-color:#111;box-shadow:0 0 0 3px rgba(22,163,74,.35);transform:translateY(-2px)}
 .brand-name{font-size:16px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;line-height:1.1}
 .brand-cnt{font-size:12px;font-weight:600;opacity:.9;margin-top:6px}
-
+.admin-foot{margin-top:32px;padding-top:14px;border-top:1px solid #e4e4e7;text-align:center}
+.admin-lnk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#71717a;text-decoration:none;padding:6px 12px;border-radius:8px}
+.admin-lnk:hover{color:#111;background:#e4e4e7}
 @media (max-width:640px){
   main{padding:14px 12px 36px}
   h1{font-size:21px}
@@ -126,6 +143,17 @@ h2{margin:4px 0 6px;font-size:17px}
 }
 </style>
 </head>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -234,6 +262,12 @@ h2{margin:4px 0 6px;font-size:17px}
     <span id="res" class="res"></span>
   </div>
   <section id="grid" class="grid"></section>
+  <footer class="admin-foot">
+    <a class="admin-lnk" href="gestione.html" title="Accesso riservato amministratore">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      Area Gestione
+    </a>
+  </footer>
 </main>
 <div id="lb" class="modal" hidden="">
   <button id="x" type="button">×</button>
@@ -250,9 +284,6 @@ h2{margin:4px 0 6px;font-size:17px}
     <p id="nmBody" style="margin:0;font-size:14px;line-height:1.5;color:#333;white-space:pre-line"></p>
   </div>
 </div>
-
-
-
 
 
 

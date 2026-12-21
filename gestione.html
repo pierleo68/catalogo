@@ -55,10 +55,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 <!-- ========================================================================= -->
-<!-- [BLOCCO 2] PULSANTI GITHUB, AZIONI IN BLOCCO E IMPORTAZIONE EXCEL         -->
+<!-- [BLOCCO 2] BARRA PULITA (DOWNLOAD / UPLOAD) E AZIONI IN BLOCCO            -->
 <!-- ========================================================================= -->
 <body>
 <div id="adminLock" class="lock" hidden>
@@ -73,31 +71,23 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 <main>
   <h1>Gestione Catalogo</h1>
-  <p class="sub">1) Carica da GitHub o apri <strong>catalogo.json</strong> · 2) Modifica PC · 3) Pubblica online.</p>
+  <p class="sub">Scarica i dati online, modifica i PC e pubblica tutto con 1 clic.</p>
 
   <section class="box grid">
     <div class="row">
-      <button id="loadGh" class="dark" type="button">1. Carica da GitHub (Online)</button>
-      <label class="lbl" for="imp">Apri file locale</label>
-      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden>
-      <button id="pubGh" class="blue" type="button" disabled>Pubblica online (GitHub)</button>
-      <button id="exp" class="green" type="button" disabled>Salva copia locale</button>
-      <label class="lbl" for="upIdx" style="background:#f4f4f5;font-weight:600">Carica grafica (index.html)</label>
-      <input id="upIdx" type="file" accept=".html,text/html" hidden>
-      <button id="migImg" type="button" disabled style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
-      <button id="optAll" type="button" disabled>Comprimi foto esistenti</button>
-      <label id="lblOld" class="lbl disabled" for="impOld">Recupera foto da vecchio index.html</label>
-      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden disabled>
-      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">Apri catalogo online</a>
-      <a id="lnkUp" class="lnk" href="https://github.com" target="_blank" rel="noopener">Carica su GitHub</a>
-      <span id="msg" class="sub" style="margin:0">Nessun file aperto</span>
+      <button id="loadGh" class="dark" type="button">⬇️ Download (Carica da GitHub)</button>
+      <button id="pubGh" class="blue" type="button" disabled>🚀 Pubblica modifiche online</button>
+      <label class="lbl green" for="upAny" style="color:#fff">⬆️ Upload file dal PC (index / gestione / json)</label>
+      <input id="upAny" type="file" accept=".html,.json,text/html,application/json" multiple hidden>
+      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">🌐 Apri catalogo online</a>
+      <span id="msg" class="sub" style="margin:0">Pronto</span>
     </div>
     <input id="ct" placeholder="Nome vetrina" disabled>
     <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
     <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
-    <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato solo su questo dispositivo per caricare e pubblicare con 1 clic)">
+    <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato automaticamente su questo PC)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" type="password" placeholder="Nuovo PIN Area Gestione" style="flex:1 1 180px">
       <button id="saveAdmPin" type="button" class="dark">Cambia PIN Area Gestione</button>
@@ -108,7 +98,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   <section class="box grid">
     <div class="row" style="justify-content:space-between">
       <strong>Azioni in Blocco: Prezzi, Sconti e Spedizione</strong>
-      <span class="sub" style="margin:0">Scegli i PC destinatari e applica variazione prezzi o modalità spedizione</span>
+      <span class="sub" style="margin:0">Applica variazioni o modalità spedizione ai PC selezionati</span>
     </div>
     <select id="prTarget" disabled>
       <option value="all">Applica a: Tutti i PC in catalogo</option>
@@ -140,6 +130,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
+
+
+
+
 
 
 
@@ -276,8 +270,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
 <!-- ========================================================================= -->
@@ -314,7 +306,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   }
 
   $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
-  $('lnkUp').href = 'https:' + SLASH + SLASH + 'github.com' + SLASH + GH_USER + SLASH + GH_REPO;
   $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
   $('ghTok').oninput = e => localStorage.setItem('gh_pat_catalogo', e.target.value.trim());
 
@@ -382,7 +373,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-                // =========================================================================
+
+
+
+
+
+
+
+
+// =========================================================================
 // [BLOCCO 5] GENERAZIONE TESTI ANNUNCI PER PORTALI
 // =========================================================================
   function parseProductForAds(p) {
@@ -395,7 +394,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       else if (/^ram:/i.test(part)) { ram = part.replace(/^ram:\s*/i, ''); tech.push(part); }
       else if (/^(ssd|hd|hdd|nvme|disco):/i.test(part)) { ssd = part.replace(/^(ssd|hd|hdd|nvme|disco):\s*/i, ''); tech.push(part); }
       else if (/^batt/i.test(part)) tech.push(part);
-      else if (/^(gpu|scheda video):/i.test(part)) tech.push(part);
+      else if (/^(gpu|scheda video|video|grafica|vga):/i.test(part)) tech.push(part);
       else notes.push(part.replace(/^condizioni e dotazione:\s*/i, ''));
     }
     const cityRaw = String(db && db.s ? db.s : '').split('·').at(0).trim();
@@ -443,7 +442,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         `⚙️ CARATTERISTICHE TECNICHE:`,
         ...techLines.map(t => `• ${t}`),
         d.notes.length ? `\n📝 NOTE E DETTAGLI SPECIFICI:\n• ${d.notes.join('\n• ')}` : '',
-        `\n✅ TEST E GARANZIA DI FUNZIONAMENTO:`,
+        `\n✅ TEST E CONTROLLO QUALITÀ:`,
         `• Notebook controllato al 100% (display, tastiera, porte USB, Wi-Fi e batteria)`,
         `• Pronto all'uso, foto reali dell'articolo in vendita`,
         d.price ? `\n💶 PREZZO: ${d.price}` : '',
@@ -512,11 +511,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
 // =========================================================================
-// [BLOCCO 6A] DISEGNO LOCANDINA STILE VETRINA CON ICONE (1200x1600)
+// [BLOCCO 6A] DISEGNO LOCANDINA FORMATO A4 (1240x1754) CON ICONE
 // =========================================================================
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
     const words = String(text || '').split(/\s+/);
@@ -565,8 +561,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
     // Decorazioni luminose sullo sfondo
     ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-    ctx.beginPath(); ctx.arc(W - 80, 120, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(100, H - 180, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 80, 130, 280, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(110, H - 190, 240, 0, Math.PI * 2); ctx.fill();
 
     // Fascia superiore colorata
     const topGrad = ctx.createLinearGradient(0, 0, W, 0);
@@ -574,87 +570,87 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     topGrad.addColorStop(0.5, '#059669');
     topGrad.addColorStop(1, '#0284c7');
     ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, W, 185);
+    ctx.fillRect(0, 0, W, 200);
 
     // Striscia oro sottile sotto header
     ctx.fillStyle = '#facc15';
-    ctx.fillRect(0, 185, W, 10);
+    ctx.fillRect(0, 200, W, 12);
 
     // Titolo vetrina
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 50px system-ui, sans-serif';
-    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 55, 82);
+    ctx.font = '900 54px system-ui, sans-serif';
+    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 58, 90);
 
     ctx.fillStyle = '#fef08a';
-    ctx.font = '800 28px system-ui, sans-serif';
-    ctx.fillText('★ TESTATO AL 100%  ·  FOTO REALI  ·  PRONTO ALL\'USO ★', 55, 138);
+    ctx.font = '800 31px system-ui, sans-serif';
+    ctx.fillText('★ TESTATO AL 100%  ·  FOTO REALI  ·  PRONTO ALL\'USO ★', 58, 150);
 
-    // Scheda bianca centrale effetto poster con bordo luminoso
+    // Scheda bianca centrale effetto poster A4 con bordo luminoso
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.roundRect(45, 220, W - 90, H - 395, 28);
+    ctx.roundRect(45, 240, W - 90, H - 430, 30);
     ctx.fill();
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 6;
     ctx.strokeStyle = '#34d399';
     ctx.stroke();
 
     // Riquadro foto grande
-    const imgX = 75, imgY = 248, imgW = W - 150, imgH = 490;
+    const imgX = 78, imgY = 270, imgW = W - 156, imgH = 540;
     const photoBg = ctx.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
     photoBg.addColorStop(0, '#f8fafc');
     photoBg.addColorStop(1, '#e2e8f0');
     ctx.fillStyle = photoBg;
     ctx.beginPath();
-    ctx.roundRect(imgX, imgY, imgW, imgH, 20);
+    ctx.roundRect(imgX, imgY, imgW, imgH, 22);
     ctx.fill();
 
     const drawDetails = () => {
       // Badge Codice scuro in alto a sinistra
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.roundRect(95, 268, 190, 54, 14);
+      ctx.roundRect(100, 290, 205, 58, 14);
       ctx.fill();
       ctx.fillStyle = '#facc15';
-      ctx.font = '900 27px system-ui, sans-serif';
-      ctx.fillText('COD. ' + (p.c || ''), 116, 304);
+      ctx.font = '900 30px system-ui, sans-serif';
+      ctx.fillText('COD. ' + (p.c || ''), 122, 330);
 
       // Badge Grado colorato in alto a destra
       if (p.g) {
         ctx.fillStyle = '#16a34a';
         ctx.beginPath();
-        ctx.roundRect(W - 305, 268, 210, 54, 14);
+        ctx.roundRect(W - 320, 290, 220, 58, 14);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 27px system-ui, sans-serif';
-        ctx.fillText('GRADO ' + p.g, W - 280, 304);
+        ctx.font = '900 30px system-ui, sans-serif';
+        ctx.fillText('GRADO ' + p.g, W - 294, 330);
       }
 
       // Bollino rosso/arancio sull'angolo della foto
       const hasDiscount = !!p.op;
       ctx.save();
-      ctx.translate(W - 165, imgY + imgH - 42);
+      ctx.translate(W - 175, imgY + imgH - 46);
       ctx.rotate(-0.11);
       ctx.fillStyle = hasDiscount ? '#dc2626' : '#ea580c';
       ctx.beginPath();
-      ctx.roundRect(-125, -34, 250, 68, 16);
+      ctx.roundRect(-135, -36, 270, 72, 18);
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#fef08a';
       ctx.stroke();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 27px system-ui, sans-serif';
+      ctx.font = '900 29px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA', 0, 9);
+      ctx.fillText(hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA', 0, 10);
       ctx.restore();
       ctx.textAlign = 'left';
 
       // Nome Modello grande
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 50px system-ui, sans-serif';
-      let curY = wrapCanvasText(ctx, d.name, 75, 805, W - 150, 58, 2);
+      ctx.font = '900 56px system-ui, sans-serif';
+      let curY = wrapCanvasText(ctx, d.name, 78, 880, W - 156, 64, 2);
 
       // Estrazione completa di TUTTE le specifiche tecniche con icone
-      curY += 12;
+      curY += 16;
       const allParts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
       const fullSpecs = new Array();
       for (const part of allParts) {
@@ -675,20 +671,20 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         { bg: '#dcfce7', fg: '#166534' }
       ];
 
-      ctx.font = '800 26px system-ui, sans-serif';
-      let px = 75, cIdx = 0;
+      ctx.font = '800 30px system-ui, sans-serif';
+      let px = 78, cIdx = 0;
       for (const rawItem of fullSpecs) {
         const isGpu = /^(gpu|scheda video|video|grafica|vga):/i.test(rawItem);
         const label = addSpecIcon(rawItem);
-        const tw = ctx.measureText(label).width + 36;
-        if (px + tw > W - 75) { px = 75; curY += 58; }
+        const tw = ctx.measureText(label).width + 40;
+        if (px + tw > W - 78) { px = 78; curY += 66; }
 
         if (isGpu) {
           ctx.fillStyle = '#ffedd5';
           ctx.beginPath();
-          ctx.roundRect(px, curY - 35, tw, 48, 12);
+          ctx.roundRect(px, curY - 40, tw, 54, 14);
           ctx.fill();
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 3;
           ctx.strokeStyle = '#ea580c';
           ctx.stroke();
           ctx.fillStyle = '#9a3412';
@@ -696,82 +692,79 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
           const col = pillColors.at(cIdx % pillColors.length);
           ctx.fillStyle = col.bg;
           ctx.beginPath();
-          ctx.roundRect(px, curY - 35, tw, 48, 12);
+          ctx.roundRect(px, curY - 40, tw, 54, 14);
           ctx.fill();
           ctx.fillStyle = col.fg;
           cIdx++;
         }
-        ctx.fillText(label, px + 18, curY - 2);
-        px += tw + 14;
+        ctx.fillText(label, px + 20, curY - 2);
+        px += tw + 16;
       }
 
-      // Descrizione sintetica (solo se c'è spazio prima del prezzo)
-      const priceBoxY = H - 325;
-      curY += 54;
-      if (curY + 40 < priceBoxY) {
+      // Descrizione sintetica (adattata allo spazio disponibile prima del prezzo)
+      const priceBoxY = H - 355;
+      curY += 62;
+      if (curY + 42 < priceBoxY) {
         ctx.fillStyle = '#334155';
-        ctx.font = '600 25px system-ui, sans-serif';
-        const maxDescLines = (priceBoxY - curY) > 75 ? 2 : 1;
-        wrapCanvasText(ctx, d.profile.desc, 75, curY, W - 150, 34, maxDescLines);
+        ctx.font = '600 28px system-ui, sans-serif';
+        const maxDescLines = (priceBoxY - curY) > 85 ? 2 : 1;
+        wrapCanvasText(ctx, d.profile.desc, 78, curY, W - 156, 38, maxDescLines);
       }
 
-      // Box Prezzo stile cartellino vetrina giallo/verde
-      const pGrad = ctx.createLinearGradient(75, priceBoxY, W - 75, priceBoxY + 125);
+      // Box Prezzo stile cartellino vetrina A4 giallo/verde
+      const pGrad = ctx.createLinearGradient(78, priceBoxY, W - 78, priceBoxY + 140);
       pGrad.addColorStop(0, '#fef08a');
       pGrad.addColorStop(1, '#fde047');
       ctx.fillStyle = pGrad;
       ctx.beginPath();
-      ctx.roundRect(75, priceBoxY, W - 150, 125, 22);
+      ctx.roundRect(78, priceBoxY, W - 156, 140, 24);
       ctx.fill();
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 5;
       ctx.strokeStyle = '#eab308';
       ctx.stroke();
 
       ctx.fillStyle = '#854d0e';
-      ctx.font = '900 27px system-ui, sans-serif';
-      ctx.fillText('PREZZO SPECIALE VETRINA', 105, priceBoxY + 44);
+      ctx.font = '900 30px system-ui, sans-serif';
+      ctx.fillText('PREZZO SPECIALE VETRINA', 110, priceBoxY + 48);
 
       ctx.fillStyle = '#dc2626';
-      ctx.font = '900 70px system-ui, sans-serif';
+      ctx.font = '900 78px system-ui, sans-serif';
       const pTxt = d.price || 'Contattaci';
-      ctx.fillText(pTxt, 105, priceBoxY + 108);
+      ctx.fillText(pTxt, 110, priceBoxY + 120);
 
       if (p.op) {
         const pW = ctx.measureText(pTxt).width;
         ctx.fillStyle = '#475569';
-        ctx.font = '700 38px system-ui, sans-serif';
-        const oldX = 135 + pW;
-        ctx.fillText(p.op, oldX, priceBoxY + 102);
+        ctx.font = '700 42px system-ui, sans-serif';
+        const oldX = 145 + pW;
+        ctx.fillText(p.op, oldX, priceBoxY + 114);
         const oldW = ctx.measureText(p.op).width;
         ctx.strokeStyle = '#dc2626';
         ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(oldX - 6, priceBoxY + 89);
-        ctx.lineTo(oldX + oldW + 6, priceBoxY + 89);
+        ctx.moveTo(oldX - 6, priceBoxY + 100);
+        ctx.lineTo(oldX + oldW + 6, priceBoxY + 100);
         ctx.stroke();
       }
 
       // Footer contatti WhatsApp ben visibile
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, H - 150, W, 150);
+      ctx.fillRect(0, H - 165, W, 165);
       ctx.fillStyle = '#22c55e';
-      ctx.fillRect(0, H - 150, W, 8);
+      ctx.fillRect(0, H - 165, W, 10);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 34px system-ui, sans-serif';
+      ctx.font = '800 38px system-ui, sans-serif';
       const contactLine = (db && db.s) ? db.s : 'Contattaci su WhatsApp per bloccarlo subito!';
-      ctx.fillText('📲 ' + contactLine, 55, H - 84);
+      ctx.fillText('📲 ' + contactLine, 58, H - 92);
 
       ctx.fillStyle = '#86efac';
-      ctx.font = '700 26px system-ui, sans-serif';
+      ctx.font = '700 29px system-ui, sans-serif';
       const shipTxt = d.ship === 'NO'
         ? '📍 Solo ritiro a mano con prova · Nessuna spedizione'
-        : '🚚 Consegna a mano o spedizione tracciata in tutta Italia';
-      ctx.fillText(shipTxt, 55, H - 36);
+        : '🚚 Consegna a mano o spedizione assicurata in tutta Italia';
+      ctx.fillText(shipTxt, 58, H - 38);
     };
-
-
-
 
 
 
@@ -908,16 +901,13 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 // =========================================================================
 // [BLOCCO 7] ABILITAZIONE COMANDI, AZIONI IN BLOCCO E ANTEPRIMA FOTO
 // =========================================================================
   function enableAll() {
-    Array.of('pubGh','exp','migImg','optAll','impOld','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','shipBulkYes','shipBulkNo','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fs','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
+    Array.of('pubGh','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','shipBulkYes','shipBulkNo','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fs','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
       if ($(id)) $(id).disabled = false;
     });
-    $('lblOld').classList.remove('disabled');
   }
 
   function extractPriceValue(str) {
@@ -1075,13 +1065,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     });
     $('thumbs').replaceChildren(...nodes);
   }
-
-
-
-
-
-
-
 
 
 
@@ -1288,8 +1271,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 // =========================================================================
 // [BLOCCO 9] COMPRESSIONE FOTO, CARICAMENTO DA GITHUB E IMPOSTAZIONI
 // =========================================================================
@@ -1328,25 +1309,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       try { draft.push(await zipImg(f)); } catch (_) {}
     }
     renderThumbs(); e.target.value = '';
-  };
-
-  $('optAll').onclick = async () => {
-    if (!db) return;
-    $('optAll').disabled = true; $('msg').textContent = 'Controllo foto esistenti...';
-    let optimized = 0, skipped = 0;
-    for (const p of db.p) {
-      if (!Array.isArray(p.i)) continue;
-      for (let j = 0; j < p.i.length; j++) {
-        if (p.i.at(j) && p.i.at(j).startsWith('data:image/')) {
-          try {
-            const before = p.i.at(j), after = await compressSrc(before, false);
-            if (after !== before) { p.i.splice(j, 1, after); optimized++; } else { skipped++; }
-          } catch (_) {}
-        }
-      }
-    }
-    renderThumbs(); draw(); $('optAll').disabled = false;
-    updateStatus(`Ottimizzate ${optimized} foto (${skipped} già OK)`);
   };
 
   function loadCatalogData(rawText, label) {
@@ -1397,49 +1359,21 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('loadGh').disabled = false;
   };
 
-  $('imp').onchange = async e => {
-    const file = e.target.files.item(0); if (!file) return;
-    try {
-      loadCatalogData(await file.text(), 'Aperto da file (' + file.name + ')');
-    } catch (_) { $('msg').textContent = 'File non valido'; }
-    e.target.value = '';
-  };
-
-  $('impOld').onchange = async e => {
-    const file = e.target.files.item(0); if (!file || !db) return;
-    try {
-      const text = await file.text();
-      let oldDb = null;
-      if (text.trim().startsWith('{')) {
-        oldDb = JSON.parse(text);
-      } else {
-        const doc = new DOMParser().parseFromString(text, 'text/html');
-        const node = doc.getElementById('data');
-        if (!node) throw new Error('missing data');
-        oldDb = JSON.parse(node.textContent);
-      }
-      if (!oldDb || !Array.isArray(oldDb.p)) throw new Error('invalid json');
-      const oldMap = new Map();
-      for (const op of oldDb.p) {
-        if (op.c && Array.isArray(op.i) && op.i.filter(Boolean).length > 0) {
-          oldMap.set(String(op.c).trim().toLowerCase(), op.i.filter(Boolean).slice(0, 5));
-        }
-      }
-      let restoredPC = 0;
-      for (const p of db.p) {
-        const code = String(p.c || '').trim().toLowerCase();
-        if (oldMap.has(code)) { p.i = oldMap.get(code); restoredPC++; }
-      }
-      resetDraft(); draw(); updateStatus(`Recuperate foto per ${restoredPC} PC dal vecchio file`);
-    } catch (_) { $('msg').textContent = 'Vecchio file non valido'; }
-    e.target.value = '';
-  };
-
   $('ct').oninput = e => { if (db) db.t = e.target.value; };
   $('cs').oninput = e => { if (db) db.s = e.target.value; };
   $('cw').oninput = e => { if (db) db.w = e.target.value; };
   $('cp').oninput = e => { if (db) db.pin = e.target.value.trim(); };
   $('cb').oninput = e => { if (db) db.b = e.target.value.trim(); };
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1668,68 +1602,91 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+// =========================================================================
+// [BLOCCO 10B] UPLOAD UNICO DAL PC (INDEX / GESTIONE / JSON) E PUBBLICAZIONE
+// =========================================================================
+  async function pushSingleFileToGh(file, token) {
+    const rawName = file.name.toLowerCase();
+    let targetName = '';
+    if (rawName.includes('gestione')) targetName = 'gestione.html';
+    else if (rawName.includes('index')) targetName = 'index.html';
+    else if (rawName.endsWith('.json')) targetName = 'catalogo.json';
+    else throw new Error('Nome file non riconosciuto: usa index.html, gestione.html o catalogo.json');
 
-// =========================================================================
-// [BLOCCO 10B] CARICA GRAFICA, PUBBLICA ONLINE, SALVA LOCALE E CHIUSURA
-// =========================================================================
-  if ($('upIdx')) $('upIdx').onchange = async e => {
-    const file = e.target.files.item(0);
+    const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + targetName;
+    const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+    let sha = '';
+    const getRes = await fetch(api + '?t=' + Date.now(), {
+      headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
+    });
+    if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
+    else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
+
+    const text = await file.text();
+    const bytes = new TextEncoder().encode(text);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
+    const payload = { message: 'Upload ' + targetName + ' da pannello', content: btoa(bin) };
+    if (sha) payload.sha = sha;
+
+    const putRes = await fetch(api, {
+      method: 'PUT',
+      headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
+      body: JSON.stringify(payload)
+    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || ('HTTP ' + putRes.status));
+    }
+    return targetName;
+  }
+
+  if ($('upAny')) $('upAny').onchange = async e => {
+    const files = Array.from(e.target.files || new Array());
     e.target.value = '';
-    if (!file) return;
+    if (!files.length) return;
     const token = $('ghTok').value.trim();
     if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-    $('msg').textContent = 'Caricamento nuova grafica index.html su GitHub...';
+
+    $('msg').textContent = 'Upload su GitHub in corso...';
+    const uploaded = new Array();
     try {
-      const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'index.html';
-      const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
-      let sha = '';
-      const getRes = await fetch(api + '?t=' + Date.now(), {
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
-      });
-      if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
-      else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
-
-      const text = await file.text();
-      const bytes = new TextEncoder().encode(text);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
-      const payload = { message: 'Aggiornamento grafica index.html', content: btoa(bin) };
-      if (sha) payload.sha = sha;
-
-      const putRes = await fetch(api, {
-        method: 'PUT',
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
-        body: JSON.stringify(payload)
-      });
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(errData.message || ('HTTP ' + putRes.status));
+      for (const f of files) {
+        const name = await pushSingleFileToGh(f, token);
+        uploaded.push(name);
       }
-      $('msg').textContent = 'Grafica index.html caricata online con successo!';
+      $('msg').textContent = 'Caricati online con successo: ' + uploaded.join(', ') + '!';
+      if (uploaded.includes('catalogo.json')) $('loadGh').click();
     } catch (err) {
-      $('msg').textContent = 'Errore invio grafica: ' + err.message;
+      $('msg').textContent = 'Errore upload: ' + err.message;
     }
   };
 
-  $('migImg').onclick = async () => {
-    if (!db) return;
-    const token = $('ghTok').value.trim();
-    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-    $('migImg').disabled = true; $('pubGh').disabled = true;
-    try {
-      commitDraft();
-      const moved = await syncEmbeddedPhotosToGh(token);
-      draw();
-      if (moved > 0) {
-        updateStatus('Spostate ' + moved + ' foto in img/! Ora premi "Pubblica online" per salvare catalogo.json');
-      } else {
-        updateStatus('Tutte le foto sono già nella cartella img/!');
+  async function syncPhotosFast(token) {
+    const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+    const stamp = Date.now().toString(36).slice(-4);
+    const tasks = new Array();
+
+    for (const p of db.p) {
+      if (!Array.isArray(p.i)) continue;
+      const safeCode = String(p.c || 'pc').replace(/[^a-zA-Z0-9_-]/g, '_');
+      for (let j = 0; j < p.i.length; j++) {
+        const src = p.i.at(j);
+        if (src && src.startsWith('data:image/')) {
+          const ext = src.startsWith('data:image/webp') ? 'webp' : 'jpg';
+          const filePath = 'img/' + safeCode + '_' + (j + 1) + '_' + stamp + '.' + ext;
+          tasks.push(
+            uploadSinglePhotoToGh(src, filePath, auth).then(() => { p.i.splice(j, 1, filePath); })
+          );
+        }
       }
-    } catch (err) {
-      $('msg').textContent = 'Errore spostamento foto: ' + err.message;
     }
-    $('migImg').disabled = false; $('pubGh').disabled = false;
-  };
+    if (tasks.length) {
+      $('msg').textContent = 'Caricamento rapido di ' + tasks.length + ' foto su GitHub...';
+      await Promise.all(tasks);
+    }
+    return tasks.length;
+  }
 
   function buildJsonOutput() {
     commitDraft(); draw();
@@ -1743,11 +1700,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     if (!db) return;
     const token = $('ghTok').value.trim();
     if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-    $('pubGh').disabled = true; $('migImg').disabled = true;
-    $('msg').textContent = 'Controllo foto e pubblicazione catalogo.json su GitHub...';
+    $('pubGh').disabled = true;
+    $('msg').textContent = 'Pubblicazione modifiche online su GitHub...';
     try {
       commitDraft();
-      await syncEmbeddedPhotosToGh(token);
+      await syncPhotosFast(token);
       const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'catalogo.json';
       const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
       let sha = '';
@@ -1757,7 +1714,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
       else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
 
-      $('msg').textContent = 'Pubblicazione catalogo.json su GitHub...';
       const jsonText = buildJsonOutput();
       const bytes = new TextEncoder().encode(jsonText);
       let bin = '';
@@ -1774,41 +1730,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         const errData = await putRes.json().catch(() => ({}));
         throw new Error(errData.message || ('HTTP ' + putRes.status));
       }
-      updateStatus('catalogo.json pubblicato online su GitHub!');
+      updateStatus('Pubblicato online su GitHub!');
     } catch (err) {
       $('msg').textContent = 'Errore GitHub: ' + err.message;
     }
-    $('pubGh').disabled = false; $('migImg').disabled = false;
-  };
-
-  $('exp').onclick = async () => {
-    if (!db) return;
-    const out = buildJsonOutput();
-    const blob = new Blob(Array.of(out), { type: 'application/json;charset=utf-8' });
-    if (window.showSaveFilePicker) {
-      try {
-        const handle = await window.showSaveFilePicker({
-          suggestedName: 'catalogo.json',
-          types: Array.of({ description: 'File Dati JSON', accept: { 'application/json': Array.of('.json') } })
-        });
-        const writable = await handle.createWritable();
-        await writable.write(blob);
-        await writable.close();
-        updateStatus('Salvato (' + handle.name + ')');
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') { $('msg').textContent = 'Salvataggio annullato'; return; }
-      }
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'catalogo.json';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    updateStatus('Scaricato catalogo.json');
+    $('pubGh').disabled = false;
   };
 
   if (checkAdminLock() && location.protocol.startsWith('http')) {
@@ -1817,3 +1743,4 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 </script>
 </body>
 </html>
+

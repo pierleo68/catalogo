@@ -1,5 +1,9 @@
+<!-- ========================================================================= -->
+<!-- [BLOCCO 1] INTESTAZIONE E STILI CSS                                       -->
+<!-- ========================================================================= -->
 <!doctype html>
-<html lang="it"><head>
+<html lang="it">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestione Catalogo</title>
@@ -57,11 +61,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- [BLOCCO 2] PULSANTI GITHUB, AZIONI IN BLOCCO E IMPORTAZIONE EXCEL         -->
 <!-- ========================================================================= -->
 <body>
-<div id="adminLock" class="lock" hidden="">
+<div id="adminLock" class="lock" hidden>
   <form id="adminLockForm" class="lock-box">
     <h2>Area Gestione</h2>
     <p>Inserisci il PIN amministratore per accedere.</p>
-    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required="">
+    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required>
     <button type="submit" class="dark">Accedi</button>
     <div id="adminPinErr" class="lock-err"></div>
   </form>
@@ -75,29 +79,29 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <div class="row">
       <button id="loadGh" class="dark" type="button">1. Carica da GitHub (Online)</button>
       <label class="lbl" for="imp">Apri file locale</label>
-      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden="">
-      <button id="pubGh" class="blue" type="button">Pubblica online (GitHub)</button>
-      <button id="exp" class="green" type="button">Salva copia locale</button>
+      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden>
+      <button id="pubGh" class="blue" type="button" disabled>Pubblica online (GitHub)</button>
+      <button id="exp" class="green" type="button" disabled>Salva copia locale</button>
       <label class="lbl" for="upIdx" style="background:#f4f4f5;font-weight:600">Carica grafica (index.html)</label>
-      <input id="upIdx" type="file" accept=".html,text/html" hidden="">
-      <button id="migImg" type="button" style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
-      <button id="optAll" type="button">Comprimi foto esistenti</button>
-      <label id="lblOld" class="lbl" for="impOld">Recupera foto da vecchio index.html</label>
-      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden="">
-      <a id="lnkView" class="lnk" href="https://pierleo68.github.io/catalogo/" target="_blank" rel="noopener">Apri catalogo online</a>
-      <a id="lnkUp" class="lnk" href="https://github.com/pierleo68/catalogo" target="_blank" rel="noopener">Carica su GitHub</a>
-      <span id="msg" class="sub" style="margin:0">Salvato (catalogo.json) · 10 PC · Peso ~6 KB</span>
+      <input id="upIdx" type="file" accept=".html,text/html" hidden>
+      <button id="migImg" type="button" disabled style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
+      <button id="optAll" type="button" disabled>Comprimi foto esistenti</button>
+      <label id="lblOld" class="lbl disabled" for="impOld">Recupera foto da vecchio index.html</label>
+      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden disabled>
+      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">Apri catalogo online</a>
+      <a id="lnkUp" class="lnk" href="https://github.com" target="_blank" rel="noopener">Carica su GitHub</a>
+      <span id="msg" class="sub" style="margin:0">Nessun file aperto</span>
     </div>
-    <input id="ct" placeholder="Nome vetrina">
-    <input id="cs" placeholder="Città · Tel/WhatsApp">
-    <input id="cw" placeholder="WhatsApp (es. 393474519756)">
-    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)">
-    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)">
+    <input id="ct" placeholder="Nome vetrina" disabled>
+    <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
+    <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
+    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
+    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
     <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato solo su questo dispositivo per caricare e pubblicare con 1 clic)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" type="password" placeholder="Nuovo PIN Area Gestione" style="flex:1 1 180px">
-      <button id="saveAdmPin" type="button" class="dark" disabled="">Cambia PIN Area Gestione</button>
-      <span id="admPinMsg" class="sub" style="margin: 0px; color: rgb(85, 85, 85); font-weight: 600;">Aggiornamento PIN su GitHub...</span>
+      <button id="saveAdmPin" type="button" class="dark">Cambia PIN Area Gestione</button>
+      <span id="admPinMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
     </div>
   </section>
 
@@ -106,33 +110,33 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <strong>Azioni in Blocco: Prezzi, Sconti e Spedizione</strong>
       <span class="sub" style="margin:0">Scegli i PC destinatari e applica variazione prezzi o modalità spedizione</span>
     </div>
-    <select id="prTarget">
+    <select id="prTarget" disabled>
       <option value="all">Applica a: Tutti i PC in catalogo</option>
       <option value="filtered">Applica a: Solo PC filtrati nella ricerca sotto</option>
       <option value="avail">Applica a: Solo PC disponibili (non riservati)</option>
     </select>
-    <select id="prMode">
+    <select id="prMode" disabled>
       <option value="disc_eur">Sconto fisso in € (mostra barrato)</option>
       <option value="disc_pct">Sconto in % (mostra barrato)</option>
       <option value="inc_eur">Aumento fisso in € (aggiorna listino)</option>
       <option value="inc_pct">Aumento in % (aggiorna listino)</option>
     </select>
-    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)">
+    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)" disabled>
     <div class="row">
-      <button id="prApply" class="blue" type="button">Applica variazione prezzi</button>
-      <button id="prReset" type="button">Ripristina prezzi originali</button>
-      <button id="shipBulkYes" class="green" type="button">Spedizione: SÌ a tutti</button>
-      <button id="shipBulkNo" class="dark" type="button">Spedizione: NO (Solo ritiro)</button>
+      <button id="prApply" class="blue" type="button" disabled>Applica variazione prezzi</button>
+      <button id="prReset" type="button" disabled>Ripristina prezzi originali</button>
+      <button id="shipBulkYes" class="green" type="button" disabled>Spedizione: SÌ a tutti</button>
+      <button id="shipBulkNo" class="dark" type="button" disabled>Spedizione: NO (Solo ritiro)</button>
       <span id="prMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
     </div>
   </section>
 
   <section class="box grid">
     <div class="row">
-      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web"></textarea>
+      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web" disabled></textarea>
     </div>
     <div class="row">
-      <button id="bulkBtn" class="dark" type="button">Importa righe</button>
+      <button id="bulkBtn" class="dark" type="button" disabled>Importa righe</button>
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
@@ -170,31 +174,31 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- [BLOCCO 3] SCHEDA PC, LISTA PRODOTTI E MODALE ANNUNCI / LOCANDINA         -->
 <!-- ========================================================================= -->
   <form id="fm" class="box grid">
-    <label class="fld"><span>Codice</span><input id="fc" required="" placeholder="es. B095"></label>
-    <label class="fld"><span>Marca e Modello</span><input id="fn" required="" placeholder="es. Dell Vostro 3000"></label>
-    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)"></label>
-    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €"></textarea></label>
-    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--"></label>
-    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6"></label>
-    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO"></label>
-    <label class="fld"><span>Spedizione</span><select id="fs"><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
-    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox"> <span>Segna come Riservato</span></label></label>
+    <label class="fld"><span>Codice</span><input id="fc" required placeholder="es. B095" disabled></label>
+    <label class="fld"><span>Marca e Modello</span><input id="fn" required placeholder="es. Dell Vostro 3000" disabled></label>
+    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)" disabled></label>
+    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €" disabled></textarea></label>
+    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--" disabled></label>
+    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6" disabled></label>
+    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO" disabled></label>
+    <label class="fld"><span>Spedizione</span><select id="fs" disabled><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
+    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
     <div class="row">
-      <input id="fi" type="file" accept="image/*" multiple="">
+      <input id="fi" type="file" accept="image/*" multiple disabled>
       <span id="fnfo" class="sub" style="margin:0">0/5 foto (trascina per riordinare · la 1ª è la copertina)</span>
     </div>
     <div id="thumbs" class="thumbs"></div>
     <div class="row">
-      <button id="subBtn" class="dark" type="submit">Salva prodotto</button>
-      <button id="clr" type="button">Nuovo</button>
+      <button id="subBtn" class="dark" type="submit" disabled>Salva prodotto</button>
+      <button id="clr" type="button" disabled>Nuovo</button>
     </div>
   </form>
 
   <section class="box">
-    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px"><span>Totale: <strong>10</strong></span> · <span style="color:#16a34a">Disponibili: <strong>10</strong></span> · <span style="color:#d97706">Riservati: <strong>0</strong></span> · <span style="color:#555">Senza foto: <strong>0</strong></span> · <span>Valore catalogo: <strong>3270 €</strong></span></div>
+    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px">Carica da GitHub o apri catalogo.json per vedere le statistiche</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px">
-      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox"> <span>Solo senza foto</span></label>
+      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px" disabled>
+      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox" disabled> <span>Solo senza foto</span></label>
     </div>
     <div id="list"></div>
   </section>
@@ -203,7 +207,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <div id="adModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:16px;overflow-y:auto;align-items:center;justify-content:center">
   <div style="background:#fff;max-width:740px;width:100%;margin:auto;border-radius:14px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.25)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <strong id="adTitle" style="font-size:17px">Generatore Annunci &amp; Locandina</strong>
+      <strong id="adTitle" style="font-size:17px">Generatore Annunci & Locandina</strong>
       <button id="adClose" type="button" style="padding:4px 10px;font-weight:700">×</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -217,7 +221,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <label class="fld" style="margin-bottom:10px">
         <span>Titolo annuncio</span>
         <div style="display:flex;gap:8px">
-          <input id="adHead" readonly="" style="background:#f4f4f5;font-weight:600">
+          <input id="adHead" readonly style="background:#f4f4f5;font-weight:600">
           <button id="copyHead" type="button" class="dark" style="white-space:nowrap">Copia titolo</button>
         </div>
       </label>
@@ -277,7 +281,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
@@ -513,18 +517,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
 // =========================================================================
-// [BLOCCO 6A] DISEGNO LOCANDINA STILE VETRINA (1200x1600)
+// [BLOCCO 6A] DISEGNO LOCANDINA STILE VETRINA COMPLETA DI GPU (1200x1600)
 // =========================================================================
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
     const words = String(text || '').split(/\s+/);
@@ -571,32 +565,32 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     topGrad.addColorStop(0.5, '#059669');
     topGrad.addColorStop(1, '#0284c7');
     ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, W, 195);
+    ctx.fillRect(0, 0, W, 185);
 
     // Striscia oro sottile sotto header
     ctx.fillStyle = '#facc15';
-    ctx.fillRect(0, 195, W, 10);
+    ctx.fillRect(0, 185, W, 10);
 
     // Titolo vetrina
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 52px system-ui, sans-serif';
-    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 55, 86);
+    ctx.font = '900 50px system-ui, sans-serif';
+    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 55, 82);
 
     ctx.fillStyle = '#fef08a';
-    ctx.font = '800 30px system-ui, sans-serif';
-    ctx.fillText('★ GARANTITO E TESTATO AL 100%  ·  PRONTO ALL\'USO ★', 55, 146);
+    ctx.font = '800 28px system-ui, sans-serif';
+    ctx.fillText('★ GARANTITO E TESTATO AL 100%  ·  PRONTO ALL\'USO ★', 55, 138);
 
     // Scheda bianca centrale effetto poster con bordo luminoso
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.roundRect(45, 235, W - 90, H - 415, 28);
+    ctx.roundRect(45, 220, W - 90, H - 395, 28);
     ctx.fill();
     ctx.lineWidth = 5;
     ctx.strokeStyle = '#34d399';
     ctx.stroke();
 
     // Riquadro foto grande
-    const imgX = 75, imgY = 265, imgW = W - 150, imgH = 570;
+    const imgX = 75, imgY = 248, imgW = W - 150, imgH = 490;
     const photoBg = ctx.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
     photoBg.addColorStop(0, '#f8fafc');
     photoBg.addColorStop(1, '#e2e8f0');
@@ -609,52 +603,59 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       // Badge Codice scuro in alto a sinistra
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.roundRect(95, 285, 190, 56, 14);
+      ctx.roundRect(95, 268, 190, 54, 14);
       ctx.fill();
       ctx.fillStyle = '#facc15';
-      ctx.font = '900 28px system-ui, sans-serif';
-      ctx.fillText('COD. ' + (p.c || ''), 116, 323);
+      ctx.font = '900 27px system-ui, sans-serif';
+      ctx.fillText('COD. ' + (p.c || ''), 116, 304);
 
       // Badge Grado colorato in alto a destra
       if (p.g) {
         ctx.fillStyle = '#16a34a';
         ctx.beginPath();
-        ctx.roundRect(W - 305, 285, 210, 56, 14);
+        ctx.roundRect(W - 305, 268, 210, 54, 14);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 28px system-ui, sans-serif';
-        ctx.fillText('GRADO ' + p.g, W - 280, 323);
+        ctx.font = '900 27px system-ui, sans-serif';
+        ctx.fillText('GRADO ' + p.g, W - 280, 304);
       }
 
       // Bollino rosso/arancio "OCCASIONE" o "SCONTO" sull'angolo della foto
       const hasDiscount = !!p.op;
       ctx.save();
-      ctx.translate(W - 165, imgY + imgH - 45);
-      ctx.rotate(-0.12);
+      ctx.translate(W - 165, imgY + imgH - 42);
+      ctx.rotate(-0.11);
       ctx.fillStyle = hasDiscount ? '#dc2626' : '#ea580c';
       ctx.beginPath();
-      ctx.roundRect(-125, -36, 250, 72, 16);
+      ctx.roundRect(-125, -34, 250, 68, 16);
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#fef08a';
       ctx.stroke();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 28px system-ui, sans-serif';
+      ctx.font = '900 27px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA', 0, 10);
+      ctx.fillText(hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA', 0, 9);
       ctx.restore();
       ctx.textAlign = 'left';
 
       // Nome Modello grande
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 54px system-ui, sans-serif';
-      let curY = wrapCanvasText(ctx, d.name, 75, 905, W - 150, 62, 2);
+      ctx.font = '900 50px system-ui, sans-serif';
+      let curY = wrapCanvasText(ctx, d.name, 75, 805, W - 150, 58, 2);
 
-      // Pillole specifiche colorate
-      curY += 16;
-      const pills = d.tech.slice(0, 5);
-      if (d.screen) pills.push('Display ' + d.screen);
-      pills.push(d.alimText);
+      // Estrazione completa di TUTTE le specifiche tecniche (inclusa GPU, Video, Grafica, ecc.)
+      curY += 12;
+      const allParts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
+      const fullSpecs = new Array();
+      for (const part of allParts) {
+        if (/^prezzo:/i.test(part)) continue;
+        if (/^(cpu|ram|ssd|hd|hdd|nvme|disco|batt|gpu|scheda video|video|grafica|vga):/i.test(part)) {
+          fullSpecs.push(part);
+        }
+      }
+      if (d.screen) fullSpecs.push('Display: ' + d.screen);
+      fullSpecs.push(d.alimText);
 
       const pillColors = [
         { bg: '#dbeafe', fg: '#1e40af' },
@@ -665,62 +666,79 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         { bg: '#dcfce7', fg: '#166534' }
       ];
 
-      ctx.font = '800 28px system-ui, sans-serif';
+      ctx.font = '800 26px system-ui, sans-serif';
       let px = 75, cIdx = 0;
-      for (const item of pills) {
-        const tw = ctx.measureText(item).width + 40;
-        if (px + tw > W - 75) { px = 75; curY += 64; }
-        const col = pillColors.at(cIdx % pillColors.length);
-        ctx.fillStyle = col.bg;
-        ctx.beginPath();
-        ctx.roundRect(px, curY - 38, tw, 52, 12);
-        ctx.fill();
-        ctx.fillStyle = col.fg;
-        ctx.fillText(item, px + 20, curY - 2);
-        px += tw + 16;
-        cIdx++;
+      for (const rawItem of fullSpecs) {
+        const isGpu = /^(gpu|scheda video|video|grafica|vga):/i.test(rawItem);
+        const label = isGpu ? ('🎮 ' + rawItem) : rawItem;
+        const tw = ctx.measureText(label).width + 36;
+        if (px + tw > W - 75) { px = 75; curY += 58; }
+
+        if (isGpu) {
+          ctx.fillStyle = '#ffedd5';
+          ctx.beginPath();
+          ctx.roundRect(px, curY - 35, tw, 48, 12);
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ea580c';
+          ctx.stroke();
+          ctx.fillStyle = '#9a3412';
+        } else {
+          const col = pillColors.at(cIdx % pillColors.length);
+          ctx.fillStyle = col.bg;
+          ctx.beginPath();
+          ctx.roundRect(px, curY - 35, tw, 48, 12);
+          ctx.fill();
+          ctx.fillStyle = col.fg;
+          cIdx++;
+        }
+        ctx.fillText(label, px + 18, curY - 2);
+        px += tw + 14;
       }
 
-      // Descrizione sintetica
-      curY += 60;
-      ctx.fillStyle = '#334155';
-      ctx.font = '600 27px system-ui, sans-serif';
-      wrapCanvasText(ctx, d.profile.desc, 75, curY, W - 150, 38, 2);
+      // Descrizione sintetica (solo se c'è spazio prima del prezzo)
+      const priceBoxY = H - 325;
+      curY += 54;
+      if (curY + 40 < priceBoxY) {
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 25px system-ui, sans-serif';
+        const maxDescLines = (priceBoxY - curY) > 75 ? 2 : 1;
+        wrapCanvasText(ctx, d.profile.desc, 75, curY, W - 150, 34, maxDescLines);
+      }
 
       // Box Prezzo stile cartellino vetrina giallo/verde
-      const priceBoxY = H - 335;
-      const pGrad = ctx.createLinearGradient(75, priceBoxY, W - 75, priceBoxY + 130);
+      const pGrad = ctx.createLinearGradient(75, priceBoxY, W - 75, priceBoxY + 125);
       pGrad.addColorStop(0, '#fef08a');
       pGrad.addColorStop(1, '#fde047');
       ctx.fillStyle = pGrad;
       ctx.beginPath();
-      ctx.roundRect(75, priceBoxY, W - 150, 130, 22);
+      ctx.roundRect(75, priceBoxY, W - 150, 125, 22);
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#eab308';
       ctx.stroke();
 
       ctx.fillStyle = '#854d0e';
-      ctx.font = '900 28px system-ui, sans-serif';
-      ctx.fillText('PREZZO SPECIALE VETRINA', 105, priceBoxY + 46);
+      ctx.font = '900 27px system-ui, sans-serif';
+      ctx.fillText('PREZZO SPECIALE VETRINA', 105, priceBoxY + 44);
 
       ctx.fillStyle = '#dc2626';
-      ctx.font = '900 72px system-ui, sans-serif';
+      ctx.font = '900 70px system-ui, sans-serif';
       const pTxt = d.price || 'Contattaci';
-      ctx.fillText(pTxt, 105, priceBoxY + 112);
+      ctx.fillText(pTxt, 105, priceBoxY + 108);
 
       if (p.op) {
         const pW = ctx.measureText(pTxt).width;
         ctx.fillStyle = '#475569';
-        ctx.font = '700 40px system-ui, sans-serif';
+        ctx.font = '700 38px system-ui, sans-serif';
         const oldX = 135 + pW;
-        ctx.fillText(p.op, oldX, priceBoxY + 106);
+        ctx.fillText(p.op, oldX, priceBoxY + 102);
         const oldW = ctx.measureText(p.op).width;
         ctx.strokeStyle = '#dc2626';
         ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(oldX - 6, priceBoxY + 93);
-        ctx.lineTo(oldX + oldW + 6, priceBoxY + 93);
+        ctx.moveTo(oldX - 6, priceBoxY + 89);
+        ctx.lineTo(oldX + oldW + 6, priceBoxY + 89);
         ctx.stroke();
       }
 
@@ -742,6 +760,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         : '🚚 Consegna a mano o spedizione assicurata in tutta Italia';
       ctx.fillText(shipTxt, 55, H - 36);
     };
+
+
+
+
+
 
 
 
@@ -1780,6 +1803,5 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('loadGh').click();
   }
 </script>
-
-
-</body></html>
+</body>
+</html>

@@ -275,19 +275,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
@@ -299,7 +290,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
   function checkAdminLock() {
     const curPin = String(admCfgObj.pin || '').trim();
-    if (!curPin || localStorage.getItem('adm_unlocked_' + curPin) === '1') {
+    if (!curPin || sessionStorage.getItem('adm_unlocked_' + curPin) === '1') {
       $('adminLock').hidden = true;
       return true;
     }
@@ -307,7 +298,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('adminLockForm').onsubmit = e => {
       e.preventDefault();
       if ($('adminPinIn').value.trim() === curPin) {
-        localStorage.setItem('adm_unlocked_' + curPin, '1');
+        sessionStorage.setItem('adm_unlocked_' + curPin, '1');
         $('adminLock').hidden = true;
         if (location.protocol.startsWith('http') && !db) $('loadGh').click();
       } else {
@@ -373,6 +364,18 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       use: 'ufficio, studio, smart working e utilizzo quotidiano'
     };
   }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

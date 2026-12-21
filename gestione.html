@@ -71,8 +71,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 2] BARRA SEMPLIFICATA A 1 PULSANTE SALVA E PUBBLICA               -->
 <!-- ========================================================================= -->
@@ -111,7 +109,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
-    <input id="ghTok" name="gh_token_field" type="password" autocomplete="new-password" class="wide" placeholder="Token GitHub (salvato automaticamente su questo PC)">
+    <input id="ghTok" type="text" spellcheck="false" autocomplete="off" class="wide" style="font-family:monospace;font-size:13px;background:#f8fafc" placeholder="Incolla qui il tuo Token GitHub (inizia con ghp_... o github_pat_...)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" name="new_adm_pass_field" type="password" autocomplete="new-password" placeholder="Nuova password Area Riservata" style="flex:1 1 200px">
       <button id="saveAdmPin" type="button" class="dark">Salva nuova password</button>
@@ -154,6 +152,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
+
+
+
+
+
+
+
+
+
 
 
 
@@ -336,11 +343,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] GESTIONE ACCESSO RISERVATO E PROFILI MODELLO                   -->
 <!-- ========================================================================= -->
@@ -373,7 +375,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         sessionStorage.setItem('adm_unlocked_' + curPin, '1');
         $('adminPinIn').value = '';
         unlockPanel();
-        if (location.protocol.startsWith('http') && !db) $('loadGh').click();
+        if (!db) $('loadGh').click();
       } else {
         $('adminPinErr').textContent = 'Password non corretta.';
         $('adminPinIn').value = '';
@@ -394,7 +396,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
   $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
   $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
-  $('ghTok').oninput = e => localStorage.setItem('gh_pat_catalogo', e.target.value.trim());
+  $('ghTok').oninput = e => {
+    const v = e.target.value.trim();
+    localStorage.setItem('gh_pat_catalogo', v);
+    if (v.length > 20 && !db) $('loadGh').click();
+  };
 
   const MAX_DIM = 1600;
   const QUALITY = 0.88;
@@ -446,6 +452,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       use: 'ufficio, studio, smart working e utilizzo quotidiano'
     };
   }
+
+
+
+
+
 
 
 

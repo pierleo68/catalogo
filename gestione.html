@@ -109,7 +109,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
-    <input id="ghTok" type="text" spellcheck="false" autocomplete="off" class="wide" style="font-family:monospace;font-size:13px;background:#f8fafc" placeholder="Incolla qui il tuo Token GitHub (inizia con ghp_... o github_pat_...)">
+    <input id="ghTok" name="gh_secret_token" type="password" autocomplete="one-time-code" class="wide" placeholder="Incolla qui il tuo Token GitHub (nascosto con pallini · salvato su questo PC)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" name="new_adm_pass_field" type="password" autocomplete="new-password" placeholder="Nuova password Area Riservata" style="flex:1 1 200px">
       <button id="saveAdmPin" type="button" class="dark">Salva nuova password</button>
@@ -152,8 +152,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
-
-
 
 
 
@@ -346,7 +344,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] GESTIONE ACCESSO RISERVATO E PROFILI MODELLO                   -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';

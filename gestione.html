@@ -1,9 +1,5 @@
-<!-- ========================================================================= -->
-<!-- [BLOCCO 1] INTESTAZIONE E STILI CSS                                       -->
-<!-- ========================================================================= -->
 <!doctype html>
-<html lang="it">
-<head>
+<html lang="it"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestione Catalogo</title>
@@ -61,11 +57,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- [BLOCCO 2] PULSANTI GITHUB, AZIONI IN BLOCCO E IMPORTAZIONE EXCEL         -->
 <!-- ========================================================================= -->
 <body>
-<div id="adminLock" class="lock" hidden>
+<div id="adminLock" class="lock" hidden="">
   <form id="adminLockForm" class="lock-box">
     <h2>Area Gestione</h2>
     <p>Inserisci il PIN amministratore per accedere.</p>
-    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required>
+    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required="">
     <button type="submit" class="dark">Accedi</button>
     <div id="adminPinErr" class="lock-err"></div>
   </form>
@@ -79,29 +75,29 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <div class="row">
       <button id="loadGh" class="dark" type="button">1. Carica da GitHub (Online)</button>
       <label class="lbl" for="imp">Apri file locale</label>
-      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden>
-      <button id="pubGh" class="blue" type="button" disabled>Pubblica online (GitHub)</button>
-      <button id="exp" class="green" type="button" disabled>Salva copia locale</button>
+      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden="">
+      <button id="pubGh" class="blue" type="button">Pubblica online (GitHub)</button>
+      <button id="exp" class="green" type="button">Salva copia locale</button>
       <label class="lbl" for="upIdx" style="background:#f4f4f5;font-weight:600">Carica grafica (index.html)</label>
-      <input id="upIdx" type="file" accept=".html,text/html" hidden>
-      <button id="migImg" type="button" disabled style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
-      <button id="optAll" type="button" disabled>Comprimi foto esistenti</button>
-      <label id="lblOld" class="lbl disabled" for="impOld">Recupera foto da vecchio index.html</label>
-      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden disabled>
-      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">Apri catalogo online</a>
-      <a id="lnkUp" class="lnk" href="https://github.com" target="_blank" rel="noopener">Carica su GitHub</a>
-      <span id="msg" class="sub" style="margin:0">Nessun file aperto</span>
+      <input id="upIdx" type="file" accept=".html,text/html" hidden="">
+      <button id="migImg" type="button" style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
+      <button id="optAll" type="button">Comprimi foto esistenti</button>
+      <label id="lblOld" class="lbl" for="impOld">Recupera foto da vecchio index.html</label>
+      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden="">
+      <a id="lnkView" class="lnk" href="https://pierleo68.github.io/catalogo/" target="_blank" rel="noopener">Apri catalogo online</a>
+      <a id="lnkUp" class="lnk" href="https://github.com/pierleo68/catalogo" target="_blank" rel="noopener">Carica su GitHub</a>
+      <span id="msg" class="sub" style="margin:0">Grafica index.html caricata online con successo!</span>
     </div>
-    <input id="ct" placeholder="Nome vetrina" disabled>
-    <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
-    <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
-    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
-    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
+    <input id="ct" placeholder="Nome vetrina">
+    <input id="cs" placeholder="Città · Tel/WhatsApp">
+    <input id="cw" placeholder="WhatsApp (es. 393474519756)">
+    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)">
+    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)">
     <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato solo su questo dispositivo per caricare e pubblicare con 1 clic)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" type="password" placeholder="Nuovo PIN Area Gestione" style="flex:1 1 180px">
-      <button id="saveAdmPin" type="button" class="dark">Cambia PIN Area Gestione</button>
-      <span id="admPinMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
+      <button id="saveAdmPin" type="button" class="dark" disabled="">Cambia PIN Area Gestione</button>
+      <span id="admPinMsg" class="sub" style="margin: 0px; color: rgb(85, 85, 85); font-weight: 600;">Aggiornamento PIN su GitHub...</span>
     </div>
   </section>
 
@@ -110,33 +106,33 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <strong>Azioni in Blocco: Prezzi, Sconti e Spedizione</strong>
       <span class="sub" style="margin:0">Scegli i PC destinatari e applica variazione prezzi o modalità spedizione</span>
     </div>
-    <select id="prTarget" disabled>
+    <select id="prTarget">
       <option value="all">Applica a: Tutti i PC in catalogo</option>
       <option value="filtered">Applica a: Solo PC filtrati nella ricerca sotto</option>
       <option value="avail">Applica a: Solo PC disponibili (non riservati)</option>
     </select>
-    <select id="prMode" disabled>
+    <select id="prMode">
       <option value="disc_eur">Sconto fisso in € (mostra barrato)</option>
       <option value="disc_pct">Sconto in % (mostra barrato)</option>
       <option value="inc_eur">Aumento fisso in € (aggiorna listino)</option>
       <option value="inc_pct">Aumento in % (aggiorna listino)</option>
     </select>
-    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)" disabled>
+    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)">
     <div class="row">
-      <button id="prApply" class="blue" type="button" disabled>Applica variazione prezzi</button>
-      <button id="prReset" type="button" disabled>Ripristina prezzi originali</button>
-      <button id="shipBulkYes" class="green" type="button" disabled>Spedizione: SÌ a tutti</button>
-      <button id="shipBulkNo" class="dark" type="button" disabled>Spedizione: NO (Solo ritiro)</button>
+      <button id="prApply" class="blue" type="button">Applica variazione prezzi</button>
+      <button id="prReset" type="button">Ripristina prezzi originali</button>
+      <button id="shipBulkYes" class="green" type="button">Spedizione: SÌ a tutti</button>
+      <button id="shipBulkNo" class="dark" type="button">Spedizione: NO (Solo ritiro)</button>
       <span id="prMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
     </div>
   </section>
 
   <section class="box grid">
     <div class="row">
-      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web" disabled></textarea>
+      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web"></textarea>
     </div>
     <div class="row">
-      <button id="bulkBtn" class="dark" type="button" disabled>Importa righe</button>
+      <button id="bulkBtn" class="dark" type="button">Importa righe</button>
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
@@ -174,31 +170,31 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- [BLOCCO 3] SCHEDA PC, LISTA PRODOTTI E MODALE ANNUNCI / LOCANDINA         -->
 <!-- ========================================================================= -->
   <form id="fm" class="box grid">
-    <label class="fld"><span>Codice</span><input id="fc" required placeholder="es. B095" disabled></label>
-    <label class="fld"><span>Marca e Modello</span><input id="fn" required placeholder="es. Dell Vostro 3000" disabled></label>
-    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)" disabled></label>
-    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €" disabled></textarea></label>
-    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--" disabled></label>
-    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6" disabled></label>
-    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO" disabled></label>
-    <label class="fld"><span>Spedizione</span><select id="fs" disabled><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
-    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
+    <label class="fld"><span>Codice</span><input id="fc" required="" placeholder="es. B095"></label>
+    <label class="fld"><span>Marca e Modello</span><input id="fn" required="" placeholder="es. Dell Vostro 3000"></label>
+    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)"></label>
+    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €"></textarea></label>
+    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--"></label>
+    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6"></label>
+    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO"></label>
+    <label class="fld"><span>Spedizione</span><select id="fs"><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
+    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox"> <span>Segna come Riservato</span></label></label>
     <div class="row">
-      <input id="fi" type="file" accept="image/*" multiple disabled>
+      <input id="fi" type="file" accept="image/*" multiple="">
       <span id="fnfo" class="sub" style="margin:0">0/5 foto (trascina per riordinare · la 1ª è la copertina)</span>
     </div>
     <div id="thumbs" class="thumbs"></div>
     <div class="row">
-      <button id="subBtn" class="dark" type="submit" disabled>Salva prodotto</button>
-      <button id="clr" type="button" disabled>Nuovo</button>
+      <button id="subBtn" class="dark" type="submit">Salva prodotto</button>
+      <button id="clr" type="button">Nuovo</button>
     </div>
   </form>
 
   <section class="box">
-    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px">Carica da GitHub o apri catalogo.json per vedere le statistiche</div>
+    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px"><span>Totale: <strong>9</strong></span> · <span style="color:#16a34a">Disponibili: <strong>9</strong></span> · <span style="color:#d97706">Riservati: <strong>0</strong></span> · <span style="color:#555">Senza foto: <strong>0</strong></span> · <span>Valore catalogo: <strong>2940 €</strong></span></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px" disabled>
-      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox" disabled> <span>Solo senza foto</span></label>
+      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px">
+      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox"> <span>Solo senza foto</span></label>
     </div>
     <div id="list"></div>
   </section>
@@ -207,7 +203,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <div id="adModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:16px;overflow-y:auto;align-items:center;justify-content:center">
   <div style="background:#fff;max-width:740px;width:100%;margin:auto;border-radius:14px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.25)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <strong id="adTitle" style="font-size:17px">Generatore Annunci & Locandina</strong>
+      <strong id="adTitle" style="font-size:17px">Generatore Annunci &amp; Locandina</strong>
       <button id="adClose" type="button" style="padding:4px 10px;font-weight:700">×</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -221,7 +217,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <label class="fld" style="margin-bottom:10px">
         <span>Titolo annuncio</span>
         <div style="display:flex;gap:8px">
-          <input id="adHead" readonly style="background:#f4f4f5;font-weight:600">
+          <input id="adHead" readonly="" style="background:#f4f4f5;font-weight:600">
           <button id="copyHead" type="button" class="dark" style="white-space:nowrap">Copia titolo</button>
         </div>
       </label>
@@ -281,7 +277,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1234"}</script>
+<script id="admCfg" type="application/json">{"pin":"1812"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
@@ -1691,5 +1687,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('loadGh').click();
   }
 </script>
-</body>
-</html>
+
+
+</body></html>

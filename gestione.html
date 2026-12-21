@@ -1408,17 +1408,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PIN ADMIN, IMPORT EXCEL E SALVATAGGIO PRODOTTO
 // =========================================================================
@@ -1435,29 +1424,26 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     try {
       const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'gestione.html';
       const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
-      let sha = '';
       const getRes = await fetch(api + '?t=' + Date.now(), {
         headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
       });
-      if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
-      else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
+      if (!getRes.ok) throw new Error('Lettura HTTP ' + getRes.status);
+      const info = await getRes.json();
+      const sha = info.sha || '';
 
-      admCfgObj.pin = newPin;
-      const cloneDoc = document.documentElement.cloneNode(true);
-      cloneDoc.querySelector('#admCfg').textContent = JSON.stringify(admCfgObj);
-      cloneDoc.querySelector('#ghTok').value = '';
-      cloneDoc.querySelector('#newAdmPin').value = '';
-      cloneDoc.querySelector('#adminPinIn').value = '';
-      cloneDoc.querySelector('#adminLock').hidden = true;
-      cloneDoc.querySelector('#list').innerHTML = '';
-      cloneDoc.querySelector('#thumbs').innerHTML = '';
-      const fullHtml = '<' + '!doctype html>\n' + cloneDoc.outerHTML;
+      const b64 = String(info.content || '').replace(/\s+/g, '');
+      const binIn = atob(b64);
+      const inBytes = new Uint8Array(binIn.length);
+      for (let i = 0; i < binIn.length; i++) inBytes[i] = binIn.charCodeAt(i);
+      let htmlText = new TextDecoder().decode(inBytes);
 
-      const bytes = new TextEncoder().encode(fullHtml);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
-      const payload = { message: 'Aggiornamento PIN Area Gestione', content: btoa(bin) };
-      if (sha) payload.sha = sha;
+      const newJsonCfg = JSON.stringify({ pin: newPin });
+      htmlText = htmlText.replace(/(<script id="admCfg" type="application\/json">)[\s\S]*?(<\/script>)/, '$1' + newJsonCfg + '$2');
+
+      const outBytes = new TextEncoder().encode(htmlText);
+      let binOut = '';
+      for (let i = 0; i < outBytes.length; i++) binOut += String.fromCharCode(outBytes.at(i));
+      const payload = { message: 'Aggiornamento PIN Area Gestione', content: btoa(binOut), sha };
 
       const putRes = await fetch(api, {
         method: 'PUT',
@@ -1469,7 +1455,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         throw new Error(errData.message || ('HTTP ' + putRes.status));
       }
 
-      sessionStorage.setItem('adm_unlocked_' + newPin, '1');
+      admCfgObj.pin = newPin;
+      localStorage.setItem('adm_unlocked_' + newPin, '1');
       $('newAdmPin').value = '';
       $('admPinMsg').style.color = '#16a34a';
       $('admPinMsg').textContent = 'PIN aggiornato online!';
@@ -1600,6 +1587,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
+
+
+
+
+
 
 
 

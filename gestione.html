@@ -1,5 +1,9 @@
+<!-- ========================================================================= -->
+<!-- [BLOCCO 1] INTESTAZIONE E STILI CSS                                       -->
+<!-- ========================================================================= -->
 <!doctype html>
-<html lang="it"><head>
+<html lang="it">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestione Catalogo</title>
@@ -53,13 +57,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-<!-- ==================== BLOCCO 2: INTERFACCIA HTML E MODALE ANNUNCI ==================== -->
+<!-- ========================================================================= -->
+<!-- [BLOCCO 2] PULSANTI GITHUB, AZIONI IN BLOCCO E IMPORTAZIONE EXCEL         -->
+<!-- ========================================================================= -->
 <body>
-<div id="adminLock" class="lock" hidden="">
+<div id="adminLock" class="lock" hidden>
   <form id="adminLockForm" class="lock-box">
     <h2>Area Gestione</h2>
     <p>Inserisci il PIN amministratore per accedere.</p>
-    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required="">
+    <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required>
     <button type="submit" class="dark">Accedi</button>
     <div id="adminPinErr" class="lock-err"></div>
   </form>
@@ -67,95 +73,132 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 <main>
   <h1>Gestione Catalogo</h1>
-  <p class="sub">1) Carica da GitHub o apri <strong>index.html</strong> · 2) Modifica PC · 3) Pubblica online.</p>
+  <p class="sub">1) Carica da GitHub o apri <strong>catalogo.json</strong> · 2) Modifica PC · 3) Pubblica online.</p>
 
   <section class="box grid">
     <div class="row">
       <button id="loadGh" class="dark" type="button">1. Carica da GitHub (Online)</button>
       <label class="lbl" for="imp">Apri file locale</label>
-      <input id="imp" type="file" accept=".html,text/html" hidden="">
-      <button id="pubGh" class="blue" type="button">Pubblica online (GitHub)</button>
-      <button id="exp" class="green" type="button">Salva copia locale</button>
-      <button id="migImg" type="button" style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
-      <button id="optAll" type="button">Comprimi foto esistenti</button>
-      <label id="lblOld" class="lbl" for="impOld">Recupera foto da vecchio index.html</label>
-      <input id="impOld" type="file" accept=".html,text/html" hidden="">
-      <a id="lnkView" class="lnk" href="https://pierleo68.github.io/catalogo/" target="_blank" rel="noopener">Apri catalogo online</a>
-      <a id="lnkUp" class="lnk" href="https://github.com/pierleo68/catalogo" target="_blank" rel="noopener">Carica su GitHub</a>
-      <span id="msg" class="sub" style="margin:0">Caricato da GitHub · 9 PC · Peso ~5 KB</span>
+      <input id="imp" type="file" accept=".json,.html,application/json,text/html" hidden>
+      <button id="pubGh" class="blue" type="button" disabled>Pubblica online (GitHub)</button>
+      <button id="exp" class="green" type="button" disabled>Salva copia locale</button>
+      <label class="lbl" for="upIdx" style="background:#f4f4f5;font-weight:600">Carica grafica (index.html)</label>
+      <input id="upIdx" type="file" accept=".html,text/html" hidden>
+      <button id="migImg" type="button" disabled style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">Sposta foto su GitHub (img/)</button>
+      <button id="optAll" type="button" disabled>Comprimi foto esistenti</button>
+      <label id="lblOld" class="lbl disabled" for="impOld">Recupera foto da vecchio index.html</label>
+      <input id="impOld" type="file" accept=".json,.html,application/json,text/html" hidden disabled>
+      <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">Apri catalogo online</a>
+      <a id="lnkUp" class="lnk" href="https://github.com" target="_blank" rel="noopener">Carica su GitHub</a>
+      <span id="msg" class="sub" style="margin:0">Nessun file aperto</span>
     </div>
-    <input id="ct" placeholder="Nome vetrina">
-    <input id="cs" placeholder="Città · Tel/WhatsApp">
-    <input id="cw" placeholder="WhatsApp (es. 393474519756)">
-    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)">
-    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)">
+    <input id="ct" placeholder="Nome vetrina" disabled>
+    <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
+    <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
+    <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
+    <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
     <input id="ghTok" type="password" class="wide" placeholder="Token GitHub (salvato solo su questo dispositivo per caricare e pubblicare con 1 clic)">
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" type="password" placeholder="Nuovo PIN Area Gestione" style="flex:1 1 180px">
-      <button id="saveAdmPin" type="button" class="dark" disabled="">Cambia PIN Area Gestione</button>
-      <span id="admPinMsg" class="sub" style="margin: 0px; color: rgb(85, 85, 85); font-weight: 600;">Aggiornamento PIN su GitHub...</span>
+      <button id="saveAdmPin" type="button" class="dark">Cambia PIN Area Gestione</button>
+      <span id="admPinMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
     </div>
   </section>
 
   <section class="box grid">
     <div class="row" style="justify-content:space-between">
-      <strong>Gestione Prezzi e Sconti in Blocco</strong>
-      <span class="sub" style="margin:0">Con sconto attivo, sul catalogo appare il prezzo vecchio barrato</span>
+      <strong>Azioni in Blocco: Prezzi, Sconti e Spedizione</strong>
+      <span class="sub" style="margin:0">Scegli i PC destinatari e applica variazione prezzi o modalità spedizione</span>
     </div>
-    <select id="prTarget">
+    <select id="prTarget" disabled>
       <option value="all">Applica a: Tutti i PC in catalogo</option>
       <option value="filtered">Applica a: Solo PC filtrati nella ricerca sotto</option>
       <option value="avail">Applica a: Solo PC disponibili (non riservati)</option>
     </select>
-    <select id="prMode">
+    <select id="prMode" disabled>
       <option value="disc_eur">Sconto fisso in € (mostra barrato)</option>
       <option value="disc_pct">Sconto in % (mostra barrato)</option>
       <option value="inc_eur">Aumento fisso in € (aggiorna listino)</option>
       <option value="inc_pct">Aumento in % (aggiorna listino)</option>
     </select>
-    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)">
+    <input id="prVal" type="number" step="1" min="1" placeholder="Valore (es. 20 o 10)" disabled>
     <div class="row">
-      <button id="prApply" class="blue" type="button">Applica variazione prezzi</button>
-      <button id="prReset" type="button">Ripristina prezzi originali (togli sconti)</button>
+      <button id="prApply" class="blue" type="button" disabled>Applica variazione prezzi</button>
+      <button id="prReset" type="button" disabled>Ripristina prezzi originali</button>
+      <button id="shipBulkYes" class="green" type="button" disabled>Spedizione: SÌ a tutti</button>
+      <button id="shipBulkNo" class="dark" type="button" disabled>Spedizione: NO (Solo ritiro)</button>
       <span id="prMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
     </div>
   </section>
 
   <section class="box grid">
     <div class="row">
-      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web"></textarea>
+      <textarea id="bulk" rows="4" placeholder="Incolla qui le righe copiate da Excel, Google Fogli o dal web" disabled></textarea>
     </div>
     <div class="row">
-      <button id="bulkBtn" class="dark" type="button">Importa righe</button>
+      <button id="bulkBtn" class="dark" type="button" disabled>Importa righe</button>
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================================= -->
+<!-- [BLOCCO 3] SCHEDA PC, LISTA PRODOTTI E MODALE ANNUNCI / LOCANDINA         -->
+<!-- ========================================================================= -->
   <form id="fm" class="box grid">
-    <label class="fld"><span>Codice</span><input id="fc" required="" placeholder="es. B095"></label>
-    <label class="fld"><span>Marca e Modello</span><input id="fn" required="" placeholder="es. Dell Vostro 3000"></label>
-    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)"></label>
-    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €"></textarea></label>
-    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--"></label>
-    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6"></label>
-    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO"></label>
-    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox"> <span>Segna come Riservato</span></label></label>
+    <label class="fld"><span>Codice</span><input id="fc" required placeholder="es. B095" disabled></label>
+    <label class="fld"><span>Marca e Modello</span><input id="fn" required placeholder="es. Dell Vostro 3000" disabled></label>
+    <label class="fld"><span>Prezzo originale (barrato se scontato)</span><input id="fop" placeholder="es. 350 € (opzionale)" disabled></label>
+    <label class="fld wide"><span>Specifiche (CPU | RAM | SSD | Batt | Note | Prezzo attuale)</span><textarea id="fk" rows="3" placeholder="es. CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 310 €" disabled></textarea></label>
+    <label class="fld"><span>Grado</span><input id="fg" placeholder="es. A, A+, A--" disabled></label>
+    <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6" disabled></label>
+    <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO" disabled></label>
+    <label class="fld"><span>Spedizione</span><select id="fs" disabled><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
+    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
     <div class="row">
-      <input id="fi" type="file" accept="image/*" multiple="">
+      <input id="fi" type="file" accept="image/*" multiple disabled>
       <span id="fnfo" class="sub" style="margin:0">0/5 foto (trascina per riordinare · la 1ª è la copertina)</span>
     </div>
     <div id="thumbs" class="thumbs"></div>
     <div class="row">
-      <button id="subBtn" class="dark" type="submit">Salva prodotto</button>
-      <button id="clr" type="button">Nuovo</button>
+      <button id="subBtn" class="dark" type="submit" disabled>Salva prodotto</button>
+      <button id="clr" type="button" disabled>Nuovo</button>
     </div>
   </form>
 
   <section class="box">
-    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px"><span>Totale: <strong>9</strong></span> · <span style="color:#16a34a">Disponibili: <strong>9</strong></span> · <span style="color:#d97706">Riservati: <strong>0</strong></span> · <span style="color:#555">Senza foto: <strong>0</strong></span> · <span>Valore catalogo: <strong>2970 €</strong></span></div>
+    <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px">Carica da GitHub o apri catalogo.json per vedere le statistiche</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px">
-      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox"> <span>Solo senza foto</span></label>
+      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px" disabled>
+      <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox" disabled> <span>Solo senza foto</span></label>
     </div>
     <div id="list"></div>
   </section>
@@ -164,31 +207,45 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 <div id="adModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:16px;overflow-y:auto;align-items:center;justify-content:center">
   <div style="background:#fff;max-width:740px;width:100%;margin:auto;border-radius:14px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.25)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <strong id="adTitle" style="font-size:17px">Generatore Annunci</strong>
+      <strong id="adTitle" style="font-size:17px">Generatore Annunci & Locandina</strong>
       <button id="adClose" type="button" style="padding:4px 10px;font-weight:700">×</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <button id="tabFb" type="button" class="blue">Facebook Marketplace</button>
       <button id="tabVi" type="button" style="background:#0d9488;color:#fff;border-color:#0d9488;font-weight:600">Vinted</button>
       <button id="tabSu" type="button" style="background:#dc2626;color:#fff;border-color:#dc2626;font-weight:600">Subito.it</button>
+      <button id="tabFlyer" type="button" style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">🖼️ Locandina</button>
     </div>
-    <label class="fld" style="margin-bottom:10px">
-      <span>Titolo annuncio</span>
-      <div style="display:flex;gap:8px">
-        <input id="adHead" readonly="" style="background:#f4f4f5;font-weight:600">
-        <button id="copyHead" type="button" class="dark" style="white-space:nowrap">Copia titolo</button>
+
+    <div id="adTextView">
+      <label class="fld" style="margin-bottom:10px">
+        <span>Titolo annuncio</span>
+        <div style="display:flex;gap:8px">
+          <input id="adHead" readonly style="background:#f4f4f5;font-weight:600">
+          <button id="copyHead" type="button" class="dark" style="white-space:nowrap">Copia titolo</button>
+        </div>
+      </label>
+      <label class="fld" style="margin-bottom:12px">
+        <span id="adPortalNote">Testo annuncio</span>
+        <textarea id="adBody" rows="12" style="background:#f9fafb;font-family:inherit;line-height:1.45"></textarea>
+      </label>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span id="adCopied" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
+        <div style="display:flex;gap:8px">
+          <button id="copyAll" type="button" class="green">Copia titolo + testo</button>
+          <button id="copyBody" type="button" class="dark">Copia solo testo</button>
+        </div>
       </div>
-    </label>
-    <label class="fld" style="margin-bottom:12px">
-      <span id="adPortalNote">Testo annuncio</span>
-      <textarea id="adBody" rows="12" style="background:#f9fafb;font-family:inherit;line-height:1.45"></textarea>
-    </label>
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <span id="adCopied" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
-      <div style="display:flex;gap:8px">
-        <button id="copyAll" type="button" class="green">Copia titolo + testo</button>
-        <button id="copyBody" type="button" class="dark">Copia solo testo</button>
+    </div>
+
+    <div id="adFlyerView" style="display:none;text-align:center">
+      <p class="sub" style="margin:0 0 10px">Locandina pronta da scaricare e inviare su WhatsApp, Facebook o Instagram:</p>
+      <canvas id="flyerCanvas" width="1080" height="1350" style="max-width:100%;max-height:56vh;border:1px solid #d4d4d8;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.1)"></canvas>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button id="dlFlyer" type="button" class="green">⬇️ Scarica Locandina (PNG)</button>
+        <button id="cpFlyer" type="button" class="dark">📋 Copia Immagine</button>
       </div>
+      <span id="flyerMsg" class="sub" style="display:block;margin-top:6px;color:#16a34a;font-weight:600"></span>
     </div>
   </div>
 </div>
@@ -210,8 +267,21 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-<!-- ==================== BLOCCO 3: CONFIGURAZIONE E PROFILI MODELLO ==================== -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================================= -->
+<!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
+<!-- ========================================================================= -->
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
@@ -252,7 +322,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   const QUALITY = 0.88;
   const MAX_KB = 380;
 
-  let templateDoc = null, db = null, curIdx = -1, draft = new Array(), dragIdx = -1;
+  let db = null, curIdx = -1, draft = new Array(), dragIdx = -1;
   let curAdData = null;
 
   function getModelProfile(name) {
@@ -312,28 +382,12 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // ==================== BLOCCO 4: GENERATORE ANNUNCI ====================
+                // =========================================================================
+// [BLOCCO 5] GENERAZIONE TESTI ANNUNCI PER PORTALI
+// =========================================================================
   function parseProductForAds(p) {
     const parts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
-    const tech = [], notes = [];
+    const tech = new Array(), notes = new Array();
     let price = '', cpu = '', ram = '', ssd = '';
     for (const part of parts) {
       if (/^prezzo:/i.test(part)) price = part.replace(/^prezzo:\s*/i, '');
@@ -344,7 +398,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       else if (/^(gpu|scheda video):/i.test(part)) tech.push(part);
       else notes.push(part.replace(/^condizioni e dotazione:\s*/i, ''));
     }
-    const cityRaw = String(db && db.s ? db.s : '').split('·')[0].trim();
+    const cityRaw = String(db && db.s ? db.s : '').split('·').at(0).trim();
     const city = (cityRaw && !/\d{6,}/.test(cityRaw)) ? cityRaw : '';
     const gradeMap = {
       'A+': 'Grado A+ (Pari al nuovo, nessuna usura visibile)',
@@ -356,19 +410,20 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const gradeDesc = gradeMap[gCode] || (gCode ? 'Grado ' + gCode : 'Testato e funzionante');
     const alimCode = String(p.a || '').trim().toUpperCase();
     const alimText = alimCode === 'SI' ? 'Alimentatore incluso' : (alimCode === 'NO' ? 'Alimentatore NON incluso (solo notebook)' : 'Verificare dotazione alimentatore');
+    const ship = String(p.sp || 'SI').trim().toUpperCase();
     return {
       code: p.c || '',
       name: p.n || 'Notebook',
       cpu, ram, ssd, tech, notes, price,
       screen: p.d ? p.d + '"' : '',
-      gradeDesc, alimText, city,
+      gradeDesc, alimText, city, ship,
       profile: getModelProfile(p.n)
     };
   }
 
   function buildAdContent(p, portal) {
     const d = parseProductForAds(p);
-    const shortSpec = [d.cpu, d.ram, d.ssd].filter(Boolean).join(' / ');
+    const shortSpec = Array.of(d.cpu, d.ram, d.ssd).filter(Boolean).join(' / ');
     const techLines = d.tech.slice();
     if (d.screen) techLines.push('Schermo: ' + d.screen);
     techLines.push('Condizioni estetiche: ' + d.gradeDesc);
@@ -376,7 +431,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
     if (portal === 'fb') {
       const title = `${d.name}${shortSpec ? ' - ' + shortSpec : ''}${d.price ? ' (' + d.price + ')' : ''}`;
-      const body = [
+      const deliveryLine = d.ship === 'NO'
+        ? `• Solo ritiro a mano${d.city ? ' in zona ' + d.city : ''} con possibilità di prova (no spedizione)`
+        : (d.city ? `• Ritiro a mano in zona ${d.city} oppure spedizione tracciata ben imballata` : `• Disponibile per ritiro a mano o spedizione tracciata ben imballata`);
+      const body = Array.of(
         `💻 ${d.name.toUpperCase()} — ${d.profile.series}`,
         ``,
         `${d.profile.desc}`,
@@ -390,15 +448,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         `• Pronto all'uso, foto reali dell'articolo in vendita`,
         d.price ? `\n💶 PREZZO: ${d.price}` : '',
         `\n📍 CONSEGNA E CONTATTI:`,
-        d.city ? `• Ritiro a mano in zona ${d.city} oppure spedizione tracciata ben imballata` : `• Disponibile per ritiro a mano o spedizione tracciata ben imballata`,
+        deliveryLine,
         `• Scrivimi pure in privato per foto aggiuntive o informazioni (Rif. ${d.code}).`
-      ].filter(Boolean).join('\n');
+      ).filter(Boolean).join('\n');
       return { title, body, note: 'Facebook Marketplace: titolo d’impatto + elenco con emoji + invito al messaggio diretto.' };
     }
 
     if (portal === 'vinted') {
       const title = `${d.name}${shortSpec ? ' ' + shortSpec : ''} Ricondizionato Testato`.slice(0, 100);
-      const body = [
+      const body = Array.of(
         `Vendo ${d.name} (${d.profile.series}), completamente testato e perfettamente funzionante.`,
         `${d.profile.desc}`,
         ``,
@@ -408,14 +466,17 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         `\nStato e spedizione:`,
         `- Tutte le foto nell'annuncio sono reali e mostrano l'esatto computer che riceverai.`,
         `- Testato su schermo, tastiera, audio, porte e autonomia batteria.`,
-        `- Spedizione rapida tramite Vinted con imballaggio protettivo antiurto (pluriball e scatola rinforzata).`,
+        d.ship === 'NO' ? `- Nota: per questo modello si preferisce la consegna a mano (contattami prima di acquistare).` : `- Spedizione rapida tramite Vinted con imballaggio protettivo antiurto (pluriball e scatola rinforzata).`,
         `- Disponibile per qualsiasi domanda prima dell'acquisto in chat Vinted.`
-      ].filter(Boolean).join('\n');
+      ).filter(Boolean).join('\n');
       return { title, body, note: 'Vinted: conforme alle regole (nessun telefono o link esterno, focus su foto reali e imballo).' };
     }
 
     const title = `${d.name}${shortSpec ? ' - ' + shortSpec : ''}`.slice(0, 70);
-    const body = [
+    const subitoDelivery = d.ship === 'NO'
+      ? `- Solo consegna a mano${d.city ? ' su ' + d.city : ''} con possibilità di prova (non si effettua spedizione).`
+      : (d.city ? `- Consegna a mano su ${d.city} con possibilità di prova oppure spedizione tracciata (anche TuttoSubito).` : `- Consegna a mano oppure spedizione tracciata in tutta Italia (anche TuttoSubito).`);
+    const body = Array.of(
       `Disponibile notebook ${d.name} (${d.profile.series}), selezionato e testato in laboratorio.`,
       ``,
       `DESCRIZIONE DEL MODELLO:`,
@@ -427,14 +488,226 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       `\nCONDIZIONI E CONSEGNA:`,
       `- Macchina verificata in ogni componente (display, tastiera, connettività, SSD e batteria).`,
       `- Foto reali del notebook proposto.`,
-      d.city ? `- Consegna a mano su ${d.city} con possibilità di prova oppure spedizione tracciata (anche TuttoSubito).` : `- Consegna a mano oppure spedizione tracciata in tutta Italia (anche TuttoSubito).`,
+      subitoDelivery,
       `- Codice riferimento interno: ${d.code}.`
-    ].filter(Boolean).join('\n');
+    ).filter(Boolean).join('\n');
     return { title, body, note: 'Subito.it: titolo SEO entro 70 caratteri con marca/modello/CPU + compatibilità TuttoSubito.' };
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// [BLOCCO 6] DISEGNO LOCANDINA (CANVAS) E PULSANTI MODALE
+// =========================================================================
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = String(text || '').split(/\s+/);
+    let line = '', lineCount = 0;
+    for (let i = 0; i < words.length; i++) {
+      const w = words.at(i);
+      const test = line ? (line + ' ' + w) : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, y);
+        line = w;
+        y += lineHeight;
+        lineCount++;
+        if (maxLines && lineCount >= maxLines) return y;
+      } else {
+        line = test;
+      }
+    }
+    if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+    return y;
+  }
+
+  function renderFlyer(p) {
+    const cv = $('flyerCanvas');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const d = parseProductForAds(p);
+
+    ctx.fillStyle = '#f4f4f5';
+    ctx.fillRect(0, 0, W, H);
+
+    const grad = ctx.createLinearGradient(0, 0, W, 175);
+    grad.addColorStop(0, '#14532d');
+    grad.addColorStop(1, '#16a34a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 175);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 44px system-ui, sans-serif';
+    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'NOTEBOOK RICONDIZIONATO', 50, 78);
+
+    ctx.fillStyle = '#dcfce7';
+    ctx.font = '600 27px system-ui, sans-serif';
+    ctx.fillText('✓ Testato al 100%  ·  Foto reali  ·  Pronto all\'uso', 50, 130);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(40, 200, W - 80, H - 355, 24);
+    ctx.fill();
+
+    const imgX = 70, imgY = 230, imgW = W - 140, imgH = 490;
+    ctx.fillStyle = '#f4f4f5';
+    ctx.beginPath();
+    ctx.roundRect(imgX, imgY, imgW, imgH, 16);
+    ctx.fill();
+
+    const drawDetails = () => {
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.roundRect(85, 245, 165, 48, 12);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 25px system-ui, sans-serif';
+      ctx.fillText('RIF. ' + (p.c || ''), 105, 277);
+
+      if (p.g) {
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath();
+        ctx.roundRect(W - 265, 245, 180, 48, 12);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 25px system-ui, sans-serif';
+        ctx.fillText('GRADO ' + p.g, W - 242, 277);
+      }
+
+      ctx.fillStyle = '#111827';
+      ctx.font = '800 46px system-ui, sans-serif';
+      let curY = wrapCanvasText(ctx, d.name, 70, 780, W - 140, 54, 2);
+
+      curY += 12;
+      const pills = d.tech.slice(0, 5);
+      if (d.screen) pills.push('Schermo ' + d.screen);
+      pills.push(d.alimText);
+
+      ctx.font = '700 25px system-ui, sans-serif';
+      let px = 70;
+      for (const item of pills) {
+        const tw = ctx.measureText(item).width + 34;
+        if (px + tw > W - 70) { px = 70; curY += 56; }
+        ctx.fillStyle = '#f1f5f9';
+        ctx.beginPath();
+        ctx.roundRect(px, curY - 32, tw, 44, 10);
+        ctx.fill();
+        ctx.fillStyle = '#1e293b';
+        ctx.fillText(item, px + 17, curY);
+        px += tw + 14;
+      }
+
+      curY += 56;
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '500 25px system-ui, sans-serif';
+      wrapCanvasText(ctx, d.profile.desc, 70, curY, W - 140, 34, 2);
+
+      const priceBoxY = H - 285;
+      ctx.fillStyle = '#f0fdf4';
+      ctx.beginPath();
+      ctx.roundRect(70, priceBoxY, W - 140, 105, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#15803d';
+      ctx.font = '700 26px system-ui, sans-serif';
+      ctx.fillText('PREZZO OFFERTA', 100, priceBoxY + 42);
+
+      ctx.fillStyle = '#111827';
+      ctx.font = '900 58px system-ui, sans-serif';
+      const pTxt = d.price || 'Contattaci';
+      ctx.fillText(pTxt, 100, priceBoxY + 92);
+
+      if (p.op) {
+        const pW = ctx.measureText(pTxt).width;
+        ctx.fillStyle = '#71717a';
+        ctx.font = '600 34px system-ui, sans-serif';
+        const oldX = 125 + pW;
+        ctx.fillText(p.op, oldX, priceBoxY + 88);
+        const oldW = ctx.measureText(p.op).width;
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(oldX - 4, priceBoxY + 77);
+        ctx.lineTo(oldX + oldW + 4, priceBoxY + 77);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(0, H - 130, W, 130);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 30px system-ui, sans-serif';
+      const contactLine = (db && db.s) ? db.s : 'Scrivimi su WhatsApp per info e disponibilità';
+      ctx.fillText('📲 ' + contactLine, 50, H - 72);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '500 23px system-ui, sans-serif';
+      const shipTxt = d.ship === 'NO'
+        ? 'Solo ritiro a mano con prova · Nessuna spedizione'
+        : 'Consegna a mano o spedizione tracciata in tutta Italia';
+      ctx.fillText(shipTxt, 50, H - 32);
+    };
+
+    const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : new Array();
+    if (photos.length) {
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(imgX, imgY, imgW, imgH, 16);
+        ctx.clip();
+        const scale = Math.min(imgW / im.width, imgH / im.height);
+        const dw = im.width * scale, dh = im.height * scale;
+        ctx.drawImage(im, imgX + (imgW - dw) / 2, imgY + (imgH - dh) / 2, dw, dh);
+        ctx.restore();
+        drawDetails();
+      };
+      im.onerror = drawDetails;
+      im.src = resolvePhotoUrl(photos.at(0));
+    } else {
+      drawDetails();
+    }
   }
 
   function showAdTab(portal) {
     if (!curAdData) return;
+    $('flyerMsg').textContent = '';
+    if (portal === 'flyer') {
+      $('adTextView').style.display = 'none';
+      $('adFlyerView').style.display = 'block';
+      renderFlyer(curAdData);
+      return;
+    }
+    $('adFlyerView').style.display = 'none';
+    $('adTextView').style.display = 'block';
     const res = buildAdContent(curAdData, portal);
     $('adHead').value = res.title;
     $('adBody').value = res.body;
@@ -452,8 +725,29 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   $('tabFb').onclick = () => showAdTab('fb');
   $('tabVi').onclick = () => showAdTab('vinted');
   $('tabSu').onclick = () => showAdTab('subito');
+  $('tabFlyer').onclick = () => showAdTab('flyer');
   $('adClose').onclick = () => { $('adModal').style.display = 'none'; };
   $('adModal').onclick = e => { if (e.target === $('adModal')) $('adModal').style.display = 'none'; };
+
+  $('dlFlyer').onclick = () => {
+    if (!curAdData) return;
+    const a = document.createElement('a');
+    a.download = 'Locandina_' + (curAdData.c || 'PC') + '.png';
+    a.href = $('flyerCanvas').toDataURL('image/png');
+    a.click();
+  };
+
+  $('cpFlyer').onclick = () => {
+    $('flyerCanvas').toBlob(async blob => {
+      try {
+        await navigator.clipboard.write(Array.of(new ClipboardItem({ 'image/png': blob })));
+        $('flyerMsg').textContent = 'Immagine copiata! Ora puoi incollarla direttamente su WhatsApp Web o Facebook.';
+      } catch (_) {
+        $('flyerMsg').textContent = 'Usa il tasto verde "Scarica Locandina" per salvarla.';
+      }
+      setTimeout(() => { $('flyerMsg').textContent = ''; }, 3500);
+    });
+  };
 
   function copyAdText(txt, label) {
     navigator.clipboard?.writeText(txt);
@@ -472,9 +766,31 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-  // ==================== BLOCCO 5: ABILITAZIONE COMANDI E PREZZI IN BLOCCO ====================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// [BLOCCO 7] ABILITAZIONE COMANDI, AZIONI IN BLOCCO E ANTEPRIMA FOTO
+// =========================================================================
   function enableAll() {
-    Array.of('pubGh','exp','migImg','optAll','impOld','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
+    Array.of('pubGh','exp','migImg','optAll','impOld','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','shipBulkYes','shipBulkNo','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fs','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
       if ($(id)) $(id).disabled = false;
     });
     $('lblOld').classList.remove('disabled');
@@ -501,19 +817,41 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     return raw ? (raw + ' | Prezzo: ' + formatted) : ('Prezzo: ' + formatted);
   }
 
+  function getBulkTargetItems() {
+    const target = $('prTarget').value;
+    const q = ($('lSearch').value || '').trim().toLowerCase();
+    return db.p.filter(p => {
+      if (target === 'filtered' && q && !Array.of(p.c, p.n, p.k, p.g).join(' ').toLowerCase().includes(q)) return false;
+      if (target === 'avail' && p.r) return false;
+      return true;
+    });
+  }
+
+  function applyBulkShipping(allowShip) {
+    if (!db) return;
+    const targets = getBulkTargetItems();
+    for (const p of targets) {
+      if (allowShip) delete p.sp;
+      else p.sp = 'NO';
+    }
+    draw();
+    updateStatus('Spedizione aggiornata in blocco');
+    $('prMsg').textContent = (allowShip ? 'Spedizione SÌ' : 'Solo ritiro (Spedizione NO)') + ' impostata su ' + targets.length + ' PC!';
+    setTimeout(() => { $('prMsg').textContent = ''; }, 3500);
+  }
+
+  $('shipBulkYes').onclick = () => applyBulkShipping(true);
+  $('shipBulkNo').onclick = () => applyBulkShipping(false);
+
   $('prApply').onclick = () => {
     if (!db) return;
     const val = parseFloat($('prVal').value);
     if (!val || val <= 0) { alert('Inserisci un valore numerico maggiore di 0.'); $('prVal').focus(); return; }
-    const target = $('prTarget').value;
     const mode = $('prMode').value;
-    const q = ($('lSearch').value || '').trim().toLowerCase();
+    const targets = getBulkTargetItems();
     let count = 0;
 
-    for (const p of db.p) {
-      if (target === 'filtered' && q && !Array.of(p.c, p.n, p.k, p.g).join(' ').toLowerCase().includes(q)) continue;
-      if (target === 'avail' && p.r) continue;
-
+    for (const p of targets) {
       const curPrice = extractPriceValue(p.k);
       if (curPrice === null || curPrice <= 0) continue;
 
@@ -563,23 +901,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     setTimeout(() => { $('prMsg').textContent = ''; }, 3500);
   };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // ==================== BLOCCO 6: ANTEPRIMA FOTO E RENDERING LISTA PC ====================
   function resolvePhotoUrl(src) {
     const s = String(src || '').trim();
     if (!s || s.startsWith('data:') || /^https?:/i.test(s)) return s;
@@ -600,6 +921,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   function resetDraft() {
     curIdx = -1; draft = new Array();
     Array.of('fc','fn','fop','fk','fg','fd','fa').forEach(id => { $(id).value = ''; });
+    $('fs').value = 'SI';
     $('fr').checked = false;
     renderThumbs();
   }
@@ -630,6 +952,50 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('thumbs').replaceChildren(...nodes);
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// [BLOCCO 8] RENDERING LISTA PRODOTTI E PULSANTI AZIONE
+// =========================================================================
   function draw() {
     $('ct').value = db.t || '';
     $('cs').value = db.s || '';
@@ -680,8 +1046,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         const priceMatch = String(p.k || '').match(/prezzo:\s*([^|]+)/i);
         const priceLabel = priceMatch ? ' · ' + (p.op ? '<s>' + p.op + '</s> ' : '') + '<strong>' + priceMatch.at(1).trim() + '</strong>' : '';
         const resBadge = p.r ? ' <span style="background:#f59e0b;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">RISERVATO</span>' : '';
+        const noShipBadge = p.sp === 'NO' ? ' <span style="background:#e4e4e7;color:#3f3f46;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">SOLO RITIRO</span>' : '';
         const info = Object.assign(document.createElement('div'), {
-          innerHTML: `${p.c} · ${p.n} (${photos.length}/5 foto)${priceLabel}${resBadge}`
+          innerHTML: `${p.c} · ${p.n} (${photos.length}/5 foto)${priceLabel}${resBadge}${noShipBadge}`
         });
         left.append(info);
 
@@ -711,7 +1078,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
             }
           }),
           Object.assign(document.createElement('button'), {
-            type: 'button', textContent: 'Annunci', className: 'blue', title: 'Crea annunci per Facebook, Vinted e Subito.it',
+            type: 'button', textContent: 'Annunci', className: 'blue', title: 'Crea annunci e locandina',
             onclick: () => openAdModal(p)
           }),
           Object.assign(document.createElement('button'), {
@@ -720,7 +1087,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
               curIdx = -1; draft = new Array();
               $('fc').value = ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
               $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
-              $('fa').value = p.a || ''; $('fr').checked = false;
+              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI'; $('fr').checked = false;
               renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
               $('fc').focus();
               updateStatus('Duplicato da ' + (p.c || '') + ': inserisci il nuovo codice');
@@ -732,7 +1099,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
               curIdx = idx; draft = photos.slice(0, 5);
               $('fc').value = p.c || ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
               $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
-              $('fa').value = p.a || ''; $('fr').checked = !!p.r;
+              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI'; $('fr').checked = !!p.r;
               renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }),
@@ -788,7 +1155,20 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-  // ==================== BLOCCO 7: GESTIONE FOTO E APERTURA FILE ====================
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// [BLOCCO 9] COMPRESSIONE FOTO, CARICAMENTO DA GITHUB E IMPOSTAZIONI
+// =========================================================================
   const compressSrc = (src, forceNewUpload = false) => new Promise((ok, fail) => {
     const currentKB = Math.round((src.length * 3) / 4 / 1024);
     const im = new Image(); im.onerror = fail;
@@ -845,48 +1225,48 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     updateStatus(`Ottimizzate ${optimized} foto (${skipped} già OK)`);
   };
 
-  function loadHtmlCatalog(text, label) {
-    const doc = new DOMParser().parseFromString(text, 'text/html');
-    const node = doc.getElementById('data');
-    if (!node) throw new Error('Dati catalogo non trovati');
-    const parsed = JSON.parse(node.textContent);
+  function loadCatalogData(rawText, label) {
+    let parsed = null;
+    const trimmed = String(rawText || '').trim();
+    if (trimmed.startsWith('{')) {
+      parsed = JSON.parse(trimmed);
+    } else {
+      const doc = new DOMParser().parseFromString(trimmed, 'text/html');
+      const node = doc.getElementById('data');
+      if (!node) throw new Error('Dati catalogo non trovati');
+      parsed = JSON.parse(node.textContent);
+    }
     if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido');
-    templateDoc = doc; db = parsed;
+    db = parsed;
     if (!Array.isArray(db.p)) db.p = new Array();
     resetDraft(); enableAll(); draw(); updateStatus(label);
   }
 
   $('loadGh').onclick = async () => {
     $('loadGh').disabled = true;
-    $('msg').textContent = 'Scaricamento catalogo da GitHub...';
+    $('msg').textContent = 'Scaricamento catalogo.json da GitHub...';
     try {
       const token = $('ghTok').value.trim();
-      let htmlText = '';
+      let jsonText = '';
       if (token) {
         const baseApi = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO;
         const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
         const headers = { Authorization: auth, Accept: 'application/vnd.github+json' };
-        const res = await fetch(baseApi + SLASH + 'contents' + SLASH + 'index.html?t=' + Date.now(), { headers });
+        const res = await fetch(baseApi + SLASH + 'contents' + SLASH + 'catalogo.json?t=' + Date.now(), { headers });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const info = await res.json();
-        let b64 = String(info.content || '').replace(/\s+/g, '');
-        if (!b64 && info.sha) {
-          const blobRes = await fetch(baseApi + SLASH + 'git' + SLASH + 'blobs' + SLASH + info.sha, { headers });
-          if (!blobRes.ok) throw new Error('Blob HTTP ' + blobRes.status);
-          const blobInfo = await blobRes.json();
-          b64 = String(blobInfo.content || '').replace(/\s+/g, '');
-        }
+        const b64 = String(info.content || '').replace(/\s+/g, '');
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        htmlText = new TextDecoder().decode(bytes);
+        jsonText = new TextDecoder().decode(bytes);
       } else {
-        const pubUrl = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH + 'index.html?t=' + Date.now();
+        const pubUrl = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH + 'catalogo.json?t=' + Date.now();
         const res = await fetch(pubUrl);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        htmlText = await res.text();
+        jsonText = await res.text();
       }
-      loadHtmlCatalog(htmlText, 'Caricato da GitHub');
+      loadCatalogData(jsonText, 'Caricato catalogo.json da GitHub');
     } catch (err) {
       $('msg').textContent = 'Errore caricamento online: ' + err.message;
     }
@@ -896,7 +1276,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   $('imp').onchange = async e => {
     const file = e.target.files.item(0); if (!file) return;
     try {
-      loadHtmlCatalog(await file.text(), 'Aperto da file');
+      loadCatalogData(await file.text(), 'Aperto da file (' + file.name + ')');
     } catch (_) { $('msg').textContent = 'File non valido'; }
     e.target.value = '';
   };
@@ -905,10 +1285,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const file = e.target.files.item(0); if (!file || !db) return;
     try {
       const text = await file.text();
-      const doc = new DOMParser().parseFromString(text, 'text/html');
-      const node = doc.getElementById('data');
-      if (!node) throw new Error('missing data');
-      const oldDb = JSON.parse(node.textContent);
+      let oldDb = null;
+      if (text.trim().startsWith('{')) {
+        oldDb = JSON.parse(text);
+      } else {
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const node = doc.getElementById('data');
+        if (!node) throw new Error('missing data');
+        oldDb = JSON.parse(node.textContent);
+      }
       if (!oldDb || !Array.isArray(oldDb.p)) throw new Error('invalid json');
       const oldMap = new Map();
       for (const op of oldDb.p) {
@@ -926,22 +1311,44 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     e.target.value = '';
   };
 
-
-
-
-
-
-
-
-
-
-  // ==================== BLOCCO 8: PIN ADMIN, EXCEL E FOTO SU GITHUB ====================
   $('ct').oninput = e => { if (db) db.t = e.target.value; };
   $('cs').oninput = e => { if (db) db.s = e.target.value; };
   $('cw').oninput = e => { if (db) db.w = e.target.value; };
   $('cp').oninput = e => { if (db) db.pin = e.target.value.trim(); };
   $('cb').oninput = e => { if (db) db.b = e.target.value.trim(); };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// [BLOCCO 10A] CAMBIO PIN ADMIN, IMPORT EXCEL E SALVATAGGIO PRODOTTO
+// =========================================================================
   $('saveAdmPin').onclick = async () => {
     const newPin = $('newAdmPin').value.trim();
     if (!newPin) { alert('Inserisci il nuovo PIN nella casella.'); $('newAdmPin').focus(); return; }
@@ -1051,6 +1458,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         const old = db.p.at(idx);
         const rec = { c, n, k: spec, g, d: d || '', a, i: Array.isArray(old.i) ? old.i : new Array() };
         if (old.op) rec.op = old.op;
+        if (old.sp) rec.sp = old.sp;
         if (old.r) rec.r = old.r;
         db.p.splice(idx, 1, rec);
         updated += 1;
@@ -1069,6 +1477,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const rec = { c, n, k: $('fk').value.trim(), g: $('fg').value.trim(), d: $('fd').value.trim(), a: $('fa').value.trim(), i: draft.slice(0, 5) };
     const op = $('fop').value.trim();
     if (op) rec.op = op;
+    if ($('fs').value === 'NO') rec.sp = 'NO';
     if ($('fr').checked) rec.r = 1;
     if (curIdx >= 0) db.p.splice(curIdx, 1, rec); else db.p.push(rec);
     resetDraft(); return true;
@@ -1136,48 +1545,17 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-  // ==================== BLOCCO 9: PULSANTI FINALI E AVVIO ====================
-  $('migImg').onclick = async () => {
-    if (!db) return;
+// =========================================================================
+// [BLOCCO 10B] CARICA GRAFICA, PUBBLICA ONLINE, SALVA LOCALE E CHIUSURA
+// =========================================================================
+  if ($('upIdx')) $('upIdx').onchange = async e => {
+    const file = e.target.files.item(0);
+    e.target.value = '';
+    if (!file) return;
     const token = $('ghTok').value.trim();
     if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-    $('migImg').disabled = true; $('pubGh').disabled = true;
+    $('msg').textContent = 'Caricamento nuova grafica index.html su GitHub...';
     try {
-      commitDraft();
-      const moved = await syncEmbeddedPhotosToGh(token);
-      draw();
-      if (moved > 0) {
-        updateStatus('Spostate ' + moved + ' foto in img/! Ora premi "Pubblica online" per salvare index.html leggero');
-      } else {
-        updateStatus('Tutte le foto sono già nella cartella img/!');
-      }
-    } catch (err) {
-      $('msg').textContent = 'Errore spostamento foto: ' + err.message;
-    }
-    $('migImg').disabled = false; $('pubGh').disabled = false;
-  };
-
-  function buildHtmlOutput() {
-    commitDraft(); draw();
-    const safeJson = JSON.stringify(db).replace(/</g, BSLASH + 'u003c');
-    templateDoc.getElementById('data').textContent = safeJson;
-    return '<' + '!doctype html>\n' + templateDoc.documentElement.outerHTML;
-  }
-
-  $('clr').onclick = resetDraft;
-  $('fm').onsubmit = e => { e.preventDefault(); if (db && commitDraft()) { draw(); updateStatus('Salvato in lista'); } };
-
-  $('pubGh').onclick = async () => {
-    if (!templateDoc || !db) return;
-    const token = $('ghTok').value.trim();
-    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-    $('pubGh').disabled = true; $('migImg').disabled = true;
-    $('msg').textContent = 'Controllo foto e pubblicazione su GitHub...';
-    try {
-      commitDraft();
-      await syncEmbeddedPhotosToGh(token);
       const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'index.html';
       const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
       let sha = '';
@@ -1187,12 +1565,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
       else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
 
-      $('msg').textContent = 'Pubblicazione index.html leggero su GitHub...';
-      const html = buildHtmlOutput();
-      const bytes = new TextEncoder().encode(html);
+      const text = await file.text();
+      const bytes = new TextEncoder().encode(text);
       let bin = '';
       for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
-      const payload = { message: 'Aggiornamento catalogo', content: btoa(bin) };
+      const payload = { message: 'Aggiornamento grafica index.html', content: btoa(bin) };
       if (sha) payload.sha = sha;
 
       const putRes = await fetch(api, {
@@ -1204,7 +1581,76 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         const errData = await putRes.json().catch(() => ({}));
         throw new Error(errData.message || ('HTTP ' + putRes.status));
       }
-      updateStatus('Pubblicato online su GitHub!');
+      $('msg').textContent = 'Grafica index.html caricata online con successo!';
+    } catch (err) {
+      $('msg').textContent = 'Errore invio grafica: ' + err.message;
+    }
+  };
+
+  $('migImg').onclick = async () => {
+    if (!db) return;
+    const token = $('ghTok').value.trim();
+    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
+    $('migImg').disabled = true; $('pubGh').disabled = true;
+    try {
+      commitDraft();
+      const moved = await syncEmbeddedPhotosToGh(token);
+      draw();
+      if (moved > 0) {
+        updateStatus('Spostate ' + moved + ' foto in img/! Ora premi "Pubblica online" per salvare catalogo.json');
+      } else {
+        updateStatus('Tutte le foto sono già nella cartella img/!');
+      }
+    } catch (err) {
+      $('msg').textContent = 'Errore spostamento foto: ' + err.message;
+    }
+    $('migImg').disabled = false; $('pubGh').disabled = false;
+  };
+
+  function buildJsonOutput() {
+    commitDraft(); draw();
+    return JSON.stringify(db, null, 2);
+  }
+
+  $('clr').onclick = resetDraft;
+  $('fm').onsubmit = e => { e.preventDefault(); if (db && commitDraft()) { draw(); updateStatus('Salvato in lista'); } };
+
+  $('pubGh').onclick = async () => {
+    if (!db) return;
+    const token = $('ghTok').value.trim();
+    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
+    $('pubGh').disabled = true; $('migImg').disabled = true;
+    $('msg').textContent = 'Controllo foto e pubblicazione catalogo.json su GitHub...';
+    try {
+      commitDraft();
+      await syncEmbeddedPhotosToGh(token);
+      const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'catalogo.json';
+      const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
+      let sha = '';
+      const getRes = await fetch(api + '?t=' + Date.now(), {
+        headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
+      });
+      if (getRes.ok) { const info = await getRes.json(); sha = info.sha || ''; }
+      else if (getRes.status !== 404) { throw new Error('Lettura HTTP ' + getRes.status); }
+
+      $('msg').textContent = 'Pubblicazione catalogo.json su GitHub...';
+      const jsonText = buildJsonOutput();
+      const bytes = new TextEncoder().encode(jsonText);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes.at(i));
+      const payload = { message: 'Aggiornamento catalogo.json', content: btoa(bin) };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(api, {
+        method: 'PUT',
+        headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify(payload)
+      });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || ('HTTP ' + putRes.status));
+      }
+      updateStatus('catalogo.json pubblicato online su GitHub!');
     } catch (err) {
       $('msg').textContent = 'Errore GitHub: ' + err.message;
     }
@@ -1212,14 +1658,14 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   };
 
   $('exp').onclick = async () => {
-    if (!templateDoc || !db) return;
-    const out = buildHtmlOutput();
-    const blob = new Blob(Array.of(out), { type: 'text/html;charset=utf-8' });
+    if (!db) return;
+    const out = buildJsonOutput();
+    const blob = new Blob(Array.of(out), { type: 'application/json;charset=utf-8' });
     if (window.showSaveFilePicker) {
       try {
         const handle = await window.showSaveFilePicker({
-          suggestedName: 'index.html',
-          types: Array.of({ description: 'Pagina HTML', accept: { 'text/html': Array.of('.html') } })
+          suggestedName: 'catalogo.json',
+          types: Array.of({ description: 'File Dati JSON', accept: { 'application/json': Array.of('.json') } })
         });
         const writable = await handle.createWritable();
         await writable.write(blob);
@@ -1233,18 +1679,17 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'index.html';
+    a.download = 'catalogo.json';
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    updateStatus('Scaricato');
+    updateStatus('Scaricato catalogo.json');
   };
 
   if (checkAdminLock() && location.protocol.startsWith('http')) {
     $('loadGh').click();
   }
 </script>
-
-
-</body></html>
+</body>
+</html>

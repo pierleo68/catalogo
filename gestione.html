@@ -63,21 +63,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 2] BARRA PULITA (DOWNLOAD / UPLOAD) E AZIONI IN BLOCCO            -->
 <!-- ========================================================================= -->
 <body>
-<div id="adminLock" class="lock" hidden>
-  <form id="adminLockForm" class="lock-box" autocomplete="off">
-    <h2>Area Gestione</h2>
-    <p>Inserisci il PIN amministratore per accedere.</p>
-    <input id="adminPinIn" name="adm_pin_only" type="password" placeholder="••••" autocomplete="new-password" required>
-    <button type="submit" class="dark">Accedi</button>
-    <div id="adminPinErr" class="lock-err"></div>
-  </form>
-</div>
-
 <main>
   <h1>Gestione Catalogo</h1>
   <p class="sub">Scarica i dati online, modifica i PC e pubblica tutto con 1 clic.</p>
@@ -97,11 +86,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
     <input id="ghTok" name="gh_token_field" type="password" autocomplete="new-password" class="wide" placeholder="Token GitHub (salvato automaticamente su questo PC)">
-    <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
-      <input id="newAdmPin" name="new_adm_pin_field" type="password" autocomplete="new-password" placeholder="Nuovo PIN Area Gestione" style="flex:1 1 180px">
-      <button id="saveAdmPin" type="button" class="dark">Cambia PIN Area Gestione</button>
-      <span id="admPinMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
-    </div>
   </section>
 
   <section class="box grid">
@@ -139,8 +123,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
-
-
 
 
 
@@ -275,40 +257,48 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- ========================================================================= -->
-<!-- [BLOCCO 4] CONFIGURAZIONE PIN E PROFILI MODELLO                           -->
+<!-- [BLOCCO 4] CONFIGURAZIONE E PROFILI MODELLO                               -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
   const GH_REPO = 'catalogo';
   const SLASH = String.fromCharCode(47);
   const BSLASH = String.fromCharCode(92);
-  let admCfgObj = { pin: '1234' };
-  try { admCfgObj = JSON.parse($('admCfg').textContent); } catch (_) {}
 
-  function checkAdminLock() {
-    const curPin = String(admCfgObj.pin || '').trim();
-    if (!curPin || sessionStorage.getItem('adm_unlocked_' + curPin) === '1') {
-      $('adminLock').hidden = true;
-      return true;
-    }
-    $('adminLock').hidden = false;
-    $('adminLockForm').onsubmit = e => {
-      e.preventDefault();
-      if ($('adminPinIn').value.trim() === curPin) {
-        sessionStorage.setItem('adm_unlocked_' + curPin, '1');
-        $('adminLock').hidden = true;
-        if (location.protocol.startsWith('http') && !db) $('loadGh').click();
-      } else {
-        $('adminPinErr').textContent = 'PIN non corretto.';
-        $('adminPinIn').value = '';
-        $('adminPinIn').focus();
-      }
-    };
-    return false;
-  }
+  function checkAdminLock() { return true; }
 
   $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
   $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
@@ -364,11 +354,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       use: 'ufficio, studio, smart working e utilizzo quotidiano'
     };
   }
-
-
-
-
-
 
 
 
@@ -1409,68 +1394,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 // =========================================================================
-// [BLOCCO 10A] CAMBIO PIN ADMIN, IMPORT EXCEL E SALVATAGGIO PRODOTTO
+// [BLOCCO 10A] IMPORT EXCEL E SALVATAGGIO PRODOTTO
 // =========================================================================
-  $('saveAdmPin').onclick = async () => {
-    const newPin = $('newAdmPin').value.trim();
-    if (!newPin) { alert('Inserisci il nuovo PIN nella casella.'); $('newAdmPin').focus(); return; }
-    const token = $('ghTok').value.trim();
-    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
-
-    $('saveAdmPin').disabled = true;
-    $('admPinMsg').style.color = '#555';
-    $('admPinMsg').textContent = 'Aggiornamento PIN su GitHub...';
-
-    try {
-      const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'gestione.html';
-      const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
-      const getRes = await fetch(api + '?t=' + Date.now(), {
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
-      });
-      if (!getRes.ok) throw new Error('Lettura HTTP ' + getRes.status);
-      const info = await getRes.json();
-      const sha = info.sha || '';
-
-      const b64 = String(info.content || '').replace(/\s+/g, '');
-      const binIn = atob(b64);
-      const inBytes = new Uint8Array(binIn.length);
-      for (let i = 0; i < binIn.length; i++) inBytes[i] = binIn.charCodeAt(i);
-      let htmlText = new TextDecoder().decode(inBytes);
-
-      const newJsonCfg = JSON.stringify({ pin: newPin });
-      htmlText = htmlText.replace(/(<script id="admCfg" type="application\/json">)[\s\S]*?(<\/script>)/, '$1' + newJsonCfg + '$2');
-
-      const outBytes = new TextEncoder().encode(htmlText);
-      let binOut = '';
-      for (let i = 0; i < outBytes.length; i++) binOut += String.fromCharCode(outBytes.at(i));
-      const payload = { message: 'Aggiornamento PIN Area Gestione', content: btoa(binOut), sha };
-
-      const putRes = await fetch(api, {
-        method: 'PUT',
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
-        body: JSON.stringify(payload)
-      });
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(errData.message || ('HTTP ' + putRes.status));
-      }
-
-      admCfgObj.pin = newPin;
-      localStorage.setItem('adm_unlocked_' + newPin, '1');
-      $('newAdmPin').value = '';
-      $('admPinMsg').style.color = '#16a34a';
-      $('admPinMsg').textContent = 'PIN aggiornato online!';
-      setTimeout(() => { $('admPinMsg').textContent = ''; }, 4000);
-    } catch (err) {
-      $('admPinMsg').style.color = '#dc2626';
-      $('admPinMsg').textContent = 'Errore: ' + err.message;
-    }
-    $('saveAdmPin').disabled = false;
-  };
-
   $('bulkBtn').onclick = () => {
     if (!db) return;
     const cleanZero = v => { const s = String(v || '').trim(); return s === '0' ? '' : s; };
@@ -1590,6 +1516,14 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
+
+
+
+
+
+
+
+
 
 
 

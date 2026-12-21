@@ -155,7 +155,13 @@
       "g": "A-",
       "d": "14",
       "a": "SI",
-      "i": [],
+      "i": [
+        "img/B051_1_3bvw.webp",
+        "img/B051_2_3bvw.webp",
+        "img/B051_3_3bvw.webp",
+        "img/B051_4_3bvw.webp",
+        "img/B051_5_3bvw.webp"
+      ],
       "sp": "NO"
     }
   ]

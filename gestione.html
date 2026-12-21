@@ -505,14 +505,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
 // =========================================================================
-// [BLOCCO 6A] DISEGNO LOCANDINA FORMATO A4 (1240x1754) CON ICONE
+// [BLOCCO 6A] DISEGNO LOCANDINA FORMATO A4 (1240x1754) DINAMICA
 // =========================================================================
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
     const words = String(text || '').split(/\s+/);
@@ -535,12 +529,12 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   }
 
   function addSpecIcon(rawItem) {
-    if (/^cpu:/i.test(rawItem)) return '🧠 ' + rawItem;
-    if (/^ram:/i.test(rawItem)) return '⚡ ' + rawItem;
-    if (/^(ssd|hd|hdd|nvme|disco):/i.test(rawItem)) return '💾 ' + rawItem;
-    if (/^(gpu|scheda video|video|grafica|vga):/i.test(rawItem)) return '🎮 ' + rawItem;
+    if (/^cpu\b/i.test(rawItem)) return '🧠 ' + rawItem;
+    if (/^ram\b/i.test(rawItem)) return '⚡ ' + rawItem;
+    if (/^(ssd|hd|hdd|nvme|disco)\b/i.test(rawItem)) return '💾 ' + rawItem;
+    if (/^(gpu|scheda video|video|grafica|vga)\b/i.test(rawItem)) return '🎮 ' + rawItem;
     if (/^batt/i.test(rawItem)) return '🔋 ' + rawItem;
-    if (/^(display|schermo):/i.test(rawItem)) return '🖥️ ' + rawItem;
+    if (/^(display|schermo)\b/i.test(rawItem)) return '🖥️ ' + rawItem;
     if (/^alimentatore/i.test(rawItem)) return '🔌 ' + rawItem;
     return '🔹 ' + rawItem;
   }
@@ -570,32 +564,32 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     topGrad.addColorStop(0.5, '#059669');
     topGrad.addColorStop(1, '#0284c7');
     ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, W, 200);
+    ctx.fillRect(0, 0, W, 195);
 
     // Striscia oro sottile sotto header
     ctx.fillStyle = '#facc15';
-    ctx.fillRect(0, 200, W, 12);
+    ctx.fillRect(0, 195, W, 12);
 
     // Titolo vetrina
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 54px system-ui, sans-serif';
-    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 58, 90);
+    ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 58, 88);
 
     ctx.fillStyle = '#fef08a';
     ctx.font = '800 31px system-ui, sans-serif';
-    ctx.fillText('★ TESTATO AL 100%  ·  FOTO REALI  ·  PRONTO ALL\'USO ★', 58, 150);
+    ctx.fillText('★ TESTATO  ·  FOTO REALI  ·  PRONTO ALL\'USO ★', 58, 148);
 
     // Scheda bianca centrale effetto poster A4 con bordo luminoso
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.roundRect(45, 240, W - 90, H - 430, 30);
+    ctx.roundRect(45, 235, W - 90, H - 420, 30);
     ctx.fill();
     ctx.lineWidth = 6;
     ctx.strokeStyle = '#34d399';
     ctx.stroke();
 
-    // Riquadro foto grande
-    const imgX = 78, imgY = 270, imgW = W - 156, imgH = 540;
+    // Riquadro foto
+    const imgX = 78, imgY = 262, imgW = W - 156, imgH = 470;
     const photoBg = ctx.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
     photoBg.addColorStop(0, '#f8fafc');
     photoBg.addColorStop(1, '#e2e8f0');
@@ -608,54 +602,57 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       // Badge Codice scuro in alto a sinistra
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.roundRect(100, 290, 205, 58, 14);
+      ctx.roundRect(100, 282, 205, 56, 14);
       ctx.fill();
       ctx.fillStyle = '#facc15';
-      ctx.font = '900 30px system-ui, sans-serif';
-      ctx.fillText('COD. ' + (p.c || ''), 122, 330);
+      ctx.font = '900 29px system-ui, sans-serif';
+      ctx.fillText('COD. ' + (p.c || ''), 122, 320);
 
       // Badge Grado colorato in alto a destra
       if (p.g) {
         ctx.fillStyle = '#16a34a';
         ctx.beginPath();
-        ctx.roundRect(W - 320, 290, 220, 58, 14);
+        ctx.roundRect(W - 320, 282, 220, 56, 14);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px system-ui, sans-serif';
-        ctx.fillText('GRADO ' + p.g, W - 294, 330);
+        ctx.font = '900 29px system-ui, sans-serif';
+        ctx.fillText('GRADO ' + p.g, W - 294, 320);
       }
 
-      // Bollino rosso/arancio sull'angolo della foto
+      // Bollino rosso/arancio ben contenuto dentro il riquadro foto
       const hasDiscount = !!p.op;
-      ctx.save();
-      ctx.translate(W - 175, imgY + imgH - 46);
-      ctx.rotate(-0.11);
+      const badgeLabel = hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA';
+      ctx.font = '900 24px system-ui, sans-serif';
+      const badgeW = ctx.measureText(badgeLabel).width + 44;
+      const badgeH = 56;
+      const badgeX = imgX + imgW - badgeW - 22;
+      const badgeY = imgY + imgH - badgeH - 22;
+
       ctx.fillStyle = hasDiscount ? '#dc2626' : '#ea580c';
       ctx.beginPath();
-      ctx.roundRect(-135, -36, 270, 72, 18);
+      ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 14);
       ctx.fill();
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3.5;
       ctx.strokeStyle = '#fef08a';
       ctx.stroke();
+
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 29px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA', 0, 10);
-      ctx.restore();
+      ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + 37);
       ctx.textAlign = 'left';
 
       // Nome Modello grande
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 56px system-ui, sans-serif';
-      let curY = wrapCanvasText(ctx, d.name, 78, 880, W - 156, 64, 2);
+      ctx.font = '900 54px system-ui, sans-serif';
+      let curY = wrapCanvasText(ctx, d.name, 78, 800, W - 156, 62, 2);
 
-      // Estrazione completa di TUTTE le specifiche tecniche con icone
-      curY += 16;
+      // Estrazione completa di TUTTE le specifiche tecniche (anche con o senza ":")
+      curY += 14;
       const allParts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
       const fullSpecs = new Array();
       for (const part of allParts) {
         if (/^prezzo:/i.test(part)) continue;
-        if (/^(cpu|ram|ssd|hd|hdd|nvme|disco|batt|gpu|scheda video|video|grafica|vga):/i.test(part)) {
+        if (/^(cpu|ram|ssd|hd|hdd|nvme|disco|batt|gpu|scheda video|video|grafica|vga)\b/i.test(part)) {
           fullSpecs.push(part);
         }
       }
@@ -671,18 +668,18 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         { bg: '#dcfce7', fg: '#166534' }
       ];
 
-      ctx.font = '800 30px system-ui, sans-serif';
+      ctx.font = '800 29px system-ui, sans-serif';
       let px = 78, cIdx = 0;
       for (const rawItem of fullSpecs) {
-        const isGpu = /^(gpu|scheda video|video|grafica|vga):/i.test(rawItem);
+        const isGpu = /^(gpu|scheda video|video|grafica|vga)\b/i.test(rawItem);
         const label = addSpecIcon(rawItem);
-        const tw = ctx.measureText(label).width + 40;
-        if (px + tw > W - 78) { px = 78; curY += 66; }
+        const tw = ctx.measureText(label).width + 38;
+        if (px + tw > W - 78) { px = 78; curY += 64; }
 
         if (isGpu) {
           ctx.fillStyle = '#ffedd5';
           ctx.beginPath();
-          ctx.roundRect(px, curY - 40, tw, 54, 14);
+          ctx.roundRect(px, curY - 38, tw, 52, 14);
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = '#ea580c';
@@ -692,79 +689,84 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
           const col = pillColors.at(cIdx % pillColors.length);
           ctx.fillStyle = col.bg;
           ctx.beginPath();
-          ctx.roundRect(px, curY - 40, tw, 54, 14);
+          ctx.roundRect(px, curY - 38, tw, 52, 14);
           ctx.fill();
           ctx.fillStyle = col.fg;
           cIdx++;
         }
-        ctx.fillText(label, px + 20, curY - 2);
-        px += tw + 16;
+        ctx.fillText(label, px + 19, curY - 2);
+        px += tw + 14;
       }
 
-      // Descrizione sintetica (adattata allo spazio disponibile prima del prezzo)
-      const priceBoxY = H - 355;
-      curY += 62;
-      if (curY + 42 < priceBoxY) {
+      // Posizione dinamica del Box Prezzo: scende sempre sotto tutte le pillole senza mai coprirle
+      const maxPriceBoxY = H - 340;
+      const priceBoxY = Math.min(maxPriceBoxY, Math.max(curY + 36, H - 415));
+
+      // Descrizione sintetica (solo se resta spazio reale tra l'ultima pillola e il prezzo)
+      const descStartY = curY + 54;
+      if (descStartY + 42 < priceBoxY) {
         ctx.fillStyle = '#334155';
-        ctx.font = '600 28px system-ui, sans-serif';
-        const maxDescLines = (priceBoxY - curY) > 85 ? 2 : 1;
-        wrapCanvasText(ctx, d.profile.desc, 78, curY, W - 156, 38, maxDescLines);
+        ctx.font = '600 27px system-ui, sans-serif';
+        const maxDescLines = (priceBoxY - descStartY) > 85 ? 2 : 1;
+        wrapCanvasText(ctx, d.profile.desc, 78, descStartY, W - 156, 36, maxDescLines);
       }
 
       // Box Prezzo stile cartellino vetrina A4 giallo/verde
-      const pGrad = ctx.createLinearGradient(78, priceBoxY, W - 78, priceBoxY + 140);
+      const pGrad = ctx.createLinearGradient(78, priceBoxY, W - 78, priceBoxY + 135);
       pGrad.addColorStop(0, '#fef08a');
       pGrad.addColorStop(1, '#fde047');
       ctx.fillStyle = pGrad;
       ctx.beginPath();
-      ctx.roundRect(78, priceBoxY, W - 156, 140, 24);
+      ctx.roundRect(78, priceBoxY, W - 156, 135, 24);
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.strokeStyle = '#eab308';
       ctx.stroke();
 
       ctx.fillStyle = '#854d0e';
-      ctx.font = '900 30px system-ui, sans-serif';
-      ctx.fillText('PREZZO SPECIALE VETRINA', 110, priceBoxY + 48);
+      ctx.font = '900 29px system-ui, sans-serif';
+      ctx.fillText('PREZZO SPECIALE VETRINA', 110, priceBoxY + 46);
 
       ctx.fillStyle = '#dc2626';
-      ctx.font = '900 78px system-ui, sans-serif';
+      ctx.font = '900 76px system-ui, sans-serif';
       const pTxt = d.price || 'Contattaci';
-      ctx.fillText(pTxt, 110, priceBoxY + 120);
+      ctx.fillText(pTxt, 110, priceBoxY + 116);
 
       if (p.op) {
         const pW = ctx.measureText(pTxt).width;
         ctx.fillStyle = '#475569';
         ctx.font = '700 42px system-ui, sans-serif';
         const oldX = 145 + pW;
-        ctx.fillText(p.op, oldX, priceBoxY + 114);
+        ctx.fillText(p.op, oldX, priceBoxY + 110);
         const oldW = ctx.measureText(p.op).width;
         ctx.strokeStyle = '#dc2626';
         ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(oldX - 6, priceBoxY + 100);
-        ctx.lineTo(oldX + oldW + 6, priceBoxY + 100);
+        ctx.moveTo(oldX - 6, priceBoxY + 96);
+        ctx.lineTo(oldX + oldW + 6, priceBoxY + 96);
         ctx.stroke();
       }
 
       // Footer contatti WhatsApp ben visibile
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, H - 165, W, 165);
+      ctx.fillRect(0, H - 160, W, 160);
       ctx.fillStyle = '#22c55e';
-      ctx.fillRect(0, H - 165, W, 10);
+      ctx.fillRect(0, H - 160, W, 10);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 38px system-ui, sans-serif';
       const contactLine = (db && db.s) ? db.s : 'Contattaci su WhatsApp per bloccarlo subito!';
-      ctx.fillText('📲 ' + contactLine, 58, H - 92);
+      ctx.fillText('📲 ' + contactLine, 58, H - 88);
 
       ctx.fillStyle = '#86efac';
       ctx.font = '700 29px system-ui, sans-serif';
       const shipTxt = d.ship === 'NO'
         ? '📍 Solo ritiro a mano con prova · Nessuna spedizione'
         : '🚚 Consegna a mano o spedizione assicurata in tutta Italia';
-      ctx.fillText(shipTxt, 58, H - 38);
+      ctx.fillText(shipTxt, 58, H - 36);
     };
+
+
 
 
 

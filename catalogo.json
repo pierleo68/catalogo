@@ -17,8 +17,7 @@
         "img/W14_30_3_8fhc.webp",
         "img/W14_30_4_8fhc.webp",
         "img/W14_30_5_8fhc.webp"
-      ],
-      "r": 0
+      ]
     },
     {
       "c": "W14_13",
@@ -139,6 +138,15 @@
         "img/B058_4_8fhc.webp",
         "img/B058_5_8fhc.webp"
       ]
+    },
+    {
+      "c": "B051",
+      "n": "Dell Latitude 5420",
+      "k": "CPU: i7-1185G7 | RAM: 16GB | SSD: 256GB | Batt: 52.4% | • Modello: Dell Latitude 5420 (Argento) • CPU: Intel Core i7-1185G7 (11ª Gen, 3.00 GHz, vPro) • RAM: 16 GB (3200 MT/s) • SSD: 256 GB (238 GB effettivi) • GPU: Intel Iris Xe Graphics • OS: Windows 11 • Sicurezza e Tastiera: Layout ITA, lettore impronte (Fingerprint) sul tasto accensione, webcam con otturatore privacy • Porte: 2x USB-C/Thunderbolt, 2x USB-A, HDMI, Ethernet RJ-45, lettore microSD, jack audio • Batteria: 52,4% di salute residua • Accessori: Alimentatore incluso • Estetica: Funzionante; schermo e tastiera ottimi; piccole sverniciature su bordi/angoli e sulla scocca inferiore | Prezzo: 330,00 €",
+      "g": "A-",
+      "d": "14",
+      "a": "SI",
+      "i": []
     }
   ]
 }

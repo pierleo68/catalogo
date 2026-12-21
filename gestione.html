@@ -63,13 +63,39 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 <!-- ========================================================================= -->
-<!-- [BLOCCO 2] BARRA PULITA (DOWNLOAD / UPLOAD) E AZIONI IN BLOCCO            -->
+<!-- [BLOCCO 2] SCHERMATA LOGIN PRIVATA E BARRA PULITA                         -->
 <!-- ========================================================================= -->
 <body>
-<main>
-  <h1>Gestione Catalogo</h1>
-  <p class="sub">Scarica i dati online, modifica i PC e pubblica tutto con 1 clic.</p>
+<div id="adminLock" class="lock">
+  <form id="adminLockForm" class="lock-box" autocomplete="off">
+    <h2>🔒 Area Riservata</h2>
+    <p>Inserisci la password amministratore per accedere al pannello.</p>
+    <input id="adminPinIn" name="adm_secret_pass" type="password" placeholder="Password" autocomplete="new-password" required>
+    <button type="submit" class="dark">Accedi al pannello</button>
+    <div id="adminPinErr" class="lock-err"></div>
+  </form>
+</div>
+
+<main id="appMain" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div>
+      <h1>Gestione Catalogo</h1>
+      <p class="sub" style="margin-bottom:10px">Area privata · Scarica i dati, modifica i PC e pubblica online.</p>
+    </div>
+    <button id="lockNowBtn" type="button" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;font-weight:600">🔒 Blocca ed Esci</button>
+  </div>
 
   <section class="box grid">
     <div class="row">
@@ -86,6 +112,11 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
     <input id="ghTok" name="gh_token_field" type="password" autocomplete="new-password" class="wide" placeholder="Token GitHub (salvato automaticamente su questo PC)">
+    <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
+      <input id="newAdmPin" name="new_adm_pass_field" type="password" autocomplete="new-password" placeholder="Nuova password Area Riservata" style="flex:1 1 200px">
+      <button id="saveAdmPin" type="button" class="dark">Salva nuova password</button>
+      <span id="admPinMsg" class="sub" style="margin:0;color:#16a34a;font-weight:600"></span>
+    </div>
   </section>
 
   <section class="box grid">
@@ -123,6 +154,25 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -287,18 +337,56 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 <!-- ========================================================================= -->
-<!-- [BLOCCO 4] CONFIGURAZIONE E PROFILI MODELLO                               -->
+<!-- [BLOCCO 4] GESTIONE ACCESSO RISERVATO E PROFILI MODELLO                   -->
 <!-- ========================================================================= -->
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
   const GH_REPO = 'catalogo';
   const SLASH = String.fromCharCode(47);
   const BSLASH = String.fromCharCode(92);
+  let admCfgObj = { pin: '1234' };
+  try { admCfgObj = JSON.parse($('admCfg').textContent); } catch (_) {}
 
-  function checkAdminLock() { return true; }
+  function unlockPanel() {
+    $('adminLock').hidden = true;
+    $('appMain').hidden = false;
+  }
+
+  function checkAdminLock() {
+    const curPin = String(admCfgObj.pin || '').trim();
+    if (!curPin || sessionStorage.getItem('adm_unlocked_' + curPin) === '1') {
+      unlockPanel();
+      return true;
+    }
+    $('adminLock').hidden = false;
+    $('appMain').hidden = true;
+    $('adminLockForm').onsubmit = e => {
+      e.preventDefault();
+      if ($('adminPinIn').value.trim() === curPin) {
+        sessionStorage.setItem('adm_unlocked_' + curPin, '1');
+        $('adminPinIn').value = '';
+        unlockPanel();
+        if (location.protocol.startsWith('http') && !db) $('loadGh').click();
+      } else {
+        $('adminPinErr').textContent = 'Password non corretta.';
+        $('adminPinIn').value = '';
+        $('adminPinIn').focus();
+      }
+    };
+    return false;
+  }
+
+  $('lockNowBtn').onclick = () => {
+    const curPin = String(admCfgObj.pin || '').trim();
+    if (curPin) sessionStorage.removeItem('adm_unlocked_' + curPin);
+    $('appMain').hidden = true;
+    $('adminLock').hidden = false;
+    $('adminPinErr').textContent = '';
+    $('adminPinIn').focus();
+  };
 
   $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
   $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
@@ -354,6 +442,16 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       use: 'ufficio, studio, smart working e utilizzo quotidiano'
     };
   }
+
+
+
+
+
+
+
+
+
+
 
 
 

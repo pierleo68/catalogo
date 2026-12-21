@@ -61,7 +61,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <p>Inserisci il PIN amministratore per accedere.</p>
     <input id="adminPinIn" type="password" placeholder="••••" autocomplete="off" required="">
     <button type="submit" class="dark">Accedi</button>
-    <div id="adminPinErr" class="lock-err">PIN non corretto.</div>
+    <div id="adminPinErr" class="lock-err"></div>
   </form>
 </div>
 
@@ -194,10 +194,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   </section>
 </main>
 
-<div id="adModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:16px;overflow-y:auto;align-items:center;justify-content:center">
+<div id="adModal" style="display: none; position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.75); z-index: 50; padding: 16px; overflow-y: auto; align-items: center; justify-content: center;">
   <div style="background:#fff;max-width:740px;width:100%;margin:auto;border-radius:14px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.25)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <strong id="adTitle" style="font-size:17px">Generatore Annunci &amp; Locandina</strong>
+      <strong id="adTitle" style="font-size:17px">Crea Annuncio · W14_30 - Lenovo ThinkPad E590</strong>
       <button id="adClose" type="button" style="padding:4px 10px;font-weight:700">×</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -207,7 +207,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <button id="tabFlyer" type="button" style="background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600">🖼️ Locandina</button>
     </div>
 
-    <div id="adTextView">
+    <div id="adTextView" style="display: none;">
       <label class="fld" style="margin-bottom:10px">
         <span>Titolo annuncio</span>
         <div style="display:flex;gap:8px">
@@ -216,7 +216,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         </div>
       </label>
       <label class="fld" style="margin-bottom:12px">
-        <span id="adPortalNote">Testo annuncio</span>
+        <span id="adPortalNote">Facebook Marketplace: titolo d’impatto + elenco con emoji + invito al messaggio diretto.</span>
         <textarea id="adBody" rows="12" style="background:#f9fafb;font-family:inherit;line-height:1.45"></textarea>
       </label>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -228,7 +228,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       </div>
     </div>
 
-    <div id="adFlyerView" style="display:none;text-align:center">
+    <div id="adFlyerView" style="display: block; text-align: center;">
       <p class="sub" style="margin:0 0 10px">Locandina pronta da scaricare e inviare su WhatsApp, Facebook o Instagram:</p>
       <canvas id="flyerCanvas" width="1080" height="1350" style="max-width:100%;max-height:56vh;border:1px solid #d4d4d8;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.1)"></canvas>
       <div style="display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap">

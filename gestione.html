@@ -70,7 +70,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 2] BARRA SEMPLIFICATA A 1 PULSANTE SALVA E PUBBLICA               -->
 <!-- ========================================================================= -->
@@ -99,6 +98,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <button id="pubGh" class="green" type="button" style="font-size:16px;padding:10px 18px" disabled>💾 SALVA E PUBBLICA TUTTO ONLINE</button>
       <label class="lbl" for="upAny" style="background:#f4f4f5;font-weight:600">📎 Allega file HTML modificati dal PC (index / gestione)</label>
       <input id="upAny" type="file" accept=".html,.json,text/html,application/json" multiple hidden>
+      <button id="exp" type="button" disabled title="Scarica una copia di sicurezza catalogo.json sul PC">📥 Salva backup su PC</button>
       <button id="loadGh" type="button" title="Ricarica da zero i dati online">🔄 Ricarica dati</button>
       <a id="lnkView" class="lnk" href="https://github.io" target="_blank" rel="noopener">🌐 Apri sito</a>
       <span id="msg" class="sub" style="margin:0;font-weight:600">Caricamento...</span>
@@ -107,6 +107,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="ct" placeholder="Nome vetrina" disabled>
     <input id="cs" placeholder="Città · Tel/WhatsApp" disabled>
     <input id="cw" placeholder="WhatsApp (es. 393474519756)" disabled>
+    <input id="ce" placeholder="Email contatto (es. info@tuosito.it)" disabled>
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
     <input id="ghTok" name="gh_secret_token" type="password" autocomplete="one-time-code" class="wide" placeholder="Incolla qui il tuo Token GitHub (nascosto con pallini · salvato su questo PC)">
@@ -152,6 +153,13 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
+
+
+
+
+
+
+
 
 
 
@@ -299,8 +307,18 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     </div>
 
     <div id="adFlyerView" style="display:none;text-align:center">
-      <p class="sub" style="margin:0 0 10px">Locandina pronta da scaricare e inviare su WhatsApp, Facebook o Instagram:</p>
-      <canvas id="flyerCanvas" width="1080" height="1350" style="max-width:100%;max-height:56vh;border:1px solid #d4d4d8;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.1)"></canvas>
+      <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="sub" style="margin:0">Mostra nella locandina:</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;cursor:pointer;font-size:13px;font-weight:600">
+          <input id="flyerShowPhone" type="checkbox" checked>
+          <span>📲 WhatsApp / Tel</span>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;cursor:pointer;font-size:13px;font-weight:600">
+          <input id="flyerShowEmail" type="checkbox">
+          <span>✉️ Email</span>
+        </label>
+      </div>
+      <canvas id="flyerCanvas" width="1240" height="1754" style="max-width:100%;max-height:68vh;border:2px solid #d4d4d8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)"></canvas>
       <div style="display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap">
         <button id="dlFlyer" type="button" class="green">⬇️ Scarica Locandina (PNG)</button>
         <button id="cpFlyer" type="button" class="dark">📋 Copia Immagine</button>
@@ -341,10 +359,25 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4] GESTIONE ACCESSO RISERVATO E PROFILI MODELLO                   -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
@@ -617,6 +650,22 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =========================================================================
 // [BLOCCO 6A] DISEGNO LOCANDINA FORMATO A4 (1240x1754) DINAMICA
 // =========================================================================
@@ -656,8 +705,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const ctx = cv.getContext('2d');
     const W = cv.width, H = cv.height;
     const d = parseProductForAds(p);
+    const showPhone = $('flyerShowPhone') ? $('flyerShowPhone').checked : true;
+    const showEmail = $('flyerShowEmail') ? $('flyerShowEmail').checked : false;
 
-    // Sfondo vetrina vivace (gradiente blu notte -> smeraldo)
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
     bgGrad.addColorStop(0, '#0f172a');
     bgGrad.addColorStop(0.5, '#064e3b');
@@ -665,12 +715,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Decorazioni luminose sullo sfondo
     ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
     ctx.beginPath(); ctx.arc(W - 80, 130, 280, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(110, H - 190, 240, 0, Math.PI * 2); ctx.fill();
 
-    // Fascia superiore colorata
     const topGrad = ctx.createLinearGradient(0, 0, W, 0);
     topGrad.addColorStop(0, '#16a34a');
     topGrad.addColorStop(0.5, '#059669');
@@ -678,11 +726,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     ctx.fillStyle = topGrad;
     ctx.fillRect(0, 0, W, 195);
 
-    // Striscia oro sottile sotto header
     ctx.fillStyle = '#facc15';
     ctx.fillRect(0, 195, W, 12);
 
-    // Titolo vetrina
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 54px system-ui, sans-serif';
     ctx.fillText((db && db.t) ? db.t.toUpperCase() : 'OCCASIONE NOTEBOOK', 58, 88);
@@ -691,7 +737,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     ctx.font = '800 31px system-ui, sans-serif';
     ctx.fillText('★ TESTATO  ·  FOTO REALI  ·  PRONTO ALL\'USO ★', 58, 148);
 
-    // Scheda bianca centrale effetto poster A4 con bordo luminoso
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.roundRect(45, 235, W - 90, H - 420, 30);
@@ -700,7 +745,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     ctx.strokeStyle = '#34d399';
     ctx.stroke();
 
-    // Riquadro foto
     const imgX = 78, imgY = 262, imgW = W - 156, imgH = 470;
     const photoBg = ctx.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
     photoBg.addColorStop(0, '#f8fafc');
@@ -711,16 +755,16 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     ctx.fill();
 
     const drawDetails = () => {
-      // Badge Codice scuro in alto a sinistra
+      const codeLabel = 'COD. ' + (p.c || '');
+      ctx.font = '900 29px system-ui, sans-serif';
+      const codeW = Math.max(205, ctx.measureText(codeLabel).width + 44);
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.roundRect(100, 282, 205, 56, 14);
+      ctx.roundRect(100, 282, codeW, 56, 14);
       ctx.fill();
       ctx.fillStyle = '#facc15';
-      ctx.font = '900 29px system-ui, sans-serif';
-      ctx.fillText('COD. ' + (p.c || ''), 122, 320);
+      ctx.fillText(codeLabel, 122, 320);
 
-      // Badge Grado colorato in alto a destra
       if (p.g) {
         ctx.fillStyle = '#16a34a';
         ctx.beginPath();
@@ -731,7 +775,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         ctx.fillText('GRADO ' + p.g, W - 294, 320);
       }
 
-      // Bollino rosso/arancio ben contenuto dentro il riquadro foto
       const hasDiscount = !!p.op;
       const badgeLabel = hasDiscount ? '🔥 IN OFFERTA!' : '⚡ PRONTA CONSEGNA';
       ctx.font = '900 24px system-ui, sans-serif';
@@ -753,12 +796,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + 37);
       ctx.textAlign = 'left';
 
-      // Nome Modello grande
       ctx.fillStyle = '#0f172a';
       ctx.font = '900 54px system-ui, sans-serif';
       let curY = wrapCanvasText(ctx, d.name, 78, 800, W - 156, 62, 2);
 
-      // Estrazione completa di TUTTE le specifiche tecniche (anche con o senza ":")
       curY += 14;
       const allParts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
       const fullSpecs = new Array();
@@ -810,11 +851,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         px += tw + 14;
       }
 
-      // Posizione dinamica del Box Prezzo: scende sempre sotto tutte le pillole senza mai coprirle
       const maxPriceBoxY = H - 340;
       const priceBoxY = Math.min(maxPriceBoxY, Math.max(curY + 36, H - 415));
 
-      // Descrizione sintetica (solo se resta spazio reale tra l'ultima pillola e il prezzo)
       const descStartY = curY + 54;
       if (descStartY + 42 < priceBoxY) {
         ctx.fillStyle = '#334155';
@@ -823,7 +862,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         wrapCanvasText(ctx, d.profile.desc, 78, descStartY, W - 156, 36, maxDescLines);
       }
 
-      // Box Prezzo stile cartellino vetrina A4 giallo/verde
       const pGrad = ctx.createLinearGradient(78, priceBoxY, W - 78, priceBoxY + 135);
       pGrad.addColorStop(0, '#fef08a');
       pGrad.addColorStop(1, '#fde047');
@@ -859,16 +897,31 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         ctx.stroke();
       }
 
-      // Footer contatti WhatsApp ben visibile
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, H - 160, W, 160);
       ctx.fillStyle = '#22c55e';
       ctx.fillRect(0, H - 160, W, 10);
 
+      const contactParts = new Array();
+      if (d.city) contactParts.push('📍 ' + d.city);
+      if (showPhone) {
+        const waNum = (db && db.w) ? String(db.w).replace(/^39(\d{9,10})$/, '$1') : '';
+        const telFromS = (db && db.s) ? String(db.s).split('·').slice(1).join('·').trim() : '';
+        const phoneStr = telFromS || (waNum ? 'Tel/WhatsApp ' + waNum : 'Contatto WhatsApp');
+        contactParts.push('📲 ' + phoneStr);
+      }
+      if (showEmail) {
+        const mailStr = (db && db.e) ? String(db.e).trim() : '';
+        if (mailStr) contactParts.push('✉️ ' + mailStr);
+      }
+      if (!showPhone && !showEmail) {
+        contactParts.push('💬 Scrivimi in chat per info e disponibilità');
+      }
+
+      const contactLine = contactParts.join('  ·  ');
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 38px system-ui, sans-serif';
-      const contactLine = (db && db.s) ? db.s : 'Contattaci su WhatsApp per bloccarlo subito!';
-      ctx.fillText('📲 ' + contactLine, 58, H - 88);
+      ctx.font = (contactLine.length > 52) ? '800 30px system-ui, sans-serif' : '800 36px system-ui, sans-serif';
+      ctx.fillText(contactLine, 58, H - 88);
 
       ctx.fillStyle = '#86efac';
       ctx.font = '700 29px system-ui, sans-serif';
@@ -877,6 +930,13 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         : '🚚 Consegna a mano o spedizione assicurata in tutta Italia';
       ctx.fillText(shipTxt, 58, H - 36);
     };
+
+
+
+
+
+
+
 
 
 
@@ -914,7 +974,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       im.onload = () => {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(imgX, imgY, imgW, imgH, 20);
+        ctx.roundRect(imgX, imgY, imgW, imgH, 22);
         ctx.clip();
         const scale = Math.min(imgW / im.width, imgH / im.height);
         const dw = im.width * scale, dh = im.height * scale;
@@ -928,6 +988,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       drawDetails();
     }
   }
+
+  if ($('flyerShowPhone')) $('flyerShowPhone').onchange = () => { if (curAdData) renderFlyer(curAdData); };
+  if ($('flyerShowEmail')) $('flyerShowEmail').onchange = () => { if (curAdData) renderFlyer(curAdData); };
 
   function showAdTab(portal) {
     if (!curAdData) return;
@@ -1015,11 +1078,31 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =========================================================================
 // [BLOCCO 7] ABILITAZIONE COMANDI, AZIONI IN BLOCCO E ANTEPRIMA FOTO
 // =========================================================================
   function enableAll() {
-    Array.of('pubGh','ct','cs','cw','cp','cb','prTarget','prMode','prVal','prApply','prReset','shipBulkYes','shipBulkNo','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fs','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
+    Array.of('pubGh','exp','ct','cs','cw','ce','cp','cb','prTarget','prMode','prVal','prApply','prReset','shipBulkYes','shipBulkNo','bulk','bulkBtn','fc','fn','fop','fk','fg','fd','fa','fs','fr','fi','subBtn','clr','lSearch','fNoPhoto').forEach(id => {
       if ($(id)) $(id).disabled = false;
     });
   }
@@ -1214,6 +1297,32 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =========================================================================
 // [BLOCCO 8] RENDERING LISTA PRODOTTI E PULSANTI AZIONE
 // =========================================================================
@@ -1221,6 +1330,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('ct').value = db.t || '';
     $('cs').value = db.s || '';
     $('cw').value = db.w || '';
+    $('ce').value = db.e || '';
     $('cp').value = db.pin || '';
     $('cb').value = db.b || '';
 
@@ -1378,13 +1488,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
 // =========================================================================
 // [BLOCCO 9] COMPRESSIONE FOTO, CARICAMENTO DA GITHUB E IMPOSTAZIONI
 // =========================================================================
@@ -1476,8 +1579,21 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   $('ct').oninput = e => { if (db) db.t = e.target.value; };
   $('cs').oninput = e => { if (db) db.s = e.target.value; };
   $('cw').oninput = e => { if (db) db.w = e.target.value; };
+  $('ce').oninput = e => { if (db) db.e = e.target.value.trim(); };
   $('cp').oninput = e => { if (db) db.pin = e.target.value.trim(); };
   $('cb').oninput = e => { if (db) db.b = e.target.value.trim(); };
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1726,7 +1842,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 // =========================================================================
-// [BLOCCO 10B] SALVATAGGIO UNICO (DATI + FOTO + FILE HTML) E AVVIO AUTO
+// [BLOCCO 10B] SALVATAGGIO UNICO, BACKUP SU PC E AVVIO AUTOMATICO
 // =========================================================================
   let pendingHtmlFiles = new Array();
 
@@ -1810,6 +1926,21 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   $('clr').onclick = resetDraft;
   $('fm').onsubmit = e => { e.preventDefault(); if (db && commitDraft()) { draw(); updateStatus('Salvato in lista (premi Salva e Pubblica per andare online)'); } };
 
+  if ($('exp')) $('exp').onclick = () => {
+    if (!db) return;
+    const out = buildJsonOutput();
+    const blob = new Blob(Array.of(out), { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'catalogo.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    updateStatus('📥 Scaricato backup catalogo.json nella cartella Download');
+  };
+
   $('pubGh').onclick = async () => {
     const token = $('ghTok').value.trim();
     if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
@@ -1819,7 +1950,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     try {
       const doneItems = new Array();
 
-      // 1. Se ci sono file HTML/JSON allegati dal PC, li pubblica subito
       if (pendingHtmlFiles.length) {
         for (const f of pendingHtmlFiles) {
           const uploadedName = await pushSingleFileToGh(f, token);
@@ -1829,7 +1959,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         $('attachedInfo').style.display = 'none';
       }
 
-      // 2. Se il catalogo è aperto e non è stato appena sovrascritto da un .json allegato, salva foto e catalogo.json
       if (db && !doneItems.includes('catalogo.json')) {
         commitDraft();
         await syncPhotosFast(token);
@@ -1868,7 +1997,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('pubGh').disabled = false;
   };
 
-  // Caricamento automatico immediato allo sblocco (anche aprendo il file dal PC)
   if (checkAdminLock()) {
     $('loadGh').click();
   }

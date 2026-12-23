@@ -1697,18 +1697,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
@@ -1763,7 +1751,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     if (cell || row.length) { row.push(cleanText(cell)); if (row.some(Boolean)) rows.push(row); }
 
-    let added = 0, updated = 0;
+    let added = 0, updated = 0, prepFound = 0, readyFound = 0;
     for (const rawCols of rows) {
       const cols = rawCols.map(c => c.trim()).filter(c => c !== '');
       if (cols.length < 2) continue;
@@ -1784,6 +1772,12 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         c = cols.at(0); model = cols.at(1); k = cols.at(2) || ''; g = cols.at(3) || ''; d = cols.at(4) || ''; a = cols.at(5) || '';
       }
 
+      if (!st) {
+        const joinedHead = rawCols.slice(0, 3).join(' ');
+        if (/preparazione|lavorazione/i.test(joinedHead)) st = 'IN PREPARAZIONE';
+        else if (/pronto/i.test(joinedHead)) st = 'PRONTO';
+      }
+
       brand = cleanZero(brand); model = cleanZero(model);
       const n = (brand && !model.toLowerCase().startsWith(brand.toLowerCase())) ? (brand + ' ' + model).trim() : (model || brand);
       if (!c || !n) continue;
@@ -1793,23 +1787,25 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       price = cleanZero(price);
       const priceLabel = price ? (price.includes('€') ? 'Prezzo: ' + price : 'Prezzo: ' + price + ' €') : '';
       const spec = Array.of(k || '', note, priceLabel).filter(Boolean).join(' | ');
+      const finalSt = st || 'PRONTO';
+      if (finalSt === 'IN PREPARAZIONE') prepFound++; else readyFound++;
+
       const idx = db.p.findIndex(p => String(p.c || '').toLowerCase() === c.toLowerCase());
       if (idx >= 0) {
         const old = db.p.at(idx);
-        const rec = { c, n, k: spec, g, d: d || '', a, i: Array.isArray(old.i) ? old.i : new Array() };
-        rec.st = st || old.st || 'PRONTO';
+        const rec = { c, n, k: spec, g, d: d || '', a, st: st || old.st || 'PRONTO', i: Array.isArray(old.i) ? old.i : new Array() };
         if (old.op) rec.op = old.op;
         if (old.sp) rec.sp = old.sp;
         if (old.r) rec.r = old.r;
         db.p.splice(idx, 1, rec);
         updated += 1;
       } else {
-        db.p.push({ c, n, k: spec, g, d: d || '', a, st: st || 'PRONTO', i: new Array() });
+        db.p.push({ c, n, k: spec, g, d: d || '', a, st: finalSt, i: new Array() });
         added += 1;
       }
     }
     $('bulk').value = ''; draw(); updateStatus('Importati');
-    $('bulkMsg').textContent = 'Aggiunti: ' + added + ' · Aggiornati: ' + updated;
+    $('bulkMsg').textContent = 'Aggiunti: ' + added + ' · Aggiornati: ' + updated + ' (Pronti: ' + readyFound + ' · In prep.: ' + prepFound + ')';
   };
 
   function commitDraft() {
@@ -1868,11 +1864,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
-
-
-
-
-
 
 
 

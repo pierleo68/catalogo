@@ -38,9 +38,12 @@
   .body{padding:14px;display:flex;flex-direction:column;flex:1}
   .title{margin:0 0 8px;font-size:17px;font-weight:800;color:#111827}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-  .tag{background:#f1f5f9;color:#334155;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
-  .tag.gpu{background:#ffedd5;color:#9a3412}
-  .tag.ship-no{background:#fee2e2;color:#991b1b}
+  .tag{background:#f1f5f9;color:#334155;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0}
+  .tag.cpu-lv1{background:#fef9c3;color:#854d0e;border-color:#fde047;font-weight:700}
+  .tag.cpu-lv2{background:#ffedd5;color:#9a3412;border-color:#fdba74;font-weight:700}
+  .tag.cpu-lv3{background:#fee2e2;color:#991b1b;border-color:#fca5a5;font-weight:800}
+  .tag.gpu{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe;font-weight:700}
+  .tag.ship-no{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
   .note{font-size:13px;color:#52525b;margin:0 0 12px;background:#fafafa;padding:7px 9px;border-radius:7px;border-left:3px solid #d4d4d8}
   .foot{margin-top:auto;padding-top:10px;border-top:1px solid #f4f4f5;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
   .price{font-size:21px;font-weight:900;color:#16a34a}
@@ -104,31 +107,9 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!-- ========================================================================= -->
+<!-- [BLOCCO 2 DI 4] CORPO HTML, PIN CLIENTI, LOCANDINA E LEGENDA GRADI        -->
+<!-- ========================================================================= -->
 <body>
 <div id="toast" class="toast"></div>
 
@@ -172,13 +153,14 @@
   <div id="grid" class="grid"></div>
 
   <details class="guide">
-    <summary>ℹ️ Guida ai Gradi Estetici e Condizioni di Vendita</summary>
+    <summary>ℹ️ Guida ai Gradi Estetici, Potenza CPU e Condizioni di Vendita</summary>
     <div class="guide-grid">
       <div class="guide-item"><strong>Grado A+</strong>Pari al nuovo: nessuna usura visibile su scocca, schermo o tastiera.</div>
       <div class="guide-item"><strong>Grado A</strong>Ottimo stato: lievissimi segni da normale utilizzo, schermo perfetto.</div>
       <div class="guide-item"><strong>Grado A-</strong>Molto buono: piccoli segni estetici sulla scocca esterna, 100% funzionale.</div>
       <div class="guide-item"><strong>Grado B</strong>Funzionale: segni estetici evidenti o piccoli graffi, ideale per chi cerca il massimo risparmio.</div>
     </div>
+    <p class="grade-note">🧠 Scala colore CPU: 🟡 Fascia Media · 🟠 Alte Prestazioni · 🔴 Top di Gamma / Workstation</p>
     <p class="grade-note">✓ PC testati (schermo, batteria, porte) · Foto reali · Controlla sempre Note, Alimentatore e modalità di consegna</p>
   </details>
 </main>
@@ -210,6 +192,24 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================================= -->
+<!-- [BLOCCO 3 DI 4] ICONE SPECIFICHE, SCALA COLORI CPU E LOCANDINA CONDIVISA  -->
+<!-- ========================================================================= -->
 <script>
   const $ = id => document.getElementById(id);
   let cat = { t: '', s: '', w: '', e: '', pin: '', b: '', p: [] };
@@ -243,6 +243,32 @@
     }
   }
 
+  function getCpuTierClass(cpuRaw) {
+    const s = String(cpuRaw || '').toLowerCase();
+    // Livello 3 (Rosso - Top di gamma / Workstation)
+    if (/\b(i9|ryzen\s*9|xeon|ultra\s*7|ultra\s*9|m2|m3|m4)\b/.test(s)) return 'cpu-lv3';
+    if (/\bi7[-\s]?(11|12|13|14)\d{2,3}/.test(s)) return 'cpu-lv3';
+    if (/\bryzen\s*7[-\s]?(5|6|7|8)\d{3}/.test(s)) return 'cpu-lv3';
+    // Livello 2 (Arancio - Alte prestazioni)
+    if (/\b(i7|ryzen\s*7|ultra\s*5|m1)\b/.test(s)) return 'cpu-lv2';
+    if (/\bi5[-\s]?(11|12|13|14)\d{2,3}/.test(s)) return 'cpu-lv2';
+    if (/\bryzen\s*5[-\s]?(4|5|6|7|8)\d{3}/.test(s)) return 'cpu-lv2';
+    // Livello 1 (Giallo - Fascia media)
+    if (/\b(i5|ryzen\s*5|ryzen\s*3)\b/.test(s)) return 'cpu-lv1';
+    if (/\bi3[-\s]?(11|12|13|14)\d{2,3}/.test(s)) return 'cpu-lv1';
+    return '';
+  }
+
+  function formatSpecTag(rawItem) {
+    const clean = String(rawItem || '').trim();
+    if (/^cpu\b/i.test(clean)) return { text: '🧠 ' + clean, cls: getCpuTierClass(clean) };
+    if (/^ram\b/i.test(clean)) return { text: '⚡ ' + clean, cls: '' };
+    if (/^(ssd|hd|hdd|nvme|disco)\b/i.test(clean)) return { text: '💾 ' + clean, cls: '' };
+    if (/^(gpu|scheda video|video|grafica|vga)\b/i.test(clean)) return { text: '🎮 ' + clean, cls: 'gpu' };
+    if (/^batt/i.test(clean)) return { text: '🔋 ' + clean, cls: '' };
+    return { text: '🔹 ' + clean, cls: '' };
+  }
+
   function parseSpecs(kStr) {
     const parts = String(kStr || '').split('|').map(s => s.trim()).filter(Boolean);
     const tags = [], notes = [];
@@ -264,52 +290,31 @@
     return { tags, notes: notes.join(' · '), price, priceNum };
   }
 
-  function openLightbox(photos, startIdx) {
-    if (!photos.length) return;
-    lbPhotos = photos;
-    lbIdx = startIdx || 0;
-    $('li').src = lbPhotos[lbIdx];
-    $('lp').hidden = lbPhotos.length <= 1;
-    $('ln').hidden = lbPhotos.length <= 1;
-    $('lb').hidden = false;
-  }
-
-  $('x').onclick = () => { $('lb').hidden = true; };
-  $('lb').onclick = e => { if (e.target === $('lb')) $('lb').hidden = true; };
-  $('lp').onclick = () => { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; $('li').src = lbPhotos[lbIdx]; };
-  $('ln').onclick = () => { lbIdx = (lbIdx + 1) % lbPhotos.length; $('li').src = lbPhotos[lbIdx]; };
-  document.addEventListener('keydown', e => {
-    if ($('lb').hidden) return;
-    if (e.key === 'Escape') $('lb').hidden = true;
-    if (e.key === 'ArrowLeft') $('lp').click();
-    if (e.key === 'ArrowRight') $('ln').click();
-  });
-
   function buildTagsFragment(p, sp) {
     const frag = document.createDocumentFragment();
     for (const t of sp.tags) {
+      const info = formatSpecTag(t);
       const span = document.createElement('span');
-      const isGpu = /^(gpu|scheda video|video|grafica|vga)\b/i.test(t);
-      span.className = 'tag' + (isGpu ? ' gpu' : '');
-      span.textContent = t;
+      span.className = 'tag' + (info.cls ? ' ' + info.cls : '');
+      span.textContent = info.text;
       frag.append(span);
     }
     if (p.d) {
       const sd = document.createElement('span');
       sd.className = 'tag';
-      sd.textContent = 'Display ' + p.d + '"';
+      sd.textContent = '🖥️ Display ' + p.d + '"';
       frag.append(sd);
     }
     if (p.a) {
       const sa = document.createElement('span');
       sa.className = 'tag';
-      sa.textContent = String(p.a).toUpperCase() === 'SI' ? 'Alim. incluso' : 'Senza alim.';
+      sa.textContent = String(p.a).toUpperCase() === 'SI' ? '🔌 Alim. incluso' : '⚠️ Senza alim.';
       frag.append(sa);
     }
     if (String(p.sp || '').toUpperCase() === 'NO') {
       const ssp = document.createElement('span');
       ssp.className = 'tag ship-no';
-      ssp.textContent = 'Solo ritiro a mano';
+      ssp.textContent = '📍 Solo ritiro a mano';
       frag.append(ssp);
     }
     return frag;
@@ -452,6 +457,64 @@
     wrap.hidden = false;
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================================= -->
+<!-- [BLOCCO 4 DI 4] GRIGLIA CATALOGO, GALLERIA FOTO, PIN CLIENTI E CHIUSURA   -->
+<!-- ========================================================================= -->
+  function openLightbox(photos, startIdx) {
+    if (!photos.length) return;
+    lbPhotos = photos;
+    lbIdx = startIdx || 0;
+    $('li').src = lbPhotos[lbIdx];
+    $('lp').hidden = lbPhotos.length <= 1;
+    $('ln').hidden = lbPhotos.length <= 1;
+    $('lb').hidden = false;
+  }
+
+  $('x').onclick = () => { $('lb').hidden = true; };
+  $('lb').onclick = e => { if (e.target === $('lb')) $('lb').hidden = true; };
+  $('lp').onclick = () => { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; $('li').src = lbPhotos[lbIdx]; };
+  $('ln').onclick = () => { lbIdx = (lbIdx + 1) % lbPhotos.length; $('li').src = lbPhotos[lbIdx]; };
+  document.addEventListener('keydown', e => {
+    if ($('lb').hidden) return;
+    if (e.key === 'Escape') $('lb').hidden = true;
+    if (e.key === 'ArrowLeft') $('lp').click();
+    if (e.key === 'ArrowRight') $('ln').click();
+  });
+
   function renderCatalog() {
     const q = ($('q').value || '').trim().toLowerCase();
     const gFilter = $('fGrade').value;
@@ -493,36 +556,6 @@
           const cnt = document.createElement('span');
           cnt.className = 'badge-n';
           cnt.textContent = '📷 1/' + photos.length;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
           picBox.append(cnt);
         }
       } else {
@@ -561,31 +594,7 @@
 
       const tags = document.createElement('div');
       tags.className = 'tags';
-      for (const t of sp.tags) {
-        const span = document.createElement('span');
-        const isGpu = /^(gpu|scheda video|video|grafica|vga)\b/i.test(t);
-        span.className = 'tag' + (isGpu ? ' gpu' : '');
-        span.textContent = t;
-        tags.append(span);
-      }
-      if (p.d) {
-        const sd = document.createElement('span');
-        sd.className = 'tag';
-        sd.textContent = 'Display ' + p.d + '"';
-        tags.append(sd);
-      }
-      if (p.a) {
-        const sa = document.createElement('span');
-        sa.className = 'tag';
-        sa.textContent = String(p.a).toUpperCase() === 'SI' ? 'Alim. incluso' : 'Senza alim.';
-        tags.append(sa);
-      }
-      if (String(p.sp || '').toUpperCase() === 'NO') {
-        const ssp = document.createElement('span');
-        ssp.className = 'tag ship-no';
-        ssp.textContent = 'Solo ritiro a mano';
-        tags.append(ssp);
-      }
+      tags.append(buildTagsFragment(p, sp));
       body.append(tags);
 
       if (sp.notes) {
@@ -611,6 +620,17 @@
       priceWrap.append(curS);
       foot.append(priceWrap);
 
+      const actBtns = document.createElement('div');
+      actBtns.className = 'act-btns';
+
+      const shBtn = document.createElement('button');
+      shBtn.type = 'button';
+      shBtn.className = 'sh-btn';
+      shBtn.title = 'Condividi locandina senza PIN';
+      shBtn.textContent = '📤 Condividi';
+      shBtn.onclick = () => shareProduct(p);
+      actBtns.append(shBtn);
+
       const waNum = String(cat.w || '').replace(/\D/g, '');
       if (waNum) {
         const wa = document.createElement('a');
@@ -620,9 +640,10 @@
         wa.target = '_blank';
         wa.rel = 'noopener';
         wa.textContent = '📲 WhatsApp';
-        foot.append(wa);
+        actBtns.append(wa);
       }
 
+      foot.append(actBtns);
       body.append(foot);
       card.append(picBox, body);
       return card;
@@ -631,16 +652,7 @@
     $('grid').replaceChildren(...cards);
   }
 
-  function applySettingsAndGate() {
-    if (cat.t) { document.title = cat.t; $('shopTitle').textContent = cat.t; }
-    if (cat.s) $('shopSub').textContent = cat.s;
-    if (cat.b && String(cat.b).trim()) {
-      $('promoBanner').textContent = cat.b.trim();
-      $('promoBanner').hidden = false;
-    } else {
-      $('promoBanner').hidden = true;
-    }
-
+  function checkPinAndOpenFullCatalog() {
     const reqPin = String(cat.pin || '').trim();
     const savedPin = localStorage.getItem('client_cat_pin') || '';
 
@@ -670,6 +682,31 @@
     }
   }
 
+  function applySettingsAndGate() {
+    if (cat.t) { document.title = cat.t; $('shopTitle').textContent = cat.t; }
+    if (cat.s) $('shopSub').textContent = cat.s;
+    if (cat.b && String(cat.b).trim()) {
+      $('promoBanner').textContent = cat.b.trim();
+      $('promoBanner').hidden = false;
+    } else {
+      $('promoBanner').hidden = true;
+    }
+
+    const params = new URLSearchParams(location.search);
+    const sharedCode = (params.get('pc') || '').trim().toLowerCase();
+    if (sharedCode && Array.isArray(cat.p)) {
+      const targetPc = cat.p.find(item => String(item.c || '').trim().toLowerCase() === sharedCode);
+      if (targetPc) {
+        $('lock').hidden = true;
+        $('catMain').hidden = true;
+        renderSingleFlyerView(targetPc);
+        return;
+      }
+    }
+
+    checkPinAndOpenFullCatalog();
+  }
+
   $('q').oninput = renderCatalog;
   $('fGrade').onchange = renderCatalog;
   $('fSort').onchange = renderCatalog;
@@ -685,3 +722,4 @@
 </script>
 </body>
 </html>
+

@@ -42,11 +42,27 @@
   .tag.gpu{background:#ffedd5;color:#9a3412}
   .tag.ship-no{background:#fee2e2;color:#991b1b}
   .note{font-size:13px;color:#52525b;margin:0 0 12px;background:#fafafa;padding:7px 9px;border-radius:7px;border-left:3px solid #d4d4d8}
-  .foot{margin-top:auto;padding-top:10px;border-top:1px solid #f4f4f5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .foot{margin-top:auto;padding-top:10px;border-top:1px solid #f4f4f5;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
   .price{font-size:21px;font-weight:900;color:#16a34a}
   .old-price{font-size:14px;color:#71717a;text-decoration:line-through;margin-right:6px;font-weight:600}
-  .wa-btn{background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .act-btns{display:flex;gap:6px;align-items:center}
+  .wa-btn{background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .wa-btn:hover{background:#15803d}
+  .sh-btn{background:#f4f4f5;color:#18181b;border:1px solid #d4d4d8;font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .sh-btn:hover{background:#e4e4e7}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#18181b;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:120;opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .single-wrap{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+  .single-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1);border:2px solid #16a34a}
+  .single-head{background:linear-gradient(90deg,#15803d,#0284c7);color:#fff;padding:16px 20px;text-align:center}
+  .single-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.3px}
+  .single-head p{margin:4px 0 0;font-size:13px;color:#fef08a;font-weight:700}
+  .single-pic{position:relative;height:320px;background:#f8fafc;cursor:pointer}
+  .single-pic img{width:100%;height:100%;object-fit:contain;display:block}
+  .single-body{padding:20px}
+  .single-price-box{background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .single-price-box .price{font-size:28px;color:#dc2626}
+  .all-cat-btn{display:block;width:100%;margin-top:16px;padding:12px;background:#18181b;color:#fff;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
   .guide{margin-top:26px;background:#fff;border-radius:12px;border:1px solid #e4e4e7;padding:12px 16px}
   .guide summary{font-weight:700;cursor:pointer;font-size:14px;color:#18181b}
   .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;font-size:13px;color:#3f3f46}
@@ -71,7 +87,51 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <body>
+<div id="toast" class="toast"></div>
+
 <div id="lock" class="lock" hidden>
   <form id="pinForm" class="lock-box" autocomplete="off">
     <h2>🔒 Catalogo Riservato</h2>
@@ -83,6 +143,8 @@
 </div>
 
 <div id="promoBanner" class="banner" hidden></div>
+
+<section id="singleView" class="single-wrap" hidden></section>
 
 <main id="catMain" hidden>
   <header>
@@ -133,10 +195,53 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script>
   const $ = id => document.getElementById(id);
   let cat = { t: '', s: '', w: '', e: '', pin: '', b: '', p: [] };
   let lbPhotos = [], lbIdx = 0;
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function shareProduct(p) {
+    const base = location.origin + location.pathname;
+    const shareUrl = base + '?pc=' + encodeURIComponent(p.c || '');
+    const sp = parseSpecs(p.k);
+    const shareText = (p.n || 'Notebook') + (sp.price ? ' — ' + sp.price : '') + '\nGuarda foto e scheda completa (accesso diretto):';
+
+    if (navigator.share) {
+      navigator.share({ title: p.n || 'Notebook', text: shareText, url: shareUrl }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText + '\n' + shareUrl).then(() => {
+        showToast('🔗 Link locandina copiato! Incollalo su WhatsApp (senza PIN)');
+      }).catch(() => {
+        prompt('Copia questo link diretto alla locandina:', shareUrl);
+      });
+    } else {
+      prompt('Copia questo link diretto alla locandina:', shareUrl);
+    }
+  }
 
   function parseSpecs(kStr) {
     const parts = String(kStr || '').split('|').map(s => s.trim()).filter(Boolean);
@@ -180,6 +285,173 @@
     if (e.key === 'ArrowRight') $('ln').click();
   });
 
+  function buildTagsFragment(p, sp) {
+    const frag = document.createDocumentFragment();
+    for (const t of sp.tags) {
+      const span = document.createElement('span');
+      const isGpu = /^(gpu|scheda video|video|grafica|vga)\b/i.test(t);
+      span.className = 'tag' + (isGpu ? ' gpu' : '');
+      span.textContent = t;
+      frag.append(span);
+    }
+    if (p.d) {
+      const sd = document.createElement('span');
+      sd.className = 'tag';
+      sd.textContent = 'Display ' + p.d + '"';
+      frag.append(sd);
+    }
+    if (p.a) {
+      const sa = document.createElement('span');
+      sa.className = 'tag';
+      sa.textContent = String(p.a).toUpperCase() === 'SI' ? 'Alim. incluso' : 'Senza alim.';
+      frag.append(sa);
+    }
+    if (String(p.sp || '').toUpperCase() === 'NO') {
+      const ssp = document.createElement('span');
+      ssp.className = 'tag ship-no';
+      ssp.textContent = 'Solo ritiro a mano';
+      frag.append(ssp);
+    }
+    return frag;
+  }
+
+  function renderSingleFlyerView(p) {
+    const sp = parseSpecs(p.k);
+    const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : [];
+    const wrap = $('singleView');
+    wrap.innerHTML = '';
+
+    const card = document.createElement('div');
+    card.className = 'single-card';
+
+    const head = document.createElement('div');
+    head.className = 'single-head';
+    head.innerHTML = `<h2>${(cat.t || 'OFFERTA NOTEBOOK').toUpperCase()}</h2><p>★ TESTATO · FOTO REALI · PRONTO ALL'USO ★</p>`;
+    card.append(head);
+
+    const picBox = document.createElement('div');
+    picBox.className = 'single-pic';
+    if (photos.length) {
+      const img = document.createElement('img');
+      img.src = photos[0];
+      img.alt = p.n || 'Notebook';
+      picBox.append(img);
+      picBox.onclick = () => openLightbox(photos, 0);
+      if (photos.length > 1) {
+        const cnt = document.createElement('span');
+        cnt.className = 'badge-n';
+        cnt.textContent = '📷 Clicca per ' + photos.length + ' foto';
+        picBox.append(cnt);
+      }
+    } else {
+      picBox.innerHTML = '<div class="no-pic">Foto in arrivo</div>';
+    }
+    if (p.c) {
+      const bc = document.createElement('span');
+      bc.className = 'badge-c';
+      bc.textContent = 'COD. ' + p.c;
+      picBox.append(bc);
+    }
+    if (p.g) {
+      const bg = document.createElement('span');
+      bg.className = 'badge-g';
+      bg.textContent = 'Grado ' + p.g;
+      picBox.append(bg);
+    }
+    if (p.r) {
+      const br = document.createElement('span');
+      br.className = 'badge-r';
+      br.textContent = '⏳ RISERVATO';
+      picBox.append(br);
+    }
+    card.append(picBox);
+
+    const body = document.createElement('div');
+    body.className = 'single-body';
+
+    const h1 = document.createElement('h1');
+    h1.style.cssText = 'margin:0 0 12px;font-size:23px;font-weight:900;color:#111827';
+    h1.textContent = p.n || 'Notebook';
+    body.append(h1);
+
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    tags.append(buildTagsFragment(p, sp));
+    body.append(tags);
+
+    if (sp.notes) {
+      const pNote = document.createElement('p');
+      pNote.className = 'note';
+      pNote.textContent = sp.notes;
+      body.append(pNote);
+    }
+
+    const pBox = document.createElement('div');
+    pBox.className = 'single-price-box';
+
+    const pLeft = document.createElement('div');
+    if (p.op) {
+      const oldS = document.createElement('span');
+      oldS.className = 'old-price';
+      oldS.style.fontSize = '17px';
+      oldS.textContent = p.op;
+      pLeft.append(oldS);
+    }
+    const curS = document.createElement('span');
+    curS.className = 'price';
+    curS.textContent = sp.price || 'Info in chat';
+    pLeft.append(curS);
+    pBox.append(pLeft);
+
+    const btns = document.createElement('div');
+    btns.className = 'act-btns';
+
+    const shBtn = document.createElement('button');
+    shBtn.type = 'button';
+    shBtn.className = 'sh-btn';
+    shBtn.textContent = '📤 Condividi';
+    shBtn.onclick = () => shareProduct(p);
+    btns.append(shBtn);
+
+    const waNum = String(cat.w || '').replace(/\D/g, '');
+    if (waNum) {
+      const wa = document.createElement('a');
+      wa.className = 'wa-btn';
+      wa.style.padding = '10px 16px';
+      wa.style.fontSize = '15px';
+      const msg = encodeURIComponent('Ciao! Ho visto la scheda del notebook ' + (p.c ? '[' + p.c + '] ' : '') + (p.n || '') + ' e vorrei informazioni.');
+      wa.href = 'https://wa.me' + waNum + '?text=' + msg;
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      wa.textContent = '📲 Chiedi su WhatsApp';
+      btns.append(wa);
+    }
+    pBox.append(btns);
+    body.append(pBox);
+
+    if (cat.s) {
+      const subInfo = document.createElement('p');
+      subInfo.style.cssText = 'margin:14px 0 0;font-size:13px;color:#52525b;text-align:center;font-weight:600';
+      subInfo.textContent = '📍 ' + cat.s;
+      body.append(subInfo);
+    }
+
+    const fullBtn = document.createElement('button');
+    fullBtn.type = 'button';
+    fullBtn.className = 'all-cat-btn';
+    fullBtn.textContent = '📋 Visualizza tutti i notebook del catalogo';
+    fullBtn.onclick = () => {
+      history.replaceState(null, '', location.pathname);
+      wrap.hidden = true;
+      checkPinAndOpenFullCatalog();
+    };
+    body.append(fullBtn);
+
+    card.append(body);
+    wrap.append(card);
+    wrap.hidden = false;
+  }
+
   function renderCatalog() {
     const q = ($('q').value || '').trim().toLowerCase();
     const gFilter = $('fGrade').value;
@@ -221,6 +493,36 @@
           const cnt = document.createElement('span');
           cnt.className = 'badge-n';
           cnt.textContent = '📷 1/' + photos.length;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           picBox.append(cnt);
         }
       } else {

@@ -236,7 +236,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 3] SCHEDA PC, LISTA PRODOTTI E MODALE ANNUNCI / LOCANDINA         -->
 <!-- ========================================================================= -->
@@ -249,8 +248,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <label class="fld"><span>Schermo</span><input id="fd" placeholder="es. 15,6" disabled></label>
     <label class="fld"><span>Alimentatore (SI/NO)</span><input id="fa" placeholder="SI oppure NO" disabled></label>
     <label class="fld"><span>Spedizione</span><select id="fs" disabled><option value="SI">SÌ (Spedizione + Ritiro)</option><option value="NO">NO (Solo ritiro a mano)</option></select></label>
-    <label class="fld"><span>Preparazione</span><select id="fst" disabled><option value="">Non specificato</option><option value="PRONTO">PRONTO</option><option value="IN PREPARAZIONE">IN PREPARAZIONE</option></select></label>
-    <label class="fld"><span>Stato</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
+    <label class="fld"><span>Preparazione</span><select id="fst" disabled><option value="PRONTO">✅ PRONTO</option><option value="IN PREPARAZIONE">🛠️ IN PREPARAZIONE</option></select></label>
+    <label class="fld"><span>Stato vendita</span><label style="display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer"><input id="fr" type="checkbox" disabled> <span>Segna come Riservato</span></label></label>
     <div class="row">
       <input id="fi" type="file" accept="image/*" multiple disabled>
       <span id="fnfo" class="sub" style="margin:0">0/5 foto (trascina per riordinare · la 1ª è la copertina)</span>
@@ -265,7 +264,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   <section class="box">
     <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#444;background:#f4f4f5;padding:8px 12px;border-radius:8px;margin-bottom:10px">Carica da GitHub o apri catalogo.json per vedere le statistiche</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello o specifiche..." style="flex:1 1 220px" disabled>
+      <input id="lSearch" type="search" placeholder="Filtra lista PC per codice, modello, stato o specifiche..." style="flex:1 1 220px" disabled>
       <label style="display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;cursor:pointer;font-size:14px"><input id="fNoPhoto" type="checkbox" disabled> <span>Solo senza foto</span></label>
     </div>
     <div id="list"></div>
@@ -327,7 +326,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     </div>
   </div>
 </div>
-
 
 
 
@@ -1143,7 +1141,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 // =========================================================================
 // [BLOCCO 7] ABILITAZIONE COMANDI, AZIONI IN BLOCCO E ANTEPRIMA FOTO
 // =========================================================================
@@ -1279,7 +1276,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     curIdx = -1; draft = new Array();
     Array.of('fc','fn','fop','fk','fg','fd','fa').forEach(id => { $(id).value = ''; });
     $('fs').value = 'SI';
-    $('fst').value = '';
+    $('fst').value = 'PRONTO';
     $('fr').checked = false;
     renderThumbs();
   }
@@ -1374,9 +1371,21 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
 // =========================================================================
 // [BLOCCO 8] RENDERING LISTA PRODOTTI E PULSANTI AZIONE
 // =========================================================================
+  function isPrepItem(p) {
+    return /preparazione|lavorazione/i.test(String(p && p.st ? p.st : ''));
+  }
+
   function draw() {
     $('ct').value = db.t || '';
     $('cs').value = db.s || '';
@@ -1385,14 +1394,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('cp').value = db.pin || '';
     $('cb').value = db.b || '';
 
-    let availCnt = 0, resCnt = 0, noPhotoCnt = 0, totalVal = 0;
+    let availCnt = 0, resCnt = 0, prepCnt = 0, noPhotoCnt = 0, totalVal = 0;
     for (const item of db.p) {
       if (item.r) resCnt++; else availCnt++;
+      if (isPrepItem(item)) prepCnt++;
       if (!Array.isArray(item.i) || !item.i.filter(Boolean).length) noPhotoCnt++;
       const v = extractPriceValue(item.k);
       if (v && v > 0) totalVal += v;
     }
-    $('statsBar').innerHTML = `<span>Totale: <strong>${db.p.length}</strong></span> · <span style="color:#16a34a">Disponibili: <strong>${availCnt}</strong></span> · <span style="color:#d97706">Riservati: <strong>${resCnt}</strong></span> · <span style="color:${noPhotoCnt ? '#dc2626' : '#555'}">Senza foto: <strong>${noPhotoCnt}</strong></span> · <span>Valore catalogo: <strong>${Math.round(totalVal).toLocaleString('it-IT')} €</strong></span>`;
+    $('statsBar').innerHTML = `<span>Totale: <strong>${db.p.length}</strong></span> · <span style="color:#16a34a">Disponibili: <strong>${availCnt}</strong></span> · <span style="color:#4f46e5">In prep.: <strong>${prepCnt}</strong></span> · <span style="color:#d97706">Riservati: <strong>${resCnt}</strong></span> · <span style="color:${noPhotoCnt ? '#dc2626' : '#555'}">Senza foto: <strong>${noPhotoCnt}</strong></span> · <span>Valore catalogo: <strong>${Math.round(totalVal).toLocaleString('it-IT')} €</strong></span>`;
 
     const q = ($('lSearch').value || '').trim().toLowerCase();
     const onlyNoPhoto = $('fNoPhoto').checked;
@@ -1401,13 +1411,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       .filter(({ p }) => {
         const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : new Array();
         if (onlyNoPhoto && photos.length > 0) return false;
-        return !q || Array.of(p.c, p.n, p.k, p.g, p.st).join(' ').toLowerCase().includes(q);
+        const stTxt = isPrepItem(p) ? 'in preparazione' : 'pronto';
+        return !q || Array.of(p.c, p.n, p.k, p.g, stTxt).join(' ').toLowerCase().includes(q);
       })
       .map(({ p, idx }) => {
         const photos = Array.isArray(p.i) ? p.i.filter(Boolean) : new Array();
+        const prep = isPrepItem(p);
         const div = Object.assign(document.createElement('div'), {
           className: 'item',
-          style: p.r ? 'background:#fffbeb;border-radius:8px;padding:8px 10px' : ''
+          style: p.r ? 'background:#fffbeb;border-radius:8px;padding:8px 10px' : (prep ? 'background:#eef2ff;border-radius:8px;padding:8px 10px' : '')
         });
 
         const left = Object.assign(document.createElement('div'), { style: 'display:flex;align-items:center;gap:12px;min-width:0' });
@@ -1427,12 +1439,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
         const priceMatch = String(p.k || '').match(/prezzo:\s*([^|]+)/i);
         const priceLabel = priceMatch ? ' · ' + (p.op ? '<s>' + p.op + '</s> ' : '') + '<strong>' + priceMatch.at(1).trim() + '</strong>' : '';
-        const stUp = String(p.st || '').trim().toUpperCase();
-        const prepBadge = stUp === 'PRONTO'
-          ? ' <span style="background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">PRONTO</span>'
-          : (stUp === 'IN PREPARAZIONE'
-            ? ' <span style="background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">IN PREPARAZIONE</span>'
-            : '');
+        const prepBadge = prep
+          ? ' <span style="background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">IN PREPARAZIONE</span>'
+          : ' <span style="background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">PRONTO</span>';
         const resBadge = p.r ? ' <span style="background:#f59e0b;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">RISERVATO</span>' : '';
         const noShipBadge = p.sp === 'NO' ? ' <span style="background:#e4e4e7;color:#3f3f46;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px">SOLO RITIRO</span>' : '';
         const info = Object.assign(document.createElement('div'), {
@@ -1457,6 +1466,16 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         act.append(
           Object.assign(document.createElement('button'), {
             type: 'button',
+            textContent: prep ? '🛠️ In prep.' : '✅ Pronto',
+            style: prep ? 'background:#4f46e5;color:#fff;border-color:#4338ca;font-weight:600' : 'background:#dcfce7;color:#166534;border-color:#86efac;font-weight:600',
+            title: 'Alterna stato Pronto / In preparazione',
+            onclick: () => {
+              p.st = prep ? 'PRONTO' : 'IN PREPARAZIONE';
+              draw(); updateStatus('Stato aggiornato: ' + p.st);
+            }
+          }),
+          Object.assign(document.createElement('button'), {
+            type: 'button',
             textContent: p.r ? '✓ Riservato' : 'Riservato',
             style: p.r ? 'background:#f59e0b;color:#fff;border-color:#d97706;font-weight:600' : '',
             title: 'Segna o rimuovi stato Riservato',
@@ -1475,7 +1494,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
               curIdx = -1; draft = new Array();
               $('fc').value = ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
               $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
-              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI'; $('fst').value = p.st || ''; $('fr').checked = false;
+              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI';
+              $('fst').value = prep ? 'IN PREPARAZIONE' : 'PRONTO'; $('fr').checked = false;
               renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
               $('fc').focus();
               updateStatus('Duplicato da ' + (p.c || '') + ': inserisci il nuovo codice');
@@ -1487,7 +1507,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
               curIdx = idx; draft = photos.slice(0, 5);
               $('fc').value = p.c || ''; $('fn').value = p.n || ''; $('fop').value = p.op || '';
               $('fk').value = p.k || ''; $('fg').value = p.g || ''; $('fd').value = p.d || '';
-              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI'; $('fst').value = p.st || ''; $('fr').checked = !!p.r;
+              $('fa').value = p.a || ''; $('fs').value = p.sp || 'SI';
+              $('fst').value = prep ? 'IN PREPARAZIONE' : 'PRONTO'; $('fr').checked = !!p.r;
               renderThumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }),
@@ -1508,6 +1529,12 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   }
   $('lSearch').oninput = () => { if (db) draw(); };
   $('fNoPhoto').onchange = () => { if (db) draw(); };
+
+
+
+
+
+
 
 
 
@@ -1697,7 +1724,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
@@ -1759,9 +1785,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       if (first === 'stato' || first === 'codice' || second === 'codice') continue;
 
       let st = '', c = '', brand = '', model = '', k = '', g = '', d = '', a = '', note = '', price = '';
-      const hasStatusCol = cols.length >= 10 || first === 'pronto' || first === 'in preparazione';
+      const hasStatusCol = cols.length >= 10 || /pronto|preparazione|lavorazione/i.test(first);
       if (hasStatusCol) {
-        st = cleanZero(cols.at(0)).toUpperCase();
+        st = /preparazione|lavorazione/i.test(first) ? 'IN PREPARAZIONE' : 'PRONTO';
         c = cols.at(1) || ''; brand = cols.at(2) || ''; model = cols.at(3) || ''; k = cols.at(4) || '';
         g = cols.at(5) || ''; d = cols.at(6) || ''; a = cols.at(7) || ''; note = cols.at(8) || ''; price = cols.at(9) || '';
       } else if (cols.length === 9) {
@@ -1784,17 +1810,14 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       if (idx >= 0) {
         const old = db.p.at(idx);
         const rec = { c, n, k: spec, g, d: d || '', a, i: Array.isArray(old.i) ? old.i : new Array() };
-        if (st) rec.st = st;
-        else if (old.st) rec.st = old.st;
+        rec.st = st || old.st || 'PRONTO';
         if (old.op) rec.op = old.op;
         if (old.sp) rec.sp = old.sp;
         if (old.r) rec.r = old.r;
         db.p.splice(idx, 1, rec);
         updated += 1;
       } else {
-        const rec = { c, n, k: spec, g, d: d || '', a, i: new Array() };
-        if (st) rec.st = st;
-        db.p.push(rec);
+        db.p.push({ c, n, k: spec, g, d: d || '', a, st: st || 'PRONTO', i: new Array() });
         added += 1;
       }
     }
@@ -1805,12 +1828,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   function commitDraft() {
     const c = $('fc').value.trim(), n = $('fn').value.trim();
     if (!c || !n) return false;
-    const rec = { c, n, k: $('fk').value.trim(), g: $('fg').value.trim(), d: $('fd').value.trim(), a: $('fa').value.trim(), i: draft.slice(0, 5) };
+    const rec = { c, n, k: $('fk').value.trim(), g: $('fg').value.trim(), d: $('fd').value.trim(), a: $('fa').value.trim(), st: $('fst').value || 'PRONTO', i: draft.slice(0, 5) };
     const op = $('fop').value.trim();
     if (op) rec.op = op;
     if ($('fs').value === 'NO') rec.sp = 'NO';
-    const st = $('fst').value.trim();
-    if (st) rec.st = st;
     if ($('fr').checked) rec.r = 1;
     if (curIdx >= 0) db.p.splice(curIdx, 1, rec); else db.p.push(rec);
     resetDraft(); return true;
@@ -1860,6 +1881,17 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

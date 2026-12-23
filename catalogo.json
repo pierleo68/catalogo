@@ -11,6 +11,7 @@
       "g": "A--",
       "d": "15.6",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W12_01_1_8fhc.webp",
         "img/W12_01_2_8fhc.webp",
@@ -24,10 +25,11 @@
     {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
-      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Nessuna riga | Prezzo: 250,00 €",
+      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Prezzo: 250,00 €",
       "g": "A",
       "d": "15.6",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W14_30_1_8fhc.webp",
         "img/W14_30_2_8fhc.webp",
@@ -40,10 +42,11 @@
     {
       "c": "W14_13",
       "n": "Dell Precision 7730 17,3\"",
-      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB | Nessuna riga | Prezzo: 550,00 €",
+      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB | Prezzo: 550,00 €",
       "g": "A+",
       "d": "17.3",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W14_13_1_8fhc.webp",
         "img/W14_13_3_8fhc.webp",
@@ -56,10 +59,11 @@
     {
       "c": "B079",
       "n": "Dell Latitude 7430 Touch",
-      "k": "CPU: i5-1250P | RAM: 16GB | SSD: 512GB | Batt: 56,1% | Nessuna riga | Prezzo: 300,00 €",
+      "k": "CPU: i5-1250P | RAM: 16GB | SSD: 512GB | Batt: 56,1% | Prezzo: 300,00 €",
       "g": "A+",
       "d": "14 - Touch",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/B079_1_8fhc.webp",
         "img/B079_2_8fhc.webp",
@@ -72,10 +76,11 @@
     {
       "c": "W12_06",
       "n": "HP Elitebook 840 G6",
-      "k": "CPU: I7-8565U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Nessuna riga | Prezzo: 250,00 €",
+      "k": "CPU: I7-8565U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Prezzo: 250,00 €",
       "g": "A-",
       "d": "14",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W12_06_1_8fhc.webp",
         "img/W12_06_2_8fhc.webp",
@@ -92,6 +97,7 @@
       "g": "A",
       "d": "14",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W12_07_1_8fhc.webp",
         "img/W12_07_2_8fhc.webp",
@@ -108,6 +114,7 @@
       "g": "A",
       "d": "16",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W12_11_1_8fhc.webp",
         "img/W12_11_2_8fhc.webp",
@@ -124,6 +131,7 @@
       "g": "A-",
       "d": "15.6",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/W14_10_1_8fhc.webp",
         "img/W14_10_2_8fhc.webp",
@@ -140,6 +148,7 @@
       "g": "A",
       "d": "15,6",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/B058_1_8fhc.webp",
         "img/B058_2_8fhc.webp",
@@ -152,10 +161,11 @@
     {
       "c": "B051",
       "n": "Dell Latitude 5420",
-      "k": "CPU: i7-1185G7 | RAM: 16GB | SSD: 256GB | Batt: 52.4% | Nessuna riga | Prezzo: 330,00 €",
+      "k": "CPU: i7-1185G7 | RAM: 16GB | SSD: 256GB | Batt: 52.4% | Prezzo: 330,00 €",
       "g": "A-",
       "d": "14",
       "a": "SI",
+      "st": "PRONTO",
       "i": [
         "img/B051_1_3bvw.webp",
         "img/B051_2_3bvw.webp",
@@ -172,6 +182,7 @@
       "g": "A+",
       "d": "15,6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -181,6 +192,7 @@
       "g": "A-",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -190,6 +202,7 @@
       "g": "A",
       "d": "15,6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -199,6 +212,7 @@
       "g": "A-",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -208,6 +222,7 @@
       "g": "A",
       "d": "15,6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -217,6 +232,7 @@
       "g": "A-",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -226,6 +242,7 @@
       "g": "A-",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -235,6 +252,7 @@
       "g": "A--",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     },
     {
@@ -244,6 +262,7 @@
       "g": "B",
       "d": "15.6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
       "i": []
     }
   ],

@@ -1,6 +1,6 @@
-<!-- =========================================================
-     BLOCCO 1 - INTESTAZIONE E STILI CSS (index.html)
-     ========================================================= -->
+<!-- ========================================================================= -->
+<!-- [BLOCCO 1 DI 4] INTESTAZIONE E STILI CSS (FINESTRE INGRANDITE + BADGE)    -->
+<!-- ========================================================================= -->
 <!doctype html>
 <html lang="it">
 <head>
@@ -37,6 +37,9 @@
   .badge-c{position:absolute;top:12px;left:12px;background:#18181b;color:#facc15;font-size:13px;font-weight:800;padding:4px 10px;border-radius:7px}
   .badge-g{position:absolute;top:12px;right:12px;background:#16a34a;color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:7px}
   .badge-r{position:absolute;bottom:12px;left:12px;background:#f59e0b;color:#fff;font-size:13px;font-weight:800;padding:5px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .badge-st{position:absolute;bottom:12px;left:12px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .badge-st.ready{background:#15803d;color:#fff}
+  .badge-st.prep{background:#4f46e5;color:#fff}
   .badge-n{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.68);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
   .body{padding:18px 20px;display:flex;flex-direction:column;flex:1}
   .title{margin:0 0 11px;font-size:20px;font-weight:800;color:#111827;line-height:1.3}
@@ -89,6 +92,26 @@
   }
 </style>
 </head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -188,10 +211,6 @@
   <img id="li" alt="">
   <button id="ln" type="button" aria-label="Successivo">›</button>
 </div>
-
-
-
-
 
 
 
@@ -385,6 +404,12 @@
       br.className = 'badge-r';
       br.textContent = '⏳ RISERVATO';
       picBox.append(br);
+    } else if (p.st) {
+      const stUp = String(p.st).trim().toUpperCase();
+      const bst = document.createElement('span');
+      bst.className = 'badge-st ' + (stUp === 'PRONTO' ? 'ready' : 'prep');
+      bst.textContent = stUp === 'PRONTO' ? '✅ PRONTO' : '🛠️ IN PREPARAZIONE';
+      picBox.append(bst);
     }
     card.append(picBox);
 
@@ -505,9 +530,6 @@
 
 
 
-
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 4 DI 4] GRIGLIA CATALOGO, GALLERIA FOTO, PIN CLIENTI E CHIUSURA   -->
 <!-- ========================================================================= -->
@@ -544,7 +566,7 @@
       if (onlyAvail && p.r) return false;
       if (gFilter && String(p.g || '').trim().toUpperCase() !== gFilter) return false;
       if (!q) return true;
-      return [p.c, p.n, p.k, p.g].join(' ').toLowerCase().includes(q);
+      return [p.c, p.n, p.k, p.g, p.st].join(' ').toLowerCase().includes(q);
     });
 
     if (sort === 'price_asc') items.sort((a, b) => a.sp.priceNum - b.sp.priceNum);
@@ -599,6 +621,12 @@
         br.className = 'badge-r';
         br.textContent = '⏳ RISERVATO';
         picBox.append(br);
+      } else if (p.st) {
+        const stUp = String(p.st).trim().toUpperCase();
+        const bst = document.createElement('span');
+        bst.className = 'badge-st ' + (stUp === 'PRONTO' ? 'ready' : 'prep');
+        bst.textContent = stUp === 'PRONTO' ? '✅ PRONTO' : '🛠️ IN PREPARAZIONE';
+        picBox.append(bst);
       }
 
       const body = document.createElement('div');
@@ -739,4 +767,3 @@
 </script>
 </body>
 </html>
-

@@ -1709,19 +1709,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
@@ -1778,8 +1765,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
     let added = 0, updated = 0;
     for (const rawCols of rows) {
-      // Rimuove eventuali colonne completamente vuote dovute a celle unite in Excel
-      const cols = rawCols.map(c => c.trim()).filter((c, idx) => c !== '' || idx > 1);
+      const cols = rawCols.map(c => c.trim()).filter(c => c !== '');
       if (cols.length < 2) continue;
       const first = cols.at(0).toLowerCase(), second = (cols.at(1) || '').toLowerCase();
       if (first === 'stato' || first === 'codice' || second === 'codice') continue;
@@ -1882,52 +1868,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

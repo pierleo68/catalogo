@@ -1722,8 +1722,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
@@ -1779,18 +1777,20 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     if (cell || row.length) { row.push(cleanText(cell)); if (row.some(Boolean)) rows.push(row); }
 
     let added = 0, updated = 0;
-    for (const cols of rows) {
+    for (const rawCols of rows) {
+      // Rimuove eventuali colonne completamente vuote dovute a celle unite in Excel
+      const cols = rawCols.map(c => c.trim()).filter((c, idx) => c !== '' || idx > 1);
       if (cols.length < 2) continue;
       const first = cols.at(0).toLowerCase(), second = (cols.at(1) || '').toLowerCase();
       if (first === 'stato' || first === 'codice' || second === 'codice') continue;
 
       let st = '', c = '', brand = '', model = '', k = '', g = '', d = '', a = '', note = '', price = '';
-      const hasStatusCol = cols.length >= 10 || /pronto|preparazione|lavorazione/i.test(first);
+      const hasStatusCol = /pronto|preparazione|lavorazione/i.test(first);
       if (hasStatusCol) {
         st = /preparazione|lavorazione/i.test(first) ? 'IN PREPARAZIONE' : 'PRONTO';
         c = cols.at(1) || ''; brand = cols.at(2) || ''; model = cols.at(3) || ''; k = cols.at(4) || '';
         g = cols.at(5) || ''; d = cols.at(6) || ''; a = cols.at(7) || ''; note = cols.at(8) || ''; price = cols.at(9) || '';
-      } else if (cols.length === 9) {
+      } else if (cols.length >= 9) {
         c = cols.at(0); brand = cols.at(1); model = cols.at(2); k = cols.at(3); g = cols.at(4); d = cols.at(5); a = cols.at(6); note = cols.at(7); price = cols.at(8);
       } else if (cols.length >= 7) {
         c = cols.at(0); brand = cols.at(1); model = cols.at(2); k = cols.at(3); g = cols.at(4); d = cols.at(5); a = cols.at(6); note = cols.at(7) || '';
@@ -1803,6 +1803,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       if (!c || !n) continue;
       g = cleanZero(g); a = cleanZero(a);
       note = cleanZero(note).replace(new RegExp('^' + BSLASH + '|+' + BSLASH + 's*'), '');
+      if (/^nessuna riga$/i.test(note)) note = '';
       price = cleanZero(price);
       const priceLabel = price ? (price.includes('€') ? 'Prezzo: ' + price : 'Prezzo: ' + price + ' €') : '';
       const spec = Array.of(k || '', note, priceLabel).filter(Boolean).join(' | ');
@@ -1881,7 +1882,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     return uploaded;
   }
-
 
 
 

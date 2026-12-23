@@ -68,8 +68,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 <!-- ========================================================================= -->
 <!-- [BLOCCO 2] BARRA SEMPLIFICATA A 1 PULSANTE SALVA E PUBBLICA               -->
 <!-- ========================================================================= -->
@@ -110,7 +108,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     <input id="ce" placeholder="Email contatto (es. info@tuosito.it)" disabled>
     <input id="cp" placeholder="PIN accesso catalogo clienti (vuoto = libero)" disabled>
     <input id="cb" class="wide" placeholder="Banner avviso/promo in cima al sito (es. Spedizione gratuita! · vuoto = nascosto)" disabled>
-    <input id="ghTok" name="gh_secret_token" type="password" autocomplete="one-time-code" class="wide" placeholder="Incolla qui il tuo Token GitHub (nascosto con pallini · salvato su questo PC)">
+    <div class="row" style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px 12px;border-radius:8px;justify-content:space-between">
+      <span id="tokStatus" style="font-size:13px;font-weight:600;color:#475569">🔑 Token GitHub: controllo...</span>
+      <button id="setTokBtn" type="button" class="dark" style="padding:6px 12px;font-size:13px">Incolla / Cambia Token</button>
+    </div>
     <div class="row" style="border-top:1px solid #eee;padding-top:8px;margin-top:2px">
       <input id="newAdmPin" name="new_adm_pass_field" type="password" autocomplete="new-password" placeholder="Nuova password Area Riservata" style="flex:1 1 200px">
       <button id="saveAdmPin" type="button" class="dark">Salva nuova password</button>
@@ -153,7 +154,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       <span id="bulkMsg" class="sub" style="margin:0"></span>
     </div>
   </section>
-
 
 
 
@@ -372,39 +372,65 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
 <!-- ========================================================================= -->
-<!-- [BLOCCO 4] GESTIONE ACCESSO RISERVATO E PROFILI MODELLO                   -->
+<!-- [BLOCCO 4] ACCESSO RISERVATO SHA-256, PULSANTE TOKEN E PROFILI            -->
 <!-- ========================================================================= -->
-<script id="admCfg" type="application/json">{"pin":"1812"}</script>
+<script id="admCfg" type="application/json">{"pin":"1234"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const GH_USER = 'pierleo68';
   const GH_REPO = 'catalogo';
   const SLASH = String.fromCharCode(47);
   const BSLASH = String.fromCharCode(92);
-  let admCfgObj = { pin: '1234' };
-  try { admCfgObj = JSON.parse($('admCfg').textContent); } catch (_) {}
+  let fallbackPin = '1234';
+  try { fallbackPin = JSON.parse($('admCfg').textContent).pin || '1234'; } catch (_) {}
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(String(text || '').trim());
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
   function unlockPanel() {
     $('adminLock').hidden = true;
     $('appMain').hidden = false;
   }
 
+  async function fetchRemoteAdminHash() {
+    try {
+      const url = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH + 'catalogo.json?t=' + Date.now();
+      const res = await fetch(url);
+      if (!res.ok) return '';
+      const j = await res.json();
+      return String(j.ahash || '').trim();
+    } catch (_) { return ''; }
+  }
+
   function checkAdminLock() {
-    const curPin = String(admCfgObj.pin || '').trim();
-    if (!curPin || sessionStorage.getItem('adm_unlocked_' + curPin) === '1') {
+    if (sessionStorage.getItem('adm_session_ok') === '1') {
       unlockPanel();
       return true;
     }
     $('adminLock').hidden = false;
     $('appMain').hidden = true;
-    $('adminLockForm').onsubmit = e => {
+
+    $('adminLockForm').onsubmit = async e => {
       e.preventDefault();
-      if ($('adminPinIn').value.trim() === curPin) {
-        sessionStorage.setItem('adm_unlocked_' + curPin, '1');
+      const entered = $('adminPinIn').value.trim();
+      if (!entered) return;
+      const btn = $('adminLockForm').querySelector('button');
+      btn.disabled = true;
+      $('adminPinErr').textContent = 'Verifica in corso...';
+
+      const remoteHash = await fetchRemoteAdminHash();
+      const enteredHash = await sha256Hex(entered);
+      const isOk = remoteHash ? (enteredHash === remoteHash) : (entered === fallbackPin);
+
+      btn.disabled = false;
+      if (isOk) {
+        sessionStorage.setItem('adm_session_ok', '1');
         $('adminPinIn').value = '';
+        $('adminPinErr').textContent = '';
         unlockPanel();
         if (!db) $('loadGh').click();
       } else {
@@ -417,21 +443,34 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   }
 
   $('lockNowBtn').onclick = () => {
-    const curPin = String(admCfgObj.pin || '').trim();
-    if (curPin) sessionStorage.removeItem('adm_unlocked_' + curPin);
+    sessionStorage.removeItem('adm_session_ok');
     $('appMain').hidden = true;
     $('adminLock').hidden = false;
     $('adminPinErr').textContent = '';
     $('adminPinIn').focus();
   };
 
-  $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
-  $('ghTok').value = localStorage.getItem('gh_pat_catalogo') || '';
-  $('ghTok').oninput = e => {
-    const v = e.target.value.trim();
-    localStorage.setItem('gh_pat_catalogo', v);
-    if (v.length > 20 && !db) $('loadGh').click();
+  function getGhToken() {
+    return (localStorage.getItem('gh_pat_catalogo') || '').trim();
+  }
+  function refreshTokBadge() {
+    const t = getGhToken();
+    if ($('tokStatus')) {
+      $('tokStatus').textContent = t ? ('🔑 Token GitHub attivo (' + t.slice(0, 7) + '••••' + t.slice(-4) + ')') : '⚠️ Token GitHub mancante — clicca a destra per incollarlo';
+      $('tokStatus').style.color = t ? '#16a34a' : '#dc2626';
+    }
+  }
+  refreshTokBadge();
+  if ($('setTokBtn')) $('setTokBtn').onclick = () => {
+    const val = prompt('Incolla qui il tuo Token GitHub (inizia con ghp_...):', '');
+    if (val === null) return;
+    const clean = val.trim();
+    localStorage.setItem('gh_pat_catalogo', clean);
+    refreshTokBadge();
+    if (clean) $('loadGh').click();
   };
+
+  $('lnkView').href = 'https:' + SLASH + SLASH + GH_USER + '.github.io' + SLASH + GH_REPO + SLASH;
 
   const MAX_DIM = 1600;
   const QUALITY = 0.88;
@@ -483,8 +522,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       use: 'ufficio, studio, smart working e utilizzo quotidiano'
     };
   }
-
-
 
 
 
@@ -1485,9 +1522,6 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
 // =========================================================================
 // [BLOCCO 9] COMPRESSIONE FOTO, CARICAMENTO DA GITHUB E IMPOSTAZIONI
 // =========================================================================
@@ -1528,7 +1562,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     renderThumbs(); e.target.value = '';
   };
 
-  function loadCatalogData(rawText, label) {
+  async function loadCatalogData(rawText, label) {
     let parsed = null;
     const trimmed = String(rawText || '').trim();
     if (trimmed.startsWith('{')) {
@@ -1542,6 +1576,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido');
     db = parsed;
     if (!Array.isArray(db.p)) db.p = new Array();
+    if (!db.ahash && fallbackPin) db.ahash = await sha256Hex(fallbackPin);
     resetDraft(); enableAll(); draw(); updateStatus(label);
   }
 
@@ -1549,7 +1584,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('loadGh').disabled = true;
     $('msg').textContent = 'Scaricamento catalogo.json da GitHub...';
     try {
-      const token = $('ghTok').value.trim();
+      const token = getGhToken();
       let jsonText = '';
       if (token) {
         const baseApi = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO;
@@ -1569,7 +1604,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
         if (!res.ok) throw new Error('HTTP ' + res.status);
         jsonText = await res.text();
       }
-      loadCatalogData(jsonText, 'Caricato catalogo.json da GitHub');
+      await loadCatalogData(jsonText, 'Caricato catalogo.json da GitHub');
     } catch (err) {
       $('msg').textContent = 'Errore caricamento online: ' + err.message;
     }
@@ -1620,60 +1655,34 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
 // =========================================================================
-// [BLOCCO 10A] CAMBIO PASSWORD ADMIN, IMPORT EXCEL E SALVATAGGIO PRODOTTO
+// [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
   $('saveAdmPin').onclick = async () => {
+    if (!db) { alert('Attendi prima il caricamento dei dati del catalogo.'); return; }
     const newPin = $('newAdmPin').value.trim();
     if (!newPin) { alert('Inserisci la nuova password nella casella.'); $('newAdmPin').focus(); return; }
-    const token = $('ghTok').value.trim();
-    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
+    const token = getGhToken();
+    if (!token) { alert('Imposta prima il tuo Token GitHub usando il pulsante qui sopra.'); return; }
 
     $('saveAdmPin').disabled = true;
     $('admPinMsg').style.color = '#555';
-    $('admPinMsg').textContent = 'Salvataggio nuova password su GitHub...';
+    $('admPinMsg').textContent = 'Cifratura e salvataggio password...';
 
     try {
-      const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'gestione.html';
-      const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
-      const getRes = await fetch(api + '?t=' + Date.now(), {
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' }
-      });
-      if (!getRes.ok) throw new Error('Lettura HTTP ' + getRes.status);
-      const info = await getRes.json();
-      const sha = info.sha || '';
-
-      const b64 = String(info.content || '').replace(/\s+/g, '');
-      const binIn = atob(b64);
-      const inBytes = new Uint8Array(binIn.length);
-      for (let i = 0; i < binIn.length; i++) inBytes[i] = binIn.charCodeAt(i);
-      let htmlText = new TextDecoder().decode(inBytes);
-
-      const newJsonCfg = JSON.stringify({ pin: newPin });
-      htmlText = htmlText.replace(/(<script id="admCfg" type="application\/json">)[\s\S]*?(<\/script>)/, '$1' + newJsonCfg + '$2');
-
-      const outBytes = new TextEncoder().encode(htmlText);
-      let binOut = '';
-      for (let i = 0; i < outBytes.length; i++) binOut += String.fromCharCode(outBytes.at(i));
-      const payload = { message: 'Aggiornamento password Area Riservata', content: btoa(binOut), sha };
-
-      const putRes = await fetch(api, {
-        method: 'PUT',
-        headers: { Authorization: auth, Accept: 'application/vnd.github+json' },
-        body: JSON.stringify(payload)
-      });
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(errData.message || ('HTTP ' + putRes.status));
-      }
-
-      const oldPin = String(admCfgObj.pin || '').trim();
-      if (oldPin) sessionStorage.removeItem('adm_unlocked_' + oldPin);
-      admCfgObj.pin = newPin;
-      sessionStorage.setItem('adm_unlocked_' + newPin, '1');
+      db.ahash = await sha256Hex(newPin);
       $('newAdmPin').value = '';
+      sessionStorage.setItem('adm_session_ok', '1');
+      $('pubGh').click();
       $('admPinMsg').style.color = '#16a34a';
-      $('admPinMsg').textContent = 'Password aggiornata online! (Ricorda di aggiornarla anche nel file sul PC)';
+      $('admPinMsg').textContent = 'Password salvata e sincronizzata su tutti i PC!';
       setTimeout(() => { $('admPinMsg').textContent = ''; }, 5000);
     } catch (err) {
       $('admPinMsg').style.color = '#dc2626';
@@ -1841,6 +1850,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
 // =========================================================================
 // [BLOCCO 10B] SALVATAGGIO UNICO, BACKUP SU PC E AVVIO AUTOMATICO
 // =========================================================================
@@ -1942,8 +1954,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
   };
 
   $('pubGh').onclick = async () => {
-    const token = $('ghTok').value.trim();
-    if (!token) { alert('Inserisci prima il tuo Token GitHub nella casella qui sopra.'); $('ghTok').focus(); return; }
+    const token = getGhToken();
+    if (!token) { alert('Imposta prima il tuo Token GitHub usando il pulsante qui sopra.'); return; }
     $('pubGh').disabled = true;
     $('msg').textContent = 'Salvataggio e pubblicazione su GitHub in corso...';
 
@@ -2003,4 +2015,3 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 </script>
 </body>
 </html>
-

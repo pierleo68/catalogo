@@ -144,7 +144,7 @@
     {
       "c": "B058",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 256GB | Batt: 76.4% | Condizioni e dotazione: Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale. | Prezzo: 300,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 256GB | Batt: 78.4 | Condizioni e dotazione: Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale. | Prezzo: 300,00 €",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -261,6 +261,26 @@
       "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 68.4% | Prezzo: 250,00 €",
       "g": "B",
       "d": "15.6",
+      "a": "SI",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "ST12_01",
+      "n": "HP Probook 455R G6",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 65% | Prezzo: 250,00 €",
+      "g": "A",
+      "d": "15,6",
+      "a": "SI",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "ST12_02",
+      "n": "HP Probook 455R G6",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 100% | Prezzo: 240,00 €",
+      "g": "A-",
+      "d": "15,6",
       "a": "SI",
       "st": "IN PREPARAZIONE",
       "i": []

@@ -1873,9 +1873,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
 // =========================================================================
-// [BLOCCO 10B] SALVATAGGIO UNICO SU GITHUB E BACKUP SU PC
+// [BLOCCO 10B] SALVATAGGIO UNICO, BACKUP SU PC E AVVIO AUTOMATICO
 // =========================================================================
   let pendingHtmlFiles = new Array();
 
@@ -1925,10 +1924,10 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     $('pubGh').disabled = false;
   };
 
-  async function syncPhotosFast(token) {
+  async function syncPhotosSequential(token) {
     const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
     const stamp = Date.now().toString(36).slice(-4);
-    const tasks = new Array();
+    let count = 0;
 
     for (const p of db.p) {
       if (!Array.isArray(p.i)) continue;
@@ -1936,19 +1935,16 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
       for (let j = 0; j < p.i.length; j++) {
         const src = p.i.at(j);
         if (src && src.startsWith('data:image/')) {
+          count++;
           const ext = src.startsWith('data:image/webp') ? 'webp' : 'jpg';
           const filePath = 'img/' + safeCode + '_' + (j + 1) + '_' + stamp + '.' + ext;
-          tasks.push(
-            uploadSinglePhotoToGh(src, filePath, auth).then(() => { p.i.splice(j, 1, filePath); })
-          );
+          $('msg').textContent = 'Caricamento foto ' + count + ' (' + filePath + ')...';
+          await uploadSinglePhotoToGh(src, filePath, auth);
+          p.i.splice(j, 1, filePath);
         }
       }
     }
-    if (tasks.length) {
-      $('msg').textContent = 'Caricamento rapido di ' + tasks.length + ' foto...';
-      await Promise.all(tasks);
-    }
-    return tasks.length;
+    return count;
   }
 
   function buildJsonOutput() {
@@ -1994,7 +1990,7 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
       if (db && !doneItems.includes('catalogo.json')) {
         commitDraft();
-        await syncPhotosFast(token);
+        await syncPhotosSequential(token);
         const api = 'https:' + SLASH + SLASH + ['api', 'github', 'com'].join('.') + SLASH + 'repos' + SLASH + GH_USER + SLASH + GH_REPO + SLASH + 'contents' + SLASH + 'catalogo.json';
         const auth = token.startsWith('ghp_') ? ('token ' + token) : ('Bearer ' + token);
         let sha = '';
@@ -2029,6 +2025,22 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     $('pubGh').disabled = false;
   };
+
+  if (checkAdminLock()) {
+    $('loadGh').click();
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
 
 
 

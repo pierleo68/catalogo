@@ -5,6 +5,16 @@
   "pin": "1234",
   "p": [
     {
+      "c": "B048",
+      "n": "Lenovo ThinkBook 14s Yoga Gen 2",
+      "k": "CPU: i5-1235U | RAM: 16GB | SSD: 512GB | Batt: 83.6% | Prezzo: 350,00 €",
+      "g": "A-",
+      "d": "14 - Touch",
+      "a": "SI",
+      "st": "PRONTO",
+      "i": []
+    },
+    {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
       "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Prezzo: 250,00 €",
@@ -265,16 +275,6 @@
       "d": "15,6",
       "a": "SI",
       "st": "IN PREPARAZIONE",
-      "i": []
-    },
-    {
-      "c": "B048",
-      "n": "Lenovo ThinkBook 14s Yoga Gen 2",
-      "k": "CPU: i5-1235U | RAM: 16GB | SSD: 512GB | Batt: 83.6% | Prezzo: 350,00 €",
-      "g": "A-",
-      "d": "14 - Touch",
-      "a": "SI",
-      "st": "PRONTO",
       "i": []
     }
   ],

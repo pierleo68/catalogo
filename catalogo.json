@@ -5,24 +5,6 @@
   "pin": "1234",
   "p": [
     {
-      "c": "W12_01",
-      "n": "Lenovo ThinkBook 15p",
-      "k": "CPU: I5-10300H | RAM:16GB | SSD: 512GB | BATT: 89.1% | GPU GTX1650 4GB | Internamente tenuto benissimo. Esternamente presenta alcuni segni di usura e graffi lungo i bordi della scocca e sull'angolo anteriore destro (visibili in foto), puramente estetici. Incluso alimentatore originale Lenovo da 135W. | Prezzo: 280,00 €",
-      "g": "A--",
-      "d": "15.6",
-      "a": "SI",
-      "st": "PRONTO",
-      "i": [
-        "img/W12_01_1_8fhc.webp",
-        "img/W12_01_2_8fhc.webp",
-        "img/W12_01_3_8fhc.webp",
-        "img/W12_01_4_8fhc.webp",
-        "img/W12_01_5_8fhc.webp"
-      ],
-      "sp": "NO",
-      "r": 1
-    },
-    {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
       "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Prezzo: 250,00 €",

@@ -7,7 +7,7 @@
     {
       "c": "B048",
       "n": "Lenovo ThinkBook 14s Yoga Gen 2",
-      "k": "CPU: i5-1235U | RAM: 16GB | SSD: 512GB | Batt: 83.6% | Prezzo: 350,00 €",
+      "k": "CPU: i5-1235U | RAM: 16GB | SSD: 512GB | Batt: 83.6%",
       "g": "A-",
       "d": "14 - Touch",
       "a": "SI",
@@ -23,7 +23,7 @@
     {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
-      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Prezzo: 250,00 €",
+      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3%",
       "g": "A",
       "d": "15.6",
       "a": "SI",
@@ -40,7 +40,7 @@
     {
       "c": "W14_13",
       "n": "Dell Precision 7730 17,3\"",
-      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB | Prezzo: 550,00 €",
+      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB",
       "g": "A+",
       "d": "17.3",
       "a": "SI",
@@ -57,7 +57,7 @@
     {
       "c": "B079",
       "n": "Dell Latitude 7430 Touch",
-      "k": "CPU: i5-1250P | RAM: 16GB | SSD: 512GB | Batt: 56,1% | Prezzo: 300,00 €",
+      "k": "CPU: i5-1250P | RAM: 16GB | SSD: 512GB | Batt: 56,1%",
       "g": "A+",
       "d": "14 - Touch",
       "a": "SI",
@@ -74,7 +74,7 @@
     {
       "c": "W12_06",
       "n": "HP Elitebook 840 G6",
-      "k": "CPU: I7-8565U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Prezzo: 250,00 €",
+      "k": "CPU: I7-8565U | RAM:16GB | SSD: 512GB | Batt: 71.6%",
       "g": "A-",
       "d": "14",
       "a": "SI",
@@ -91,7 +91,7 @@
     {
       "c": "W12_07",
       "n": "Lenovo Thinkpad L13 Yoga",
-      "k": "CPU: I5 10210U | RAM:8GB | SSD: 512GB |Batt: 77.4% | Il computer è perfettamente funzionante, veloce e pronto all'uso. Esteticamente si presenta in ottime condizioni ed è dotato di una pellicola protettiva con trama effetto fibra di carbonio applicata sul poggiapolsi. | Prezzo: 250,00 €",
+      "k": "CPU: I5 10210U | RAM:8GB | SSD: 512GB |Batt: 77.4% | Il computer è perfettamente funzionante, veloce e pronto all'uso. Esteticamente si presenta in ottime condizioni ed è dotato di una pellicola protettiva con trama effetto fibra di carbonio applicata sul poggiapolsi.",
       "g": "A",
       "d": "14",
       "a": "SI",
@@ -108,7 +108,7 @@
     {
       "c": "W12_11",
       "n": "HP Elitebook 860 G9",
-      "k": "CPU: i7-1255U | RAM:16GB | SSD: 512GB | Batt: 73.5% | notebook professionale HP EliteBook 860 G9 in ottime condizioni estetiche e perfettamente funzionante. Scocca interamente in alluminio, leggero, silenzioso e veloce, ideale per lavoro d'ufficio, smart working e università. | Prezzo: 490,00 €",
+      "k": "CPU: i7-1255U | RAM:16GB | SSD: 512GB | Batt: 73.5% | notebook professionale HP EliteBook 860 G9 in ottime condizioni estetiche e perfettamente funzionante. Scocca interamente in alluminio, leggero, silenzioso e veloce, ideale per lavoro d'ufficio, smart working e università.",
       "g": "A",
       "d": "16",
       "a": "SI",
@@ -125,7 +125,7 @@
     {
       "c": "W14_10",
       "n": "Lenovo ThinkBook T15 G2",
-      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 512GB | Batt: 99.1% | leggero segno estetico vicino cerniera sx, struttura 100% solida - Batteria Eccellente | Prezzo: 280,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 512GB | Batt: 99.1% | leggero segno estetico vicino cerniera sx, struttura 100% solida - Batteria Eccellente",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -142,7 +142,7 @@
     {
       "c": "B058",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 256GB | Batt: 78.4 | Condizioni e dotazione: Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale. | Prezzo: 300,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 256GB | Batt: 78.4 | Condizioni e dotazione: Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale.",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -159,7 +159,7 @@
     {
       "c": "B051",
       "n": "Dell Latitude 5420",
-      "k": "CPU: i7-1185G7 | RAM: 16GB | SSD: 256GB | Batt: 52.4% | Prezzo: 330,00 €",
+      "k": "CPU: i7-1185G7 | RAM: 16GB | SSD: 256GB | Batt: 52.4%",
       "g": "A-",
       "d": "14",
       "a": "SI",
@@ -176,7 +176,7 @@
     {
       "c": "B038",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 256GB | Batt: 82.5% | Prezzo: 210,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 256GB | Batt: 82.5%",
       "g": "A+",
       "d": "15,6",
       "a": "SI",
@@ -186,7 +186,7 @@
     {
       "c": "B064",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale. | Prezzo: 330,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale.",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -196,7 +196,7 @@
     {
       "c": "B041",
       "n": "Dell Vostro 3000",
-      "k": "CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 150,00 €",
+      "k": "CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100%",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -206,7 +206,7 @@
     {
       "c": "B065",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 69.5% | Prezzo: 330,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 69.5%",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -216,7 +216,7 @@
     {
       "c": "B047",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i7-11th | RAM: 16GB | SSD: 512GB | Batt: 77.7% | Prezzo: 300,00 €",
+      "k": "CPU: i7-11th | RAM: 16GB | SSD: 512GB | Batt: 77.7%",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -226,7 +226,7 @@
     {
       "c": "W12_02",
       "n": "HP Probook 450 G9",
-      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Prezzo: 330,00 €",
+      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 71.6%",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -236,7 +236,7 @@
     {
       "c": "W12_14",
       "n": "HP Probook 450 G9",
-      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 78.3% | Prezzo: 330,00 €",
+      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 78.3%",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -246,7 +246,7 @@
     {
       "c": "B039",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 256GB | Batt: 73.6% | Prezzo: 280,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 256GB | Batt: 73.6%",
       "g": "A--",
       "d": "15.6",
       "a": "SI",
@@ -256,7 +256,7 @@
     {
       "c": "B043",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 68.4% | Prezzo: 250,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 68.4%",
       "g": "B",
       "d": "15.6",
       "a": "SI",
@@ -266,7 +266,7 @@
     {
       "c": "ST12_01",
       "n": "HP Probook 455R G6",
-      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 65% | Prezzo: 250,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 65%",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -276,7 +276,7 @@
     {
       "c": "ST12_02",
       "n": "HP Probook 455R G6",
-      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 100% | Prezzo: 240,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 100%",
       "g": "A-",
       "d": "15,6",
       "a": "SI",

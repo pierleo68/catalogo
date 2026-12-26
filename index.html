@@ -243,6 +243,8 @@
 
 
 
+
+
 <!-- ========================================================================= -->
 <!-- [BLOCCO 3 DI 4] ICONE SPECIFICHE, SCALA COLORI CPU E LOCANDINA CONDIVISA  -->
 <!-- ========================================================================= -->
@@ -262,7 +264,7 @@
     const base = location.origin + location.pathname;
     const shareUrl = base + '?pc=' + encodeURIComponent(p.c || '');
     const sp = parseSpecs(p.k);
-    const shareText = (p.n || 'Notebook') + (sp.price ? ' — ' + sp.price : '') + '\nGuarda foto e scheda completa (accesso diretto):';
+    const shareText = (p.n || 'Notebook') + (sp.price ? ' — ' + sp.price : '') + '\nGuarda foto e scheda completa:';
 
     if (navigator.share) {
       navigator.share({ title: p.n || 'Notebook', text: shareText, url: shareUrl }).catch(() => {});
@@ -270,12 +272,12 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareText + '\n' + shareUrl).then(() => {
-        showToast('🔗 Link locandina copiato! Incollalo su WhatsApp (senza PIN)');
+        showToast('🔗 Link scheda copiato! Incollalo su WhatsApp (mostra solo questo PC)');
       }).catch(() => {
-        prompt('Copia questo link diretto alla locandina:', shareUrl);
+        prompt('Copia questo link diretto alla scheda:', shareUrl);
       });
     } else {
-      prompt('Copia questo link diretto alla locandina:', shareUrl);
+      prompt('Copia questo link diretto alla scheda:', shareUrl);
     }
   }
 
@@ -404,12 +406,6 @@
       br.className = 'badge-r';
       br.textContent = '⏳ RISERVATO';
       picBox.append(br);
-    } else if (p.st) {
-      const stUp = String(p.st).trim().toUpperCase();
-      const bst = document.createElement('span');
-      bst.className = 'badge-st ' + (stUp === 'PRONTO' ? 'ready' : 'prep');
-      bst.textContent = stUp === 'PRONTO' ? '✅ PRONTO' : '🛠️ IN PREPARAZIONE';
-      picBox.append(bst);
     }
     card.append(picBox);
 
@@ -483,22 +479,10 @@
       body.append(subInfo);
     }
 
-    const fullBtn = document.createElement('button');
-    fullBtn.type = 'button';
-    fullBtn.className = 'all-cat-btn';
-    fullBtn.textContent = '📋 Visualizza tutti i notebook del catalogo';
-    fullBtn.onclick = () => {
-      history.replaceState(null, '', location.pathname);
-      wrap.hidden = true;
-      checkPinAndOpenFullCatalog();
-    };
-    body.append(fullBtn);
-
     card.append(body);
     wrap.append(card);
     wrap.hidden = false;
   }
-
 
 
 

@@ -301,17 +301,17 @@
     },
     {
       "c": "B072",
-      "n": "Dell Latitude 7430",
-      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 220,00 €",
-      "g": "",
+      "n": "Dell Latitude 7430 Touch",
+      "k": "CPU: i7-1250P | RAM: 16GB | SSD: 512GB | Batt: 73,2% | 330,00 €",
+      "g": "A",
       "d": "14 - Touch",
-      "a": "",
-      "st": "IN PREPARAZIONE",
+      "a": "SI",
+      "st": "PRONTO",
       "i": []
     },
     {
       "c": "B073",
-      "n": "Dell Latitude 7430",
+      "n": "Dell Latitude 7430 Touch",
       "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 130,00 €",
       "g": "",
       "d": "14 - Touch",
@@ -321,7 +321,7 @@
     },
     {
       "c": "B074",
-      "n": "Dell Latitude 7430",
+      "n": "Dell Latitude 7430 Touch",
       "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 120,00 €",
       "g": "",
       "d": "14 - Touch",

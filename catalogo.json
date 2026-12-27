@@ -7,7 +7,7 @@
     {
       "c": "W14_02",
       "n": "Dell Vostro 13 5310",
-      "k": "CPU: i7-11390H | RAM: 16GB | SSD: 512GB | Batt: 66.9% | Dell Vostro 13 5310 – Grado A (13,3\") Notebook professionale ultrasottile in alluminio in condizioni estetiche eccellenti, pensato per lavoro e studio. Spinto dal processore ad alte prestazioni Intel Core i7-11390H (serie H potenziata), con 16 GB di RAM e SSD da 512 GB. Leggero (1,28 kg) e fluido con Windows 11, unisce portabilità estrema a una potenza superiore alla media. (Batteria al 67%) | Prezzo: 290,00 €",
+      "k": "CPU: i7-11390H | RAM: 16GB | SSD: 512GB | Batt: 66.9% | 290,00 €",
       "g": "A",
       "d": "13.3",
       "a": "NO",
@@ -39,7 +39,7 @@
     {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
-      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | 300,00 €",
+      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | 300",
       "g": "A",
       "d": "15.6",
       "a": "SI",
@@ -141,7 +141,7 @@
     {
       "c": "W14_10",
       "n": "Lenovo ThinkBook T15 G2",
-      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 512GB | Batt: 99.1% | leggero segno estetico vicino cerniera sx, struttura 100% solida - Batteria Eccellente | Prezzo: 235,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 16GB | SSD: 512GB | Batt: 99.1% | 235,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -326,6 +326,16 @@
       "g": "",
       "d": "14 - Touch",
       "a": "",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "W14_06",
+      "n": "Lenovo ThinkPad Yoga P40",
+      "k": "CPU: i7-6500U | RAM: 8GB | SSD: 256GB | GPU: NVIDIA QUADRO M500M 2 GB | Batt: 82.7% | 120,00 €",
+      "g": "",
+      "d": "14 - Touch",
+      "a": "SI",
       "st": "IN PREPARAZIONE",
       "i": []
     }

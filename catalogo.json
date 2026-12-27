@@ -39,7 +39,7 @@
     {
       "c": "W14_30",
       "n": "Lenovo ThinkPad E590",
-      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | Lenovo ThinkPad E590 – Grado A (pari al nuovo) Notebook professionale da 15,6\" affidabile e scattante, ideale per lavoro d'ufficio, studio e smart working. Equipaggiato con processore Intel Core i7, 12 GB di RAM, veloce SSD da 512 GB e batteria in ottimo stato (88,3%), garantisce fluidità nel multitasking e un'eccellente autonomia. | Prezzo: 300,00 €",
+      "k": "CPU: i7-8565U | RAM: 12GB | SSD: 512GB | Batt: 88.3% | 300,00 €",
       "g": "A",
       "d": "15.6",
       "a": "SI",
@@ -56,7 +56,7 @@
     {
       "c": "W14_13",
       "n": "Dell Precision 7730 17,3\"",
-      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB | Macchina progettata per carichi di lavoro pesanti come CAD 2D/3D (AutoCAD, SolidWorks, Revit), rendering, modellazione, montaggio video, fotoritocco e programmazione.Batteria nuova con capacità al 100% (nessuna spesa extra da affrontare). Scocca in fibra di carbonio e alluminio impeccabile, cerniere solide e ventole pulite. Incluso alimentatore originale Dell da 240 W (fondamentale per sfruttare il 100% della potenza della workstation). | Prezzo: 550,00 €",
+      "k": "CPU: i7-8850H | RAM: 16GB | SSD: 512GB | Batt: 100 % | GPU: Quadro P3200 6GB | 550,00 €",
       "g": "A+",
       "d": "17.3",
       "a": "SI",
@@ -296,6 +296,36 @@
       "g": "A-",
       "d": "15,6",
       "a": "SI",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "B072",
+      "n": "Dell Latitude 7430",
+      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 220,00 €",
+      "g": "",
+      "d": "14 - Touch",
+      "a": "",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "B073",
+      "n": "Dell Latitude 7430",
+      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 130,00 €",
+      "g": "",
+      "d": "14 - Touch",
+      "a": "",
+      "st": "IN PREPARAZIONE",
+      "i": []
+    },
+    {
+      "c": "B074",
+      "n": "Dell Latitude 7430",
+      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | 120,00 €",
+      "g": "",
+      "d": "14 - Touch",
+      "a": "",
       "st": "IN PREPARAZIONE",
       "i": []
     }

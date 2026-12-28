@@ -1131,17 +1131,15 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     });
   }
 
+ 
   function extractPriceValue(str) {
     const m = String(str || '').match(/prezzo:\s*([\d.,]+)/i);
-    if (!m) {
-      const m2 = String(str || '').match(/([\d.,]+)/);
-      if (!m2) return null;
-      const v2 = parseFloat(m2.at(1).replace(/\./g, '').replace(',', '.'));
-      return isNaN(v2) ? null : v2;
-    }
+    if (!m) return null;
     const v = parseFloat(m.at(1).replace(/\./g, '').replace(',', '.'));
     return isNaN(v) ? null : v;
   }
+
+
 
   function setPriceInSpec(kStr, newPriceNum) {
     const formatted = Math.round(newPriceNum) + ' €';
@@ -1514,9 +1512,44 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =========================================================================
-// [BLOCCO 8B-1] CALCOLO PREZZO CONSIGLIATO TARATO SUI TUOI PREZZI REALI
+// [BLOCCO 8B-1] CALCOLO PREZZO CONSIGLIATO (GENERAZIONI 10ª-14ª CORRETTE)
 // =========================================================================
+  function parseCpuGen(fullStr, family) {
+    // Cerca es. i5-1250P, i7-1165G7, i5-10310U, i7-8565U, i5 12th
+    const reModel = new RegExp('\\b' + family + '[-\\s]?(1[0-4]\\d{2}|[4-9]\\d{3})[a-z0-9]*', 'i');
+    const m = fullStr.match(reModel);
+    if (m) {
+      const digits = m.at(1);
+      if (digits.startsWith('10') || digits.startsWith('11') || digits.startsWith('12') || digits.startsWith('13') || digits.startsWith('14')) {
+        return parseInt(digits.slice(0, 2), 10);
+      }
+      return parseInt(digits.charAt(0), 10);
+    }
+    const reTh = new RegExp('\\b' + family + '[-\\s]?(1[0-4]|[4-9])(?:th|ª)\\b', 'i');
+    const m2 = fullStr.match(reTh);
+    return m2 ? parseInt(m2.at(1), 10) : 0;
+  }
+
   function estimateMarketPrice(p) {
     const name = String(p.n || '').toLowerCase();
     const spec = String(p.k || '').toLowerCase();
@@ -1529,60 +1562,73 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     });
     const notesText = noteParts.join(' ').toLowerCase();
 
-    let cpuScore = 120;
+    let cpuScore = 135;
     let cpuLabel = 'CPU base';
-    if (/\b(m3|m4)\b/.test(full)) { cpuScore = 490; cpuLabel = 'Apple M3/M4'; }
-    else if (/\bm2\b/.test(full)) { cpuScore = 400; cpuLabel = 'Apple M2'; }
-    else if (/\bm1\b/.test(full)) { cpuScore = 320; cpuLabel = 'Apple M1'; }
-    else if (/\b(i9|ryzen\s*9|ultra\s*9)\b/.test(full)) { cpuScore = 380; cpuLabel = 'Top di gamma i9/R9'; }
-    else if (/\bultra\s*7\b/.test(full)) { cpuScore = 350; cpuLabel = 'Core Ultra 7'; }
-    else if (/\bultra\s*5\b/.test(full)) { cpuScore = 290; cpuLabel = 'Core Ultra 5'; }
-    else if (/\bi7[-\s]?(\d{4,5})/.test(full)) {
-      const genStr = full.match(/\bi7[-\s]?(\d{4,5})/).at(1);
-      const gen = genStr.length === 5 ? parseInt(genStr.slice(0, 2), 10) : parseInt(genStr.charAt(0), 10);
-      if (gen >= 13) { cpuScore = 320; cpuLabel = 'i7 ' + gen + 'ª gen'; }
-      else if (gen >= 11) { cpuScore = 265; cpuLabel = 'i7 ' + gen + 'ª gen'; }
-      else if (gen >= 9) { cpuScore = 215; cpuLabel = 'i7 ' + gen + 'ª gen'; }
-      else if (gen === 8) { cpuScore = 185; cpuLabel = 'i7 8ª gen'; }
-      else { cpuScore = 140; cpuLabel = 'i7 <=7ª gen'; }
-    } else if (/\bi5[-\s]?(\d{4,5})/.test(full)) {
-      const genStr = full.match(/\bi5[-\s]?(\d{4,5})/).at(1);
-      const gen = genStr.length === 5 ? parseInt(genStr.slice(0, 2), 10) : parseInt(genStr.charAt(0), 10);
-      if (gen >= 13) { cpuScore = 265; cpuLabel = 'i5 ' + gen + 'ª gen'; }
-      else if (gen >= 11) { cpuScore = 215; cpuLabel = 'i5 ' + gen + 'ª gen'; }
-      else if (gen >= 9) { cpuScore = 175; cpuLabel = 'i5 ' + gen + 'ª gen'; }
-      else if (gen === 8) { cpuScore = 150; cpuLabel = 'i5 8ª gen'; }
-      else { cpuScore = 115; cpuLabel = 'i5 <=7ª gen'; }
-    } else if (/\bi3[-\s]?(\d{4,5})/.test(full)) {
-      const genStr = full.match(/\bi3[-\s]?(\d{4,5})/).at(1);
-      const gen = genStr.length === 5 ? parseInt(genStr.slice(0, 2), 10) : parseInt(genStr.charAt(0), 10);
-      if (gen >= 12) { cpuScore = 185; cpuLabel = 'i3 ' + gen + 'ª gen'; }
-      else if (gen >= 10) { cpuScore = 145; cpuLabel = 'i3 ' + gen + 'ª gen'; }
-      else { cpuScore = 105; cpuLabel = 'i3 <=8ª gen'; }
-    } else if (/\bryzen\s*7[-\s]?(\d{4})/.test(full)) {
-      const ser = parseInt(full.match(/\bryzen\s*7[-\s]?(\d{4})/).at(1).charAt(0), 10);
-      if (ser >= 7) { cpuScore = 310; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
-      else if (ser >= 5) { cpuScore = 250; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
-      else { cpuScore = 190; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
-    } else if (/\bryzen\s*5[-\s]?(\d{4})/.test(full)) {
-      const ser = parseInt(full.match(/\bryzen\s*5[-\s]?(\d{4})/).at(1).charAt(0), 10);
-      if (ser >= 7) { cpuScore = 250; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
-      else if (ser >= 5) { cpuScore = 205; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
-      else { cpuScore = 160; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
-    } else if (/\bryzen\s*3\b/.test(full)) {
-      cpuScore = 140; cpuLabel = 'Ryzen 3';
+
+    if (/\b(m3|m4)\b/.test(full)) { cpuScore = 540; cpuLabel = 'Apple M3/M4'; }
+    else if (/\bm2\b/.test(full)) { cpuScore = 440; cpuLabel = 'Apple M2'; }
+    else if (/\bm1\b/.test(full)) { cpuScore = 350; cpuLabel = 'Apple M1'; }
+    else if (/\b(i9|ryzen\s*9|ultra\s*9)\b/.test(full)) { cpuScore = 420; cpuLabel = 'Top di gamma i9/R9'; }
+    else if (/\bultra\s*7\b/.test(full)) { cpuScore = 380; cpuLabel = 'Core Ultra 7'; }
+    else if (/\bultra\s*5\b/.test(full)) { cpuScore = 315; cpuLabel = 'Core Ultra 5'; }
+    else if (/\bi7\b/.test(full)) {
+      const gen = parseCpuGen(full, 'i7');
+      if (gen >= 13) { cpuScore = 365; cpuLabel = 'i7 ' + gen + 'ª gen'; }
+      else if (gen === 12) { cpuScore = 325; cpuLabel = 'i7 12ª gen'; }
+      else if (gen === 11) { cpuScore = 275; cpuLabel = 'i7 11ª gen'; }
+      else if (gen === 10) { cpuScore = 235; cpuLabel = 'i7 10ª gen'; }
+      else if (gen >= 8) { cpuScore = 195; cpuLabel = 'i7 ' + gen + 'ª gen'; }
+      else if (gen > 0) { cpuScore = 150; cpuLabel = 'i7 ' + gen + 'ª gen'; }
+      else { cpuScore = 210; cpuLabel = 'Core i7'; }
+    } else if (/\bi5\b/.test(full)) {
+      const gen = parseCpuGen(full, 'i5');
+      if (gen >= 13) { cpuScore = 305; cpuLabel = 'i5 ' + gen + 'ª gen'; }
+      else if (gen === 12) { cpuScore = 265; cpuLabel = 'i5 12ª gen'; }
+      else if (gen === 11) { cpuScore = 225; cpuLabel = 'i5 11ª gen'; }
+      else if (gen === 10) { cpuScore = 190; cpuLabel = 'i5 10ª gen'; }
+      else if (gen >= 8) { cpuScore = 160; cpuLabel = 'i5 ' + gen + 'ª gen'; }
+      else if (gen > 0) { cpuScore = 125; cpuLabel = 'i5 ' + gen + 'ª gen'; }
+      else { cpuScore = 175; cpuLabel = 'Core i5'; }
+    } else if (/\bi3\b/.test(full)) {
+      const gen = parseCpuGen(full, 'i3');
+      if (gen >= 12) { cpuScore = 195; cpuLabel = 'i3 ' + gen + 'ª gen'; }
+      else if (gen >= 10) { cpuScore = 155; cpuLabel = 'i3 ' + gen + 'ª gen'; }
+      else { cpuScore = 115; cpuLabel = 'Core i3'; }
+    } else if (/\b(ryzen\s*7|r7)[-\s]?(\d{4})?/.test(full)) {
+      const m = full.match(/\b(?:ryzen\s*7|r7)[-\s]?(\d{4})/);
+      const ser = m ? parseInt(m.at(1).charAt(0), 10) : 0;
+      if (ser >= 7) { cpuScore = 340; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
+      else if (ser >= 5) { cpuScore = 275; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
+      else if (ser >= 3) { cpuScore = 210; cpuLabel = 'Ryzen 7 ' + ser + '000'; }
+      else { cpuScore = 235; cpuLabel = 'Ryzen 7'; }
+    } else if (/\b(ryzen\s*5|r5)[-\s]?(\d{4})?/.test(full)) {
+      const m = full.match(/\b(?:ryzen\s*5|r5)[-\s]?(\d{4})/);
+      const ser = m ? parseInt(m.at(1).charAt(0), 10) : 0;
+      if (ser >= 7) { cpuScore = 275; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
+      else if (ser >= 5) { cpuScore = 220; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
+      else if (ser >= 3) { cpuScore = 175; cpuLabel = 'Ryzen 5 ' + ser + '000'; }
+      else { cpuScore = 185; cpuLabel = 'Ryzen 5'; }
+    } else if (/\b(ryzen\s*3|r3)\b/.test(full)) {
+      cpuScore = 150; cpuLabel = 'Ryzen 3';
     } else if (/\b(n100|n200)\b/.test(full)) {
-      cpuScore = 135; cpuLabel = 'Intel N100/N200';
+      cpuScore = 145; cpuLabel = 'Intel N100/N200';
     } else if (/\b(celeron|pentium|athlon)\b/.test(full)) {
-      cpuScore = 90; cpuLabel = 'Entry-level';
-    } else if (/\bi7\b/.test(full)) { cpuScore = 185; cpuLabel = 'Core i7'; }
-    else if (/\bi5\b/.test(full)) { cpuScore = 150; cpuLabel = 'Core i5'; }
-    else if (/\bi3\b/.test(full)) { cpuScore = 115; cpuLabel = 'Core i3'; }
+      cpuScore = 95; cpuLabel = 'Entry-level';
+    }
 
     let price = cpuScore;
     reasons.push(cpuLabel);
 
-    if (/\b(macbook|xps|precision|thinkpad\s*(x1|p\d|t\d)|elitebook\s*8\d{2}|zbook|surface\s*(pro|laptop|book))\b/.test(full)) {
+    // Deduzione generazione dal nome modello se nella CPU non era scritta
+    if (cpuLabel === 'Core i5' || cpuLabel === 'Core i7') {
+      if (/\b(g9|7430|5430|5530|t14\s*g3|x1\s*carbon\s*gen\s*10)\b/.test(name)) {
+        price += 65; reasons.push('Modello 12ª gen');
+      } else if (/\b(g8|7420|5420|5520|t14\s*g2|t15\s*g2|yoga\s*gen\s*2)\b/.test(name)) {
+        price += 40; reasons.push('Modello 11ª gen');
+      }
+    }
+
+    if (/\b(macbook|xps|precision|thinkpad\s*(x1|p\d|t\d)|elitebook\s*8\d{2}|latitude\s*7\d{3}|zbook|surface\s*(pro|laptop|book))\b/.test(full)) {
       price += 30; reasons.push('Linea Business Top');
     } else if (/\b(thinkpad|thinkbook|elitebook|probook|latitude|vostro|travelmate)\b/.test(full)) {
       price += 15; reasons.push('Linea Business');
@@ -1591,8 +1637,8 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const ramMatch = full.match(/ram[:\s]*(\d+)\s*gb/i) || full.match(/\b(4|8|12|16|24|32|64)\s*gb\s*(di\s*)?ram\b/i);
     if (ramMatch) {
       const ram = parseInt(ramMatch.at(1), 10);
-      if (ram >= 32) { price += 45; reasons.push('32GB+ RAM'); }
-      else if (ram >= 16) { price += 22; reasons.push('16GB RAM'); }
+      if (ram >= 32) { price += 50; reasons.push('32GB+ RAM'); }
+      else if (ram >= 16) { price += 25; reasons.push('16GB RAM'); }
       else if (ram >= 12) { price += 10; reasons.push('12GB RAM'); }
       else if (ram <= 4) { price -= 20; reasons.push('4GB RAM'); }
     }
@@ -1600,16 +1646,16 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     const ssdTb = full.match(/(ssd|nvme|hd|hdd|disco)[:\s]*(\d)\s*tb/i);
     const ssdGb = full.match(/(ssd|nvme|hd|hdd|disco)[:\s]*(\d{3,4})\s*gb/i);
     if (ssdTb) {
-      price += 40; reasons.push(ssdTb.at(2) + 'TB SSD');
+      price += 45; reasons.push(ssdTb.at(2) + 'TB SSD');
     } else if (ssdGb) {
       const gb = parseInt(ssdGb.at(2), 10);
-      if (gb >= 960) { price += 40; reasons.push('1TB SSD'); }
-      else if (gb >= 480) { price += 18; reasons.push('512GB SSD'); }
+      if (gb >= 960) { price += 45; reasons.push('1TB SSD'); }
+      else if (gb >= 480) { price += 20; reasons.push('512GB SSD'); }
       else if (gb <= 128) { price -= 15; reasons.push('128GB SSD'); }
     }
 
-    if (/\brtx\s*(40|30)\d{2}\b/.test(full)) { price += 130; reasons.push('GPU RTX'); }
-    else if (/\b(rtx\s*20\d{2}|gtx\s*16\d{2}|quadro\s*(t|rtx))\b/.test(full)) { price += 80; reasons.push('GPU Dedicata'); }
+    if (/\brtx\s*(40|30)\d{2}\b/.test(full)) { price += 140; reasons.push('GPU RTX'); }
+    else if (/\b(rtx\s*20\d{2}|gtx\s*16\d{2}|quadro\s*(t|rtx))\b/.test(full)) { price += 85; reasons.push('GPU Dedicata'); }
     else if (/\b(gtx|quadro|radeon\s*(pro|rx)|mx\d{3})\b/.test(full)) { price += 35; reasons.push('GPU Dedicata'); }
 
     const dispNum = parseFloat(String(p.d || '').replace(',', '.'));
@@ -1619,6 +1665,18 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
     if (/\b(oled|4k|uhd|2k|qhd)\b/.test(full)) { price += 25; reasons.push('Schermo Alta Ris.'); }
     else if (/\b(fhd|full\s*hd|ips)\b/.test(full)) { price += 8; reasons.push('FHD/IPS'); }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1677,12 +1735,14 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
     }
 
     if (notesText) {
-      if (/\b(crepa|rotto|spaccato|pixel|macchia|alone|riga\s*schermo|difett)\b/.test(notesText)) {
+      // Rimuove frasi positive come "senza segni" o "nessun graffio" prima di cercare difetti
+      const cleanNotes = notesText.replace(/\b(senza|nessun|nessuna|assenza\s*di)\s+(segni|graffi|usura|difetti|ammaccature|macchie)\b/g, '');
+      if (/\b(crepa|rotto|spaccato|pixel|macchia|alone|riga\s*schermo|difett)\b/.test(cleanNotes)) {
         price -= 40; reasons.push('Note: difetto segnalato');
-      } else if (/\b(graffi|ammacc|botta|segni\s*evidenti|usura|scolor|tasto\s*mancante|tasti\s*consumati)\b/.test(notesText)) {
+      } else if (/\b(graffi|ammacc|botta|segni\s*evidenti|usura|scolor|tasto\s*mancante|tasti\s*consumati)\b/.test(cleanNotes)) {
         price -= 20; reasons.push('Note: segni/usura');
       }
-      if (/\b(no\s*batt|senza\s*batt|batt[a-z]*\s*(ko|esaurita|morta|guasta))\b/.test(notesText)) {
+      if (/\b(no\s*batt|senza\s*batt|batt[a-z]*\s*(ko|esaurita|morta|guasta))\b/.test(cleanNotes)) {
         price -= 30; reasons.push('Note: batt. da sostituire');
       }
       if (/\b(touch|touchscreen|2\s*in\s*1|x360|ribaltabile)\b/.test(full)) {

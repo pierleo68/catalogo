@@ -1925,6 +1925,9 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
+
+
+
 // =========================================================================
 // [BLOCCO 10A] CAMBIO PASSWORD ADMIN (SHA-256), EXCEL E SALVATAGGIO SCHEDA
 // =========================================================================
@@ -2272,214 +2275,20 @@ button:disabled,input:disabled,textarea:disabled,select:disabled,.lbl.disabled{o
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // =========================================================================
-// [BLOCCO 10C] MOTORE PREZZI CONSIGLIATI, AVVIO AUTOMATICO E CHIUSURA HTML
+// [BLOCCO 10C] AVVIO AUTOMATICO E CHIUSURA HTML
 // =========================================================================
-  function calcSmartPrice(p) {
-    const name = String(p.n || '').toLowerCase();
-    const parts = String(p.k || '').split('|').map(s => s.trim()).filter(Boolean);
-    let cpu = '', ram = '', ssd = '', gpu = '', batt = '', notes = '';
-
-    for (const part of parts) {
-      if (/^prezzo:/i.test(part)) continue;
-      else if (/^cpu:/i.test(part)) cpu = part;
-      else if (/^ram:/i.test(part)) ram = part;
-      else if (/^(ssd|hd|hdd|nvme|disco):/i.test(part)) ssd = part;
-      else if (/^(gpu|scheda video|video|grafica|vga):/i.test(part)) gpu = part;
-      else if (/^batt/i.test(part)) batt = part;
-      else notes += ' ' + part;
-    }
-
-    const cpuLow = cpu.toLowerCase();
-    const info = new Array();
-    let score = 0;
-
-    let base = 110, label = 'CPU Base';
-    if (/\b(i9|ryzen\s*9|xeon|ultra\s*9|m3\s*max|m4)\b/.test(cpuLow)) { base = 240; label = 'CPU Top/Workstation'; }
-    else if (/\b(i7|ryzen\s*7|ultra\s*7|m1\s*pro|m2|m3)\b/.test(cpuLow)) { base = 175; label = 'CPU i7/Ryzen 7'; }
-    else if (/\b(i5|ryzen\s*5|ultra\s*5|m1)\b/.test(cpuLow)) { base = 140; label = 'CPU i5/Ryzen 5'; }
-    else if (/\b(i3|ryzen\s*3)\b/.test(cpuLow)) { base = 100; label = 'CPU i3/Ryzen 3'; }
-
-    let gen = 0;
-    const mIntel = cpuLow.match(/\bi[3579][-\s]?(\d{1,2})\d{2,3}/);
-    const mTh = cpuLow.match(/\bi[3579][-\s]?(\d{1,2})th\b/);
-    const mRyzen = cpuLow.match(/\bryzen\s*[3579][-\s]?(\d)\d{3}/);
-    if (mIntel) gen = parseInt(mIntel.at(1), 10);
-    else if (mTh) gen = parseInt(mTh.at(1), 10);
-    else if (mRyzen) gen = parseInt(mRyzen.at(1), 10) + 6;
-
-    let gBonus = 0;
-    if (gen >= 14) gBonus = 140;
-    else if (gen === 13) gBonus = 125;
-    else if (gen === 12) gBonus = 105;
-    else if (gen === 11) gBonus = 65;
-    else if (gen === 10) gBonus = 45;
-    else if (gen >= 8) gBonus = 25;
-    if (/\b(i3|ryzen\s*3)\b/.test(cpuLow) && gBonus > 0) gBonus = Math.round(gBonus * 0.7);
-    if (/\d{4,5}h[x|s]?\b/.test(cpuLow)) gBonus += 20;
-
-    score += base + gBonus;
-    info.push(label + (gen ? ' ' + gen + 'ª gen' : '') + ' (' + (base + gBonus) + '€)');
-
-    if (/precision|zbook|thinkpad\s*p\d/.test(name)) { score += 75; info.push('Workstation +75€'); }
-    else if (/elitebook|thinkpad\s*(x1|t\d)|latitude\s*[79]\d{3}|xps|macbook/.test(name)) { score += 45; info.push('Business Top +45€'); }
-    else if (/yoga|x360|2\s*in\s*1|touch|surface/.test(name)) { score += 25; info.push('Touch/2-in-1 +25€'); }
-    else if (/probook|thinkpad\s*[le]\d|thinkbook|latitude\s*[35]\d{3}|travelmate/.test(name)) { score += 15; info.push('Business +15€'); }
-
-    const mRam = ram.match(/(\d+)\s*gb/i);
-    if (mRam) {
-      const gb = parseInt(mRam.at(1), 10);
-      if (gb >= 32) { score += 55; info.push('RAM 32GB+ +55€'); }
-      else if (gb >= 24) { score += 40; info.push('RAM 24GB +40€'); }
-      else if (gb >= 16) { score += 25; info.push('RAM 16GB +25€'); }
-      else if (gb >= 12) { score += 10; info.push('RAM 12GB +10€'); }
-      else if (gb <= 4) { score -= 20; info.push('RAM 4GB -20€'); }
-    }
-
-    const mTb = ssd.match(/(\d+)\s*tb/i);
-    const mSsd = ssd.match(/(\d+)\s*gb/i);
-    if (mTb) {
-      const tb = parseInt(mTb.at(1), 10);
-      const addTb = tb >= 2 ? 80 : 45;
-      score += addTb; info.push('SSD ' + tb + 'TB +' + addTb + '€');
-    } else if (mSsd) {
-      const gb = parseInt(mSsd.at(1), 10);
-      if (gb >= 1000) { score += 45; info.push('SSD 1TB +45€'); }
-      else if (gb >= 500) { score += 20; info.push('SSD 512GB +20€'); }
-      else if (gb <= 128) { score -= 15; info.push('SSD 128GB -15€'); }
-    }
-
-    if (gpu) {
-      const gLow = gpu.toLowerCase();
-      if (/rtx|quadro\s*[prtx]\d{4}|radeon\s*pro/.test(gLow)) { score += 95; info.push('GPU Pro/RTX +95€'); }
-      else if (/gtx|quadro|radeon\s*rx/.test(gLow)) { score += 65; info.push('GPU Dedicata +65€'); }
-      else { score += 35; info.push('GPU +35€'); }
-    }
-
-    const scrNum = parseFloat(String(p.d || '').replace(',', '.'));
-    if (!isNaN(scrNum) && scrNum >= 16) { score += 20; info.push('Display ' + p.d + '" +20€'); }
-
-    const gUp = String(p.g || '').trim().toUpperCase();
-    if (gUp === 'A+') { score += 20; info.push('Grado A+ +20€'); }
-    else if (gUp === 'A-') { score -= 15; info.push('Grado A- -15€'); }
-    else if (gUp === 'B') { score -= 45; info.push('Grado B -45€'); }
-    else if (gUp === 'C') { score -= 75; info.push('Grado C -75€'); }
-
-    const mBatt = batt.match(/([\d.,]+)\s*%/);
-    if (mBatt) {
-      const pct = parseFloat(mBatt.at(1).replace(',', '.'));
-      if (!isNaN(pct)) {
-        if (pct >= 90) { score += 10; info.push('Batt ' + Math.round(pct) + '% +10€'); }
-        else if (pct < 45) { score -= 45; info.push('Batt ' + Math.round(pct) + '% -45€'); }
-        else if (pct < 60) { score -= 30; info.push('Batt ' + Math.round(pct) + '% -30€'); }
-        else if (pct < 75) { score -= 15; info.push('Batt ' + Math.round(pct) + '% -15€'); }
-      }
-    } else if (/sostituire|esausta|guasta|non\s*tiene/i.test(batt + ' ' + notes)) {
-      score -= 45; info.push('Batt da sostituire -45€');
-    }
-
-    if (String(p.a || '').trim().toUpperCase() === 'NO') {
-      score -= 20; info.push('No alimentatore -20€');
-    }
-
-    const nLow = notes.toLowerCase();
-    if (/ammaccat|bozza|crepa|rott|difett|macchia|pixel|cerniera/.test(nLow)) {
-      score -= 25; info.push('Difetti in note -25€');
-    } else if (/graffi|segni\s*evident|usura/.test(nLow)) {
-      score -= 15; info.push('Segni estetici -15€');
-    }
-    if (/retroilluminat|impronte|scatola|pari\s*al\s*nuovo/.test(nLow)) {
-      score += 10; info.push('Dotazione top +10€');
-    }
-
-    return { price: Math.max(90, Math.round(score / 5) * 5), details: info.join(' · ') };
-  }
-
-  function renderRecPanel() {
-    if (!db || !$('recList')) return;
-    const rows = db.p.map(p => {
-      const est = calcSmartPrice(p);
-      const curVal = extractPriceValue(p.k);
-      const diff = curVal !== null ? Math.round(curVal - est.price) : null;
-      const diffLabel = diff === null ? 'nessun prezzo' : (diff === 0 ? 'allineato' : (diff > 0 ? '+' + diff + ' € rispetto al consigliato' : diff + ' € rispetto al consigliato'));
-
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid #dcfce7;flex-wrap:wrap';
-
-      const left = document.createElement('div');
-      left.style.cssText = 'font-size:13px;line-height:1.35';
-      const titleLine = document.createElement('div');
-      const strong = document.createElement('strong');
-      strong.textContent = (p.c || '') + ' · ' + (p.n || '');
-      const priceSpan = document.createElement('span');
-      priceSpan.textContent = ' — Attuale: ' + (curVal !== null ? Math.round(curVal) + ' €' : 'N/D') + ' → ';
-      const recStrong = document.createElement('strong');
-      recStrong.style.color = '#15803d';
-      recStrong.textContent = 'Consigliato: ' + est.price + ' €';
-      const diffSmall = document.createElement('span');
-      diffSmall.style.cssText = 'color:#52525b;font-size:12px';
-      diffSmall.textContent = ' (' + diffLabel + ')';
-      titleLine.append(strong, priceSpan, recStrong, diffSmall);
-
-      const subLine = document.createElement('div');
-      subLine.style.cssText = 'font-size:11px;color:#475569';
-      subLine.textContent = est.details;
-      left.append(titleLine, subLine);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = 'Applica ' + est.price + ' €';
-      btn.style.cssText = 'padding:4px 10px;font-size:12px;font-weight:700;background:#16a34a;color:#fff;border:0;border-radius:6px;flex-shrink:0';
-      btn.onclick = () => {
-        p.k = setPriceInSpec(p.k, est.price);
-        draw();
-        renderRecPanel();
-        updateStatus('Applicato ' + est.price + ' € a ' + p.c);
-      };
-
-      row.append(left, btn);
-      return row;
-    });
-    $('recList').replaceChildren(...rows);
-  }
-
-  if ($('toggleRecBtn')) $('toggleRecBtn').onclick = () => {
-    const panel = $('recPanel');
-    const isOpen = panel.style.display === 'block';
-    panel.style.display = isOpen ? 'none' : 'block';
-    if (!isOpen) renderRecPanel();
-  };
-  if ($('closeRecBtn')) $('closeRecBtn').onclick = () => { $('recPanel').style.display = 'none'; };
-  if ($('applyAllRecBtn')) $('applyAllRecBtn').onclick = () => {
-    if (!db || !confirm('Vuoi aggiornare il prezzo di tutti i PC in lista al valore consigliato?')) return;
-    for (const p of db.p) {
-      const est = calcSmartPrice(p);
-      p.k = setPriceInSpec(p.k, est.price);
-    }
-    draw();
-    renderRecPanel();
-    updateStatus('Applicati tutti i prezzi consigliati');
-  };
-
   if (checkAdminLock()) {
     $('loadGh').click();
   }
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+

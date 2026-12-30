@@ -184,7 +184,8 @@
       "d": "15,6",
       "a": "SI",
       "st": "IN PREPARAZIONE",
-      "i": []
+      "i": [],
+      "r": 1
     },
     {
       "c": "B065",
@@ -329,7 +330,7 @@
     {
       "c": "ST12_06",
       "n": "HP Probook 455 G7",
-      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - ALCUNI TASTI SBIADITI COPERTI CON ADESIVI PROFESSIONALI (vedi foto) Batteria: Originale Dell, con capacità residua certificata al 77,1% (garantisce ancora un'ottima autonomia lavorativa; disponibile report diagnostico).Accessori inclusi: Alimentatore originale USB-C Dell incluso. | Prezzo: 300,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - ALCUNI TASTI SBIADITI COPERTI CON ADESIVI PROFESSIONALI (vedi foto) Batteria: con capacità residua certificata al 88,6% (garantisce ancora un'ottima autonomia lavorativa; disponibile report diagnostico) | Prezzo: 300,00 €",
       "g": "A",
       "d": "15.6",
       "a": "SI",

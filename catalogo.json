@@ -159,7 +159,7 @@
     {
       "c": "B038",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 256GB | Batt: 82.5% | Prezzo: 210,00 €",
+      "k": "CPU: i5-1135G7 | RAM: 8GB | SSD: 256GB | Batt: 82.5% | Prezzo: 0,00 €",
       "g": "A+",
       "d": "15,6",
       "a": "SI",
@@ -169,17 +169,17 @@
     {
       "c": "B064",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Viene venduto completo del suo alimentatore originale. | Prezzo: 330,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Da evidenziare una piccola deformazione dello spigolo, ma si tratta solo della scocca (nel prezzo si è già tenuto conto) , nessun problema sul funzionamento o sull'apertura e chiusura. Viene venduto completo di alimentatore . | Prezzo: 330,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
-      "st": "IN PREPARAZIONE",
+      "st": "PRONTO",
       "i": []
     },
     {
       "c": "B041",
       "n": "Dell Vostro 3000",
-      "k": "CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 150,00 €",
+      "k": "CPU: i3-1115G4 | RAM: 8GB | SSD: 256GB | Batt: 100% | Prezzo: 0,00 €",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -190,7 +190,7 @@
     {
       "c": "B065",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 69.5% | Prezzo: 330,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 69.5% | Prezzo: 0,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -200,7 +200,7 @@
     {
       "c": "B047",
       "n": "HP Probook 450 G8",
-      "k": "CPU: i7-11th | RAM: 16GB | SSD: 512GB | Batt: 77.7% | Prezzo: 300,00 €",
+      "k": "CPU: i7-11th | RAM: 16GB | SSD: 512GB | Batt: 77.7% | Prezzo: 0,00 €",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -210,7 +210,7 @@
     {
       "c": "W12_02",
       "n": "HP Probook 450 G9",
-      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Prezzo: 330,00 €",
+      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 71.6% | Prezzo: 0,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -220,7 +220,7 @@
     {
       "c": "W12_14",
       "n": "HP Probook 450 G9",
-      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 78.3% | Prezzo: 330,00 €",
+      "k": "CPU: I7 1255U | RAM:16GB | SSD: 512GB | Batt: 78.3% | Prezzo: 0,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -230,7 +230,7 @@
     {
       "c": "B039",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 256GB | Batt: 73.6% | Prezzo: 280,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 256GB | Batt: 73.6% | Prezzo: 0,00 €",
       "g": "A--",
       "d": "15.6",
       "a": "SI",
@@ -240,7 +240,7 @@
     {
       "c": "B043",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 68.4% | Prezzo: 250,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 68.4% | Prezzo: 0,00 €",
       "g": "B",
       "d": "15.6",
       "a": "SI",
@@ -250,7 +250,7 @@
     {
       "c": "ST12_01",
       "n": "HP Probook 455R G6",
-      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 65% | Prezzo: 250,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 65% | Prezzo: 0,00 €",
       "g": "A",
       "d": "15,6",
       "a": "SI",
@@ -260,7 +260,7 @@
     {
       "c": "ST12_02",
       "n": "HP Probook 455R G6",
-      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 100% | Prezzo: 240,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM: 16GB | SSD: 512GB | GPU: AMD Radeon Vega | Batt: 100% | Prezzo: 0,00 €",
       "g": "A-",
       "d": "15,6",
       "a": "SI",
@@ -280,7 +280,7 @@
     {
       "c": "B073",
       "n": "Dell Latitude 7430 Touch",
-      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | Prezzo: 130,00 €",
+      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | Prezzo: 0,00 €",
       "g": "",
       "d": "14 - Touch",
       "a": "",
@@ -290,7 +290,7 @@
     {
       "c": "B074",
       "n": "Dell Latitude 7430 Touch",
-      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | Prezzo: 120,00 €",
+      "k": "CPU: i5-12a | RAM: 16GB | SSD: 512GB | Prezzo: 0,00 €",
       "g": "",
       "d": "14 - Touch",
       "a": "",
@@ -300,7 +300,7 @@
     {
       "c": "W14_06",
       "n": "Lenovo ThinkPad Yoga P40",
-      "k": "CPU: i7-6500U | RAM: 8GB | SSD: 256GB | GPU: NVIDIA QUADRO M500M 2 GB | Batt: 82.7% | Prezzo: 120,00 €",
+      "k": "CPU: i7-6500U | RAM: 8GB | SSD: 256GB | GPU: NVIDIA QUADRO M500M 2 GB | Batt: 82.7% | Prezzo: 0,00 €",
       "g": "",
       "d": "14 - Touch",
       "a": "SI",
@@ -320,7 +320,7 @@
     {
       "c": "ST12_03",
       "n": "HP Probook 455 G7",
-      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.4% | Condizioni: Grado A-- scocca e schermo perfettamente conservati senza segni evidenti di usura tranne sul coperchio con logo, Presenza di un paio di righe Batteria: Originale Dell, con capacità residua certificata al 77,1% (garantisce ancora un'ottima autonomia lavorativa; disponibile report diagnostico).Accessori inclusi: Alimentatore originale USB-C Dell incluso. | Prezzo: 250,00 €",
+      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.4% | Condizioni: Grado A-- scocca e schermo perfettamente conservati senza segni evidenti di usura tranne sul coperchio con logo, Presenza di un paio di righe Batteria: Originale Dell, con capacità residua certificata al 77,1% (garantisce ancora un'ottima autonomia lavorativa; disponibile report diagnostico).Accessori inclusi: Alimentatore originale USB-C Dell incluso. | Prezzo: 0,00 €",
       "g": "A--",
       "d": "15,6",
       "a": "SI",
@@ -330,8 +330,8 @@
     {
       "c": "ST12_06",
       "n": "HP Probook 455 G7",
-      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - ALCUNI TASTI SBIADITI COPERTI CON ADESIVI PROFESSIONALI (vedi foto) Batteria: con capacità residua certificata al 88,6% (garantisce ancora un'ottima autonomia lavorativa; disponibile report diagnostico) | Prezzo: 300,00 €",
-      "g": "A",
+      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - Alcuni tasti scoloriti sono stati ripristinati con adesivi professionali (vedi foto) Batteria: con capacità residua certificata al 88,6% (garantisce un eccellente autonomia lavorativa; disponibile report diagnostico allegato) | Prezzo: 270,00 €",
+      "g": "A-",
       "d": "15.6",
       "a": "SI",
       "st": "PRONTO",

@@ -5,6 +5,22 @@
   "pin": "1234",
   "p": [
     {
+      "c": "ST12_06",
+      "n": "HP Probook 455 G7",
+      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - Alcuni tasti scoloriti sono stati ripristinati con adesivi professionali (vedi foto) Batteria: con capacità residua certificata al 88,6% (garantisce un eccellente autonomia lavorativa; disponibile report diagnostico allegato). Per chi ha necessità di un pc completo e funzionale senza badare troppo alle imperfezioni.. | Prezzo: 270,00 €",
+      "g": "A-",
+      "d": "15.6",
+      "a": "SI",
+      "st": "PRONTO",
+      "i": [
+        "img/ST12_06_2_rw1o.webp",
+        "img/ST12_06_3_rw1o.webp",
+        "img/ST12_06_4_rw1o.webp",
+        "img/ST12_06_5_rw1o.webp",
+        "img/ST12_06_1_rw1o.webp"
+      ]
+    },
+    {
       "c": "B048",
       "n": "Lenovo ThinkBook 14s Yoga Gen 2",
       "k": "CPU: i5-1235U | RAM: 16GB | SSD: 512GB | Batt: 83.6% | LENOVO THINKBOOK 14s YOGA G2 (2-in-1) Notebook convertibile 360° con schermo Touch e Pennino incluso • Processore: Intel Core i5-1235U (12ª Gen, fino a 4.4 GHz) • Memoria RAM: 16 GB DDR4 (3200 MHz) • Archiviazione: SSD NVMe 512 GB • Display: 14\" Full HD IPS Touchscreen (ruotabile a 360° uso tablet) • Grafica: Intel Iris Xe Graphics • Tastiera: Italiana (QWERTY) retroilluminata + Lettore impronte • Sistema Operativo: Windows 11 • Batteria: Ottimo stato — Capacità residua all'83,6% • Incluso: Pennino originale Lenovo (integrato nella scocca) + Alimentatore USB-C • Note estetiche: Perfettamente funzionante e pronto all'uso; leggero segno di usura superficiale sulla vernice del poggiapolsi destro. | Prezzo: 350,00 €",
@@ -68,23 +84,6 @@
         "img/W12_06_3_8fhc.webp",
         "img/W12_06_4_8fhc.webp",
         "img/W12_06_5_8fhc.webp"
-      ],
-      "sp": "NO"
-    },
-    {
-      "c": "W12_07",
-      "n": "Lenovo Thinkpad L13 Yoga",
-      "k": "CPU: I5 10210U | RAM:8GB | SSD: 512GB |Batt: 77.4% | Il computer è perfettamente funzionante, veloce e pronto all'uso. Esteticamente si presenta in ottime condizioni ed è dotato di una pellicola protettiva con trama effetto fibra di carbonio applicata sul poggiapolsi. | Prezzo: 210,00 €",
-      "g": "A",
-      "d": "14",
-      "a": "SI",
-      "st": "PRONTO",
-      "i": [
-        "img/W12_07_1_8fhc.webp",
-        "img/W12_07_2_8fhc.webp",
-        "img/W12_07_3_8fhc.webp",
-        "img/W12_07_4_8fhc.webp",
-        "img/W12_07_5_8fhc.webp"
       ],
       "sp": "NO"
     },
@@ -169,7 +168,7 @@
     {
       "c": "B064",
       "n": "HP Probook 450 G9",
-      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Da evidenziare una piccola deformazione dello spigolo, ma si tratta solo della scocca (nel prezzo si è già tenuto conto) , nessun problema sul funzionamento o sull'apertura e chiusura. Viene venduto completo di alimentatore . | Prezzo: 330,00 €",
+      "k": "CPU: i7-1255U | RAM: 16GB | SSD: 512GB | Batt: 61.7% | Il computer si presenta in ottimo stato (come visibile nelle foto reali), con scocca in alluminio ben tenuta, schermo pulito e cerniere solide. Da evidenziare una piccola deformazione dello spigolo, ma si tratta solo della scocca (nel prezzo si è già tenuto conto) , nessun problema sul funzionamento o sull'apertura e chiusura. Viene venduto completo di alimentatore . Per chi ha necessità di un pc completo/potente e funzionale senza badare troppo alle imperfezioni | Prezzo: 330,00 €",
       "g": "A-",
       "d": "15.6",
       "a": "SI",
@@ -332,22 +331,6 @@
       "a": "SI",
       "st": "IN PREPARAZIONE",
       "i": []
-    },
-    {
-      "c": "ST12_06",
-      "n": "HP Probook 455 G7",
-      "k": "CPU: AMD RYZEN 5| RAM:16GB | SSD: 512GB| GPU: AMD Radeon 500MB | Batt: 88.6% | Condizioni: Grado A scocca e schermo perfettamente conservati senza segni evidenti di usura - Alcuni tasti scoloriti sono stati ripristinati con adesivi professionali (vedi foto) Batteria: con capacità residua certificata al 88,6% (garantisce un eccellente autonomia lavorativa; disponibile report diagnostico allegato) | Prezzo: 270,00 €",
-      "g": "A-",
-      "d": "15.6",
-      "a": "SI",
-      "st": "PRONTO",
-      "i": [
-        "img/ST12_06_2_rw1o.webp",
-        "img/ST12_06_3_rw1o.webp",
-        "img/ST12_06_4_rw1o.webp",
-        "img/ST12_06_5_rw1o.webp",
-        "img/ST12_06_1_rw1o.webp"
-      ]
     }
   ],
   "e": "pierleo68@gmail.com",

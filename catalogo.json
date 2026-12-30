@@ -174,7 +174,13 @@
       "d": "15.6",
       "a": "SI",
       "st": "PRONTO",
-      "i": []
+      "i": [
+        "img/B064_1_cbf7.webp",
+        "img/B064_2_cbf7.webp",
+        "img/B064_3_cbf7.webp",
+        "img/B064_4_cbf7.webp",
+        "img/B064_5_cbf7.webp"
+      ]
     },
     {
       "c": "B041",
